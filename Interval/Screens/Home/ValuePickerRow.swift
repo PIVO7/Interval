@@ -16,7 +16,8 @@ struct ValuePickerRow: View {
     let title: LocalizedStringKey
     let systemImage: String
     let tint: Color
-    /// Darker variant of `tint` used for the value text — the base tints
+    /// Darker variant of `tint` used for the icon and the value, so the two
+    /// ends of the row read as a pair — the base tints
     /// don't reach 4.5:1 on the light chip fill. Defaults to `tint` for
     /// callers that pass an already-accessible colour.
     var textTint: Color? = nil
@@ -41,11 +42,11 @@ struct ValuePickerRow: View {
                 HStack(spacing: 14) {
                     ZStack {
                         Circle()
-                            .fill(tint.opacity(isSelected ? 0.28 : 0.18))
+                            .fill(tint.opacity(fillOpacity))
                             .frame(width: iconSize, height: iconSize)
                         Image(systemName: systemImage)
-                            .foregroundStyle(tint)
-                            .font(.callout)
+                            .foregroundStyle(textTint ?? tint)
+                            .font(.callout.weight(.bold))
                     }
                     Text(title)
                         .font(.system(.headline, design: .rounded, weight: .semibold))
@@ -96,10 +97,10 @@ struct ValuePickerRow: View {
             .animation(.appBounce, value: isNudging)
     }
 
-    private var chipOpacity: Double {
-        if isNudging { return 0.32 }
-        return isSelected ? 0.22 : 0.12
-    }
+    private var chipOpacity: Double { isNudging ? 0.32 : fillOpacity }
+
+    /// Shared by the icon circle and the value chip.
+    private var fillOpacity: Double { isSelected ? 0.22 : 0.12 }
 }
 
 /// Press-down highlight + subtle scale so tapping feels tactile. Tuned fast
