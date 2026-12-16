@@ -168,7 +168,7 @@ hier strenger dan bij de app-beschrijving).
 
 - [ ] Naam vrij? Zo niet: alternatief uit dit document gebruiken.
 - [ ] Zoekwoorden: geen woorden herhalen die al in naam/ondertitel staan (Apple negeert ze en het kost tekens).
-- [ ] Screenshots per taal: de app in die taal draaien (Edit Scheme → Run → Options → App Language) en dezelfde schermen schieten: home, actieve training (inspanning + rust), klaar-scherm, favorieten, paywall.
+- [x] Screenshots per taal staan in `appstore-screenshots/`: `iphone/` (6,9", 1320 × 2868) en `ipad/` (13", 2064 × 2752), telkens nl, en en fr. Opnieuw maken als een scherm wijzigt.
 - [ ] Support-URL en privacy policy-URL invullen (privacy policy idealiter ook in EN/FR — zie docs/PRIVACY.md).
 - [ ] App-privacy: "Data Not Collected" kiezen — de app verzamelt niets (favorieten staan in de privé-iCloud van de gebruiker).
-- [ ] Paywall-screenshot uploaden bij de IAP zelf (verplicht voor review).
+- [ ] Paywall-screenshot uploaden bij de IAP zelf (verplicht voor review): `appstore-screenshots/iphone/en/06-paywall.png`.
