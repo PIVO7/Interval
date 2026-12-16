@@ -4,7 +4,7 @@ import os
 /// `CueChannel` that plays bundled voice clips via `AVAudioEngine` +
 /// pre-loaded `AVAudioPCMBuffer`s.
 ///
-/// Clips live in `Interval/Resources/Audio/` and are bundled by
+/// Clips live in `Roundly/Resources/Audio/` and are bundled by
 /// XcodeGen's source glob. Each cue maps to one .m4a file via
 /// `clipName(for:)`. Buffers are decompressed into memory in
 /// `prepareForWorkout()` and reused for every emit during the workout.

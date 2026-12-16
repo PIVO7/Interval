@@ -28,7 +28,7 @@ import HealthKit
 ///
 /// 1. **Apple Developer Program** ($99/yr). HealthKit capability is unreliable
 ///    on Free Personal Teams.
-/// 2. In Xcode, target **Interval** → tab **Signing & Capabilities** →
+/// 2. In Xcode, target **Roundly** → tab **Signing & Capabilities** →
 ///    `+ Capability` → **HealthKit**.
 /// 3. Add to `Info.plist` (or `project.yml` properties):
 ///    - `NSHealthShareUsageDescription` → "Roundly gebruikt Apple Health om

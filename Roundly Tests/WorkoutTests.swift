@@ -1,5 +1,5 @@
 import Testing
-@testable import Interval
+@testable import Roundly
 
 @Suite("Workout model")
 struct WorkoutTests {

@@ -1,4 +1,4 @@
-name: Interval
+name: Roundly
 options:
   bundleIdPrefix: com.superapp
   developmentLanguage: nl
@@ -24,27 +24,28 @@ settings:
     DEVELOPMENT_TEAM: VB6FS3N78T
 
 targets:
-  Interval:
+  Roundly:
     type: application
     platform: iOS
     deploymentTarget: '18.0'
     settings:
       base:
+        # Keeps the old name: fixed since the first TestFlight upload.
         PRODUCT_BUNDLE_IDENTIFIER: com.superapp.interval
-        CODE_SIGN_ENTITLEMENTS: Interval/Interval.entitlements
+        CODE_SIGN_ENTITLEMENTS: Roundly/Roundly.entitlements
     entitlements:
-      path: Interval/Interval.entitlements
+      path: Roundly/Roundly.entitlements
       properties:
         # Favorites sync through the user's private iCloud database. The
         # container ID is repeated in FavoritesStore.swift. CloudKit announces
         # changes from other devices with silent pushes, hence aps-environment.
         com.apple.developer.icloud-container-identifiers:
-          - iCloud.com.superapp.interval
+          - iCloud.com.superapp.roundly
         com.apple.developer.icloud-services:
           - CloudKit
         aps-environment: development
     sources:
-      - path: Interval
+      - path: Roundly
         # Internal docs live next to the code but must not ship.
         excludes:
           - "**/*.docx"
@@ -56,10 +57,9 @@ targets:
           - "privacy-roundly-*.html"
           - styles.css
     info:
-      path: Interval/Info.plist
+      path: Roundly/Info.plist
       properties:
         CFBundleDevelopmentRegion: $(DEVELOPMENT_LANGUAGE)
-        # Home-screen name — NOT the target name ("Interval").
         CFBundleDisplayName: Roundly
         CFBundleExecutable: $(EXECUTABLE_NAME)
         CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
@@ -91,28 +91,28 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
 
-  Interval Tests:
+  Roundly Tests:
     type: bundle.unit-test
     platform: iOS
     deploymentTarget: '18.0'
     sources:
-      - path: Interval Tests
+      - path: Roundly Tests
     dependencies:
-      - target: Interval
+      - target: Roundly
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.superapp.interval.tests
         GENERATE_INFOPLIST_FILE: YES
 
 schemes:
-  Interval:
+  Roundly:
     build:
       targets:
-        Interval: all
-        Interval Tests: [test]
+        Roundly: all
+        Roundly Tests: [test]
     test:
       targets:
-        - Interval Tests
+        - Roundly Tests
     run:
       config: Debug
       # Local StoreKit testing — lets the Pro unlock purchase/restore flow run

@@ -1,7 +1,7 @@
 # Ambient audio files
 
 Drop the seven audio files listed below into this folder. They are picked up
-automatically because the whole `Interval/` directory is included as
+automatically because the whole `Roundly/` directory is included as
 sources in `project.yml`. Run `xcodegen generate` after adding them so Xcode
 sees the new resources.
 

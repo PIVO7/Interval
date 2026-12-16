@@ -2,7 +2,7 @@
 
 Referentie voor de visuele taal van Roundly, bedoeld om dezelfde stijl toe te
 passen op andere PIVO7-apps (o.a. Pump). Alle waarden komen rechtstreeks uit de
-code (`Interval/Theme/`); bij twijfel is de code de bron van waarheid.
+code (`Roundly/Theme/`); bij twijfel is de code de bron van waarheid.
 
 ## 1. Merkgevoel
 

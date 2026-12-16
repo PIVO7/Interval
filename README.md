@@ -1,14 +1,13 @@
-# Roundly (codebase: Interval)
+# Roundly
 
 Simpele, betrouwbare interval-timer voor iOS (work/rest/rounds) met stem-cues,
 haptics en sync tussen iPhone en iPad via iCloud, zonder account. De timer is
 volledig gratis; favorieten en trainingskleuren zitten achter een eenmalige
 "Roundly Pro"-aankoop (€4,99, non-consumable via StoreKit 2).
 
-In de App Store en op het beginscherm heet de app **Roundly** (volledige App Store-naam: **Roundly: Interval timer**). Het Xcode-project,
-de targets en de bundle-ID (`com.superapp.interval`) heten bewust nog "Interval":
-die zijn onzichtbaar voor gebruikers, en de bundle-ID en het IAP-product-ID
-kunnen na registratie niet meer wijzigen.
+De volledige App Store-naam is **Roundly: Interval timer**. Alleen de bundle-ID
+(`com.superapp.interval`) en het IAP-product-ID dragen nog de oude werknaam
+"Interval": die kunnen na registratie niet meer wijzigen, en gebruikers zien ze niet.
 
 ## Project opzetten (verse clone)
 
@@ -19,7 +18,7 @@ kunnen na registratie niet meer wijzigen.
 
    ```bash
    xcodegen generate
-   open "Interval.xcodeproj"
+   open "Roundly.xcodeproj"
    ```
 
    `project.pbxproj` wordt gegenereerd uit `project.yml` — nieuwe bestanden
@@ -28,7 +27,7 @@ kunnen na registratie niet meer wijzigen.
 3. **Tests:** Cmd+U, of:
 
    ```bash
-   xcodebuild test -project "Interval.xcodeproj" -scheme "Interval" \
+   xcodebuild test -project "Roundly.xcodeproj" -scheme "Roundly" \
      -destination 'platform=iOS Simulator,name=iPhone 17'
    ```
 
@@ -36,7 +35,7 @@ kunnen na registratie niet meer wijzigen.
 
 Favorieten staan in SwiftData en worden door CloudKit gespiegeld naar de
 privé-database van de gebruiker (`FavoritesStore.swift`, container
-`iCloud.com.superapp.interval`). Er is geen eigen backend.
+`iCloud.com.superapp.roundly`). Er is geen eigen backend.
 
 - Elke eigenschap van `WorkoutEntity` heeft een standaardwaarde nodig en
   `.unique` kan niet: eisen van CloudKit.
@@ -56,6 +55,6 @@ en TestFlight), `APP_STORE_COPY.md` (store-listing in NL/EN/FR) en
 De Pro-unlock is actief: `StoreManager.freeForEveryone` staat op `false`.
 Terug naar volledig gratis shippen = die ene vlag op `true` zetten.
 
-Het iOS 26-icoon is `Interval/AppIcon.icon` (Icon Composer, Liquid Glass).
+Het iOS 26-icoon is `Roundly/AppIcon.icon` (Icon Composer, Liquid Glass).
 De platte 1024 PNG in `Assets.xcassets` blijft de fallback voor iOS 18.
 Open het `.icon`-bestand in Icon Composer om glass, dark en tinted te tunen.

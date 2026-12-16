@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "06EF7A6AFED6A8783BF3E747"
-               BuildableName = "Interval.app"
-               BlueprintName = "Interval"
-               ReferencedContainer = "container:Interval.xcodeproj">
+               BlueprintIdentifier = "FD62037D4CBA9F99E2F9BA0B"
+               BuildableName = "Roundly.app"
+               BlueprintName = "Roundly"
+               ReferencedContainer = "container:Roundly.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -29,10 +29,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "2EFE02810F71E55BF14D2999"
-               BuildableName = "Interval Tests.xctest"
-               BlueprintName = "Interval Tests"
-               ReferencedContainer = "container:Interval.xcodeproj">
+               BlueprintIdentifier = "95CF9F4C8816198C0C188126"
+               BuildableName = "Roundly Tests.xctest"
+               BlueprintName = "Roundly Tests"
+               ReferencedContainer = "container:Roundly.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -46,10 +46,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "06EF7A6AFED6A8783BF3E747"
-            BuildableName = "Interval.app"
-            BlueprintName = "Interval"
-            ReferencedContainer = "container:Interval.xcodeproj">
+            BlueprintIdentifier = "FD62037D4CBA9F99E2F9BA0B"
+            BuildableName = "Roundly.app"
+            BlueprintName = "Roundly"
+            ReferencedContainer = "container:Roundly.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -58,10 +58,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "2EFE02810F71E55BF14D2999"
-               BuildableName = "Interval Tests.xctest"
-               BlueprintName = "Interval Tests"
-               ReferencedContainer = "container:Interval.xcodeproj">
+               BlueprintIdentifier = "95CF9F4C8816198C0C188126"
+               BuildableName = "Roundly Tests.xctest"
+               BlueprintName = "Roundly Tests"
+               ReferencedContainer = "container:Roundly.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -82,10 +82,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "06EF7A6AFED6A8783BF3E747"
-            BuildableName = "Interval.app"
-            BlueprintName = "Interval"
-            ReferencedContainer = "container:Interval.xcodeproj">
+            BlueprintIdentifier = "FD62037D4CBA9F99E2F9BA0B"
+            BuildableName = "Roundly.app"
+            BlueprintName = "Roundly"
+            ReferencedContainer = "container:Roundly.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>
@@ -104,10 +104,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "06EF7A6AFED6A8783BF3E747"
-            BuildableName = "Interval.app"
-            BlueprintName = "Interval"
-            ReferencedContainer = "container:Interval.xcodeproj">
+            BlueprintIdentifier = "FD62037D4CBA9F99E2F9BA0B"
+            BuildableName = "Roundly.app"
+            BlueprintName = "Roundly"
+            ReferencedContainer = "container:Roundly.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

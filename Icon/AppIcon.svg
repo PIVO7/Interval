@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Composited app icon source - merges IntervalIcon_Background.svg and
-  IntervalIcon_Foreground.svg into a single 1024x1024 file ready for
+  Composited app icon source - merges RoundlyIcon_Background.svg and
+  RoundlyIcon_Foreground.svg into a single 1024x1024 file ready for
   rendering to PNG (qlmanage -t -s 1024 -o out AppIcon.svg).
 
-  iOS 26 Liquid Glass lives in Interval/AppIcon.icon (Icon Composer).
+  iOS 26 Liquid Glass lives in Roundly/AppIcon.icon (Icon Composer).
   That package splits the stopwatch into Ring / Hand / Crown layers
   so the system can apply glass per piece. This SVG remains the flat
   composite for the iOS 18 asset-catalog fallback.
@@ -22,7 +22,7 @@
   <rect width="1024" height="1024" fill="url(#warmGradient)"/>
 
   <!-- Foreground: white stopwatch (shifted up 37px so top + bottom
-       empty space match — see IntervalIcon_Foreground.svg for the math) -->
+       empty space match — see RoundlyIcon_Foreground.svg for the math) -->
   <rect x="470" y="163" width="84" height="48" rx="16" fill="white"/>
   <rect x="494" y="203" width="36" height="40" fill="white"/>
   <circle cx="512" cy="535" r="290"

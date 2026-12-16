@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 @main
-struct IntervalApp: App {
+struct RoundlyApp: App {
     @State private var workoutStore = WorkoutStore()
     // No default here — built once in init() and shared with the cue stack,
     // so there's no throwaway instance.

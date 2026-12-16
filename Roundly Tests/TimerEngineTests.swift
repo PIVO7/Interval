@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import Interval
+@testable import Roundly
 
 /// Tests cover the phase state machine via `skip()`. Real-time tick-based
 /// progression is not exercised here — that would require injecting a

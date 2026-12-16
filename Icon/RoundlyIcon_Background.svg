@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  App icon background layer — paired with IntervalIcon_Foreground.svg.
+  App icon background layer — paired with RoundlyIcon_Foreground.svg.
 
   Layered for Apple Icon Composer (iOS 26 Liquid Glass):
-  - The live icon is Interval/AppIcon.icon; this SVG documents the
+  - The live icon is Roundly/AppIcon.icon; this SVG documents the
     brand gradient (coral -> amber) that Icon Composer applies as a
     native fill rather than an imported image.
   - Matches AppTheme.workGradient so the app icon sits visually in the

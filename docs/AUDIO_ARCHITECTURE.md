@@ -482,7 +482,7 @@ extra taal toegevoegd worden, dan migreren we naar de gelokaliseerde
 opzet onderaan.
 
 ```
-Interval/
+Roundly/
 └── Resources/
     ├── Audio/                          (English voice clips, niet gelokaliseerd)
     │   ├── cue_three.m4a               ("Three")
@@ -526,7 +526,7 @@ naar de actieve locale. Geen runtime branching nodig.
   alle synth-rendering. Geen dual-path meer.
 - `AudioEngine.HapticStyle` enum — vervangen door AHAP-patterns.
 - `AudioEngine.shared` singleton — vervangen door dependency-injected
-  `CueOrchestrator` in `IntervalApp` als `.environment(...)`.
+  `CueOrchestrator` in `RoundlyApp` als `.environment(...)`.
 - `TimerEngine.isHeadlessForTesting` flag — niet meer nodig zodra
   cues door een mockable orchestrator gaan.
 
@@ -579,7 +579,7 @@ Te behouden:
 3. `VoicePlayer` schrijven met synth-buffers gegenereerd vanuit huidige
    marimba-code → drop-in compatible met huidige cues.
 4. `HapticPlayer` met simple impacts (geen AHAP nog, eerst de plumbing).
-5. `IntervalApp` injecteert `CueOrchestrator` via `.environment(...)`.
+5. `RoundlyApp` injecteert `CueOrchestrator` via `.environment(...)`.
 6. `TimerEngine` constructor accepteert `CueOrchestrator` i.p.v.
    `AudioSettings`. Bestaande callsites omschrijven.
 7. Tests: `MockCueOrchestrator`, `TimerEngineTests` migreren.

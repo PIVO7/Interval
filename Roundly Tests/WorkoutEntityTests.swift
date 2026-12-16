@@ -1,7 +1,7 @@
 import Testing
 import Foundation
 import SwiftData
-@testable import Interval
+@testable import Roundly
 
 @Suite("WorkoutEntity ↔ Workout conversion")
 struct WorkoutEntityTests {

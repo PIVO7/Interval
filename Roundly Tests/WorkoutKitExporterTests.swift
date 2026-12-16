@@ -1,6 +1,6 @@
 import Testing
 import WorkoutKit
-@testable import Interval
+@testable import Roundly
 
 @Suite("WorkoutKitExporter conversion")
 @MainActor
