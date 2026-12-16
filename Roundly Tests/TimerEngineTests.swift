@@ -21,6 +21,10 @@ struct TimerEngineTests {
 
         func prepareForWorkout() { prepareCalls += 1 }
         func emit(_ cue: WorkoutCue) { emittedCues.append(cue) }
+        private(set) var pauseCalls: Int = 0
+        private(set) var resumeCalls: Int = 0
+        func workoutDidPause() { pauseCalls += 1 }
+        func workoutDidResume() { resumeCalls += 1 }
         func workoutDidEnd() { endCalls += 1 }
     }
 
@@ -600,5 +604,69 @@ struct TimerEngineTests {
         #expect(engine.secondsLeft == 4)
         // At most the first transition's cue plus one for the landing phase.
         #expect(cues.emittedCues.count - cuesBefore <= 2)
+    }
+
+    // MARK: - Trained time
+
+    @Test("A workout without skips counts every round and the planned time")
+    func trainedTimeFullWorkout() {
+        let clock = TestClock()
+        let engine = makeClockedEngine(workSeconds: 10, restSeconds: 5, rounds: 3, clock: clock, cues: MockCueOrchestrator())
+        engine.skip()
+        for _ in 0..<45 {
+            clock.date += 1
+            engine.tick()
+        }
+        #expect(isFinished(engine.phase))
+        #expect(engine.completedRounds == 3)
+        #expect(Int(engine.trainedTime.rounded()) == engine.workout.totalSeconds)
+    }
+
+    @Test("Skipped phases don't count as trained")
+    func trainedTimeSkipped() {
+        let clock = TestClock()
+        let engine = makeClockedEngine(workSeconds: 30, restSeconds: 15, rounds: 2, clock: clock, cues: MockCueOrchestrator())
+        engine.skip()        // countdown -> work 1
+        clock.date += 4
+        engine.skip()        // 4s of work -> rest
+        engine.skip()        // -> work 2
+        engine.skip()        // -> finished
+        #expect(isFinished(engine.phase))
+        #expect(engine.completedRounds == 0)
+        #expect(Int(engine.trainedTime.rounded()) == 4)
+    }
+
+    @Test("Paused time doesn't count, also when skipping while paused")
+    func trainedTimePaused() {
+        let clock = TestClock()
+        let cues = MockCueOrchestrator()
+        let engine = makeClockedEngine(workSeconds: 30, restSeconds: 15, rounds: 2, clock: clock, cues: cues)
+        engine.skip()
+        clock.date += 5
+        engine.togglePause()
+        clock.date += 60
+        engine.togglePause()
+        clock.date += 5
+        engine.togglePause()
+        clock.date += 60
+        engine.skip()        // 10s of work -> rest, still paused
+        #expect(Int(engine.trainedTime.rounded()) == 10)
+        #expect(cues.pauseCalls == 2)
+        #expect(cues.resumeCalls == 1)
+    }
+
+    @Test("Restart clears the trained time and resumes the cues")
+    func restartClearsTrainedTime() {
+        let clock = TestClock()
+        let cues = MockCueOrchestrator()
+        let engine = makeClockedEngine(workSeconds: 10, restSeconds: 0, rounds: 1, clock: clock, cues: cues)
+        engine.skip()
+        clock.date += 10
+        engine.tick()
+        #expect(engine.completedRounds == 1)
+        engine.restart()
+        #expect(engine.completedRounds == 0)
+        #expect(engine.trainedTime == 0)
+        #expect(cues.resumeCalls == 1)
     }
 }

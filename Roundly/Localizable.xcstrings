@@ -56,6 +56,22 @@
         }
       }
     },
+    "Aan de slag" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get started"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer"
+          }
+        }
+      }
+    },
     "Aankoop in behandeling" : {
       "localizations" : {
         "en" : {
@@ -174,6 +190,24 @@
         }
       }
     },
+    "Amber" : {
+      "comment" : "Colour theme name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amber"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambre"
+          }
+        }
+      }
+    },
     "Ambient geluiden" : {
       "comment" : "Onboarding feature title",
       "extractionState" : "stale",
@@ -254,6 +288,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Begin..."
+          }
+        }
+      }
+    },
+    "Bessen" : {
+      "comment" : "Colour theme name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berry"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baies"
           }
         }
       }
@@ -401,6 +453,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de joindre l'App Store. Vérifiez votre connexion et réessayez."
+          }
+        }
+      }
+    },
+    "De timer is gratis. Met Pro bewaar je favorieten en kies je kleurthema's. Eenmalig %@, geen abonnement." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The timer is free. With Pro you save favorites and pick color themes. %@ once, no subscription."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le minuteur est gratuit. Avec Pro, enregistrez vos favoris et choisissez vos thèmes de couleurs. %@ une seule fois, sans abonnement."
+          }
+        }
+      }
+    },
+    "De timer is gratis. Met Pro bewaar je favorieten en kies je kleurthema's. Eenmalige aankoop, geen abonnement." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The timer is free. With Pro you save favorites and pick color themes. One-time purchase, no subscription."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le minuteur est gratuit. Avec Pro, enregistrez vos favoris et choisissez vos thèmes de couleurs. Achat unique, sans abonnement."
           }
         }
       }
@@ -577,6 +661,22 @@
         }
       }
     },
+    "Favorieten niet beschikbaar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorites unavailable"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoris indisponibles"
+          }
+        }
+      }
+    },
     "Geef je timer je eigen kleuren." : {
       "comment" : "Paywall benefit subtitle (colour themes)",
       "localizations" : {
@@ -630,6 +730,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geen geluid"
+          }
+        }
+      }
+    },
+    "Gepauzeerd" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paused"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pause"
           }
         }
       }
@@ -755,6 +871,22 @@
         }
       }
     },
+    "Herstellen mislukt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore failed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec de la restauration"
+          }
+        }
+      }
+    },
     "Hervat" : {
       "localizations" : {
         "en" : {
@@ -794,6 +926,56 @@
         }
       }
     },
+    "iCloud is niet beschikbaar. Je favorieten staan nu alleen op dit toestel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud isn't available. Your favorites are only on this device for now."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud n'est pas disponible. Vos favoris sont pour l'instant uniquement sur cet appareil."
+          }
+        }
+      }
+    },
+    "iCloud-synchronisatie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud sync"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronisation iCloud"
+          }
+        }
+      }
+    },
+    "Indigo" : {
+      "comment" : "Colour theme name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indigo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indigo"
+          }
+        }
+      }
+    },
     "Inspanning" : {
       "comment" : "WorkoutKit step display name for work intervals",
       "localizations" : {
@@ -811,57 +993,18 @@
         }
       }
     },
-    "Roundly" : {
-      "comment" : "App name — typically not translated",
+    "Instellingen" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Roundly"
+            "value" : "Settings"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Roundly"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Roundly"
-          }
-        }
-      }
-    },
-    "Roundly Pro" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Roundly Pro"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Roundly Pro"
-          }
-        }
-      }
-    },
-    "Roundly Pro actief" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Roundly Pro active"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Roundly Pro actif"
+            "value" : "Réglages"
           }
         }
       }
@@ -901,6 +1044,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre achat est en attente d'approbation. Dès qu'il sera validé, Roundly Pro se déverrouillera automatiquement."
+          }
+        }
+      }
+    },
+    "Je favorieten staan op al je apparaten met hetzelfde Apple-account." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your favorites are on all your devices with the same Apple Account."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos favoris sont sur tous vos appareils associés au même compte Apple."
+          }
+        }
+      }
+    },
+    "Je favorieten synchroniseren automatisch via iCloud." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your favorites sync automatically through iCloud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos favoris se synchronisent automatiquement via iCloud."
+          }
+        }
+      }
+    },
+    "Je favorieten zijn nu niet beschikbaar. Start Roundly opnieuw en probeer het nog eens." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your favorites aren't available right now. Restart Roundly and try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos favoris ne sont pas disponibles pour le moment. Redémarrez Roundly et réessayez."
           }
         }
       }
@@ -1007,6 +1198,24 @@
         }
       }
     },
+    "Koraal" : {
+      "comment" : "Colour theme name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coral"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corail"
+          }
+        }
+      }
+    },
     "Laatste ronde" : {
       "localizations" : {
         "en" : {
@@ -1058,6 +1267,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Log out"
+          }
+        }
+      }
+    },
+    "Magma" : {
+      "comment" : "Colour theme name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magma"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magma"
           }
         }
       }
@@ -1281,22 +1508,6 @@
         }
       }
     },
-    "Ontgrendel Roundly Pro" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock Roundly Pro"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Déverrouiller Roundly Pro"
-          }
-        }
-      }
-    },
     "Ontgrendel met Roundly Pro" : {
       "localizations" : {
         "en" : {
@@ -1313,6 +1524,22 @@
         }
       }
     },
+    "Ontgrendel Roundly Pro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock Roundly Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déverrouiller Roundly Pro"
+          }
+        }
+      }
+    },
     "Ontgrendel voor %@" : {
       "localizations" : {
         "en" : {
@@ -1325,6 +1552,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déverrouiller pour %@"
+          }
+        }
+      }
+    },
+    "Op iPhone en iPad" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On iPhone and iPad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur iPhone et iPad"
           }
         }
       }
@@ -1486,6 +1729,22 @@
         }
       }
     },
+    "Privacybeleid" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy policy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
+          }
+        }
+      }
+    },
     "Pro" : {
       "localizations" : {
         "en" : {
@@ -1613,6 +1872,61 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ronden"
+          }
+        }
+      }
+    },
+    "Roundly" : {
+      "comment" : "App name — typically not translated",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roundly"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roundly"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roundly"
+          }
+        }
+      }
+    },
+    "Roundly Pro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roundly Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roundly Pro"
+          }
+        }
+      }
+    },
+    "Roundly Pro actief" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roundly Pro active"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roundly Pro actif"
           }
         }
       }
@@ -2087,6 +2401,22 @@
         }
       }
     },
+    "Training beëindigd" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workout ended"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entraînement terminé"
+          }
+        }
+      }
+    },
     "Training starten" : {
       "comment" : "Primary CTA on the Home screen",
       "localizations" : {
@@ -2249,6 +2579,7 @@
       }
     },
     "Verwijder" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2503,56 +2834,6 @@
         }
       }
     },
-    "Privacybeleid" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy policy"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Politique de confidentialité"
-          }
-        }
-      }
-    },
-    "Herstellen mislukt" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore failed"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Échec de la restauration"
-          }
-        }
-      }
-    },
-    "Koraal" : {
-      "comment" : "Colour theme name",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coral"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Corail"
-          }
-        }
-      }
-    },
     "Zonsondergang" : {
       "comment" : "Colour theme name",
       "extractionState" : "manual",
@@ -2567,222 +2848,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coucher de soleil"
-          }
-        }
-      }
-    },
-    "Magma" : {
-      "comment" : "Colour theme name",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Magma"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Magma"
-          }
-        }
-      }
-    },
-    "Bessen" : {
-      "comment" : "Colour theme name",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Berry"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Baies"
-          }
-        }
-      }
-    },
-    "Amber" : {
-      "comment" : "Colour theme name",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Amber"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ambre"
-          }
-        }
-      }
-    },
-    "Indigo" : {
-      "comment" : "Colour theme name",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Indigo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Indigo"
-          }
-        }
-      }
-    },
-    "De timer is gratis. Met Pro bewaar je favorieten en kies je kleurthema's. Eenmalig %@, geen abonnement." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The timer is free. With Pro you save favorites and pick color themes. %@ once, no subscription."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le minuteur est gratuit. Avec Pro, enregistrez vos favoris et choisissez vos thèmes de couleurs. %@ une seule fois, sans abonnement."
-          }
-        }
-      }
-    },
-    "De timer is gratis. Met Pro bewaar je favorieten en kies je kleurthema's. Eenmalige aankoop, geen abonnement." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The timer is free. With Pro you save favorites and pick color themes. One-time purchase, no subscription."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le minuteur est gratuit. Avec Pro, enregistrez vos favoris et choisissez vos thèmes de couleurs. Achat unique, sans abonnement."
-          }
-        }
-      }
-    },
-    "Instellingen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Settings"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réglages"
-          }
-        }
-      }
-    },
-    "Aan de slag" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get started"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Commencer"
-          }
-        }
-      }
-    },
-    "Op iPhone en iPad" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On iPhone and iPad"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sur iPhone et iPad"
-          }
-        }
-      }
-    },
-    "Je favorieten synchroniseren automatisch via iCloud." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your favorites sync automatically through iCloud."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vos favoris se synchronisent automatiquement via iCloud."
-          }
-        }
-      }
-    },
-    "iCloud-synchronisatie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud sync"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Synchronisation iCloud"
-          }
-        }
-      }
-    },
-    "Je favorieten staan op al je apparaten met hetzelfde Apple-account." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your favorites are on all your devices with the same Apple Account."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vos favoris sont sur tous vos appareils associés au même compte Apple."
-          }
-        }
-      }
-    },
-    "iCloud is niet beschikbaar. Je favorieten staan nu alleen op dit toestel." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud isn't available. Your favorites are only on this device for now."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iCloud n'est pas disponible. Vos favoris sont pour l'instant uniquement sur cet appareil."
           }
         }
       }

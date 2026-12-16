@@ -16,6 +16,11 @@ final class TimerEngine {
     var secondsLeft: Int = 0
     var currentRound: Int = 1
     var isPaused: Bool = false
+    /// What was really trained, for the finished screen: time spent in work
+    /// and rest without pauses or skipped parts, and the rounds whose work
+    /// phase ran to the end.
+    private(set) var trainedTime: TimeInterval = 0
+    private(set) var completedRounds: Int = 0
 
     // MARK: - Config
     //
@@ -82,17 +87,20 @@ final class TimerEngine {
             }
             pausedAt = nil
             isPaused = false
+            cues.workoutDidResume()
             scheduleTimer()
             tick()
         } else {
             pausedAt = now()
             isPaused = true
             tickTask?.cancel()
+            cues.workoutDidPause()
         }
     }
 
     func skip() {
         // A manual skip starts the next phase from this moment.
+        recordTrainedTime(until: pausedAt ?? now())
         advancePhase(at: now())
         // Skipping while paused: the new phase was just anchored at now,
         // but the pause started earlier. Without re-anchoring, resume would
@@ -104,16 +112,17 @@ final class TimerEngine {
     }
 
     /// Reset the engine for a fresh run of the same workout, called
-    /// from the FinishedView's "Nogmaals" button. Audio session and
-    /// channels stay alive (we deliberately didn't tear them down at
-    /// `.finished`) so the restart is instant — no ducking flicker
-    /// against background music.
+    /// from the FinishedView's "Herhaal" button. The cue channels stay
+    /// prepared after `.finished`, so they only need to resume.
     func restart() {
         tickTask?.cancel()
         currentRound = 1
         isPaused = false
         pausedAt = nil
         isCatchingUp = false
+        trainedTime = 0
+        completedRounds = 0
+        cues.workoutDidResume()
         startCountdown()
     }
 
@@ -185,6 +194,7 @@ final class TimerEngine {
             // ended, not `Date.now` — otherwise each catch-up step would
             // reset the timeline and we'd only ever advance one phase.
             let transitionedAt = phaseEndsAt
+            recordTrainedTime(until: transitionedAt)
             advancePhase(at: transitionedAt)
             didAdvance = true
             guardCounter += 1
@@ -293,6 +303,7 @@ final class TimerEngine {
             // ~250 ms after a boundary — more when the run loop stalls —
             // and anchoring to `now` would add that delay to every phase,
             // gradually stretching the whole workout.
+            recordTrainedTime(until: phaseEndsAt)
             advancePhase(at: phaseEndsAt)
             // Still behind after that (the tick loop was suspended for
             // longer than the new phase lasts): fast-forward silently
@@ -300,6 +311,20 @@ final class TimerEngine {
             if !isPaused, !isFinished, now() >= phaseEndsAt {
                 recomputeFromWallClock()
             }
+        }
+    }
+
+    /// Add the current phase to the totals, just before leaving it.
+    private func recordTrainedTime(until end: Date) {
+        let elapsed = min(max(0, end.timeIntervalSince(phaseStartedAt)), TimeInterval(phaseTotal))
+        switch phase {
+        case .work:
+            trainedTime += elapsed
+            if Int(elapsed.rounded()) >= phaseTotal { completedRounds += 1 }
+        case .rest:
+            trainedTime += elapsed
+        case .countdown, .finished:
+            break
         }
     }
 
@@ -361,15 +386,16 @@ final class TimerEngine {
             phase = .finished
             tickTask?.cancel()
             secondsLeft = 0
-            if !isCatchingUp {
+            if isCatchingUp {
+                cues.workoutDidPause()
+            } else {
                 cues.emit(.finished)
             }
             // Do NOT call `cues.workoutDidEnd()` here — that immediately
             // stops the audio engine, cutting the just-scheduled "finished"
-            // cue mid-playback. Lifecycle teardown happens via `stop()`,
+            // cue mid-playback; the voice channel stops itself after it. Lifecycle teardown happens via `stop()`,
             // called from `ActiveTrainingView.onDisappear` when the user
-            // dismisses the finished screen. The session stays active
-            // until then so the celebratory cue gets to play out fully.
+            // dismisses the finished screen.
         }
     }
 }

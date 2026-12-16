@@ -27,6 +27,13 @@ protocol CueChannel: AnyObject {
     /// "three, two, one, GO" sequence).
     func emit(_ cue: WorkoutCue)
 
+    /// The timer stopped (paused, or finished without a cue) but the workout
+    /// screen is still open. Stop anything that keeps the app running.
+    func workoutDidPause()
+
+    /// The timer runs again, after a pause or for a repeat.
+    func workoutDidResume()
+
     /// Release resources and stop engines. Called when the workout
     /// ends or the active view is dismissed.
     func workoutDidEnd()
@@ -40,5 +47,7 @@ protocol CueChannel: AnyObject {
 }
 
 extension CueChannel {
+    func workoutDidPause() {}
+    func workoutDidResume() {}
     func resumeAfterInterruption() {}
 }

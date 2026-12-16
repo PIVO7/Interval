@@ -14,6 +14,10 @@ import os
 /// instantiation, because the AAC decode happens once at load time
 /// rather than on every cue.
 ///
+/// Owns the audio session. While the timer runs the engine stays on, which
+/// also keeps the app alive on a locked phone. It stops when the workout is
+/// paused or finished, so a forgotten timer doesn't drain the battery.
+///
 /// Audio spec: clips are expected at 44.1 kHz stereo AAC m4a, which
 /// matches `AVAudioFormat(standardFormatWithSampleRate: 44100,
 /// channels: 2)`. If a clip is missing or has a mismatched format,
@@ -28,7 +32,13 @@ final class VoicePlayer: CueChannel {
     private let engine = AVAudioEngine()
     private let playerNode = AVAudioPlayerNode()
 
+    private let session = AudioSessionController()
+
     private var buffers: [BufferKey: AVAudioPCMBuffer] = [:]
+    private var isTimerRunning = false
+    private var cueEndTask: Task<Void, Never>?
+    /// How long other audio stays lowered after a clip.
+    private static let duckTail: TimeInterval = 0.4
 
     /// `BufferKey` includes the countdown second so 3/2/1 each get
     /// their own pre-loaded buffer (different voice clips per digit).
@@ -56,13 +66,25 @@ final class VoicePlayer: CueChannel {
         engine.connect(playerNode,
                        to: engine.mainMixerNode,
                        format: Self.voiceFormat)
+        // Connecting or removing AirPods stops the engine. Restart it right
+        // away: on a locked phone iOS would otherwise suspend the timer.
+        NotificationCenter.default.addObserver(
+            forName: .AVAudioEngineConfigurationChange,
+            object: engine,
+            queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.restartIfNeeded() }
+        }
     }
 
     func prepareForWorkout() {
         // Idempotent after a pause: buffers are decoded once and reused
         // for the whole workout, so skip the (expensive) AAC re-decode
         // when they're already loaded.
+        isTimerRunning = true
+        guard isEnabled else { return }
         if buffers.isEmpty { loadBuffers() }
+        session.activate()
         startEngine()
     }
 
@@ -71,8 +93,31 @@ final class VoicePlayer: CueChannel {
     /// does not resume on its own; without this, voice cues would go
     /// silently dead for the rest of the workout.
     func resumeAfterInterruption() {
-        guard isEnabled else { return }
+        restartIfNeeded()
+    }
+
+    func workoutDidPause() {
+        isTimerRunning = false
+        cueEndTask?.cancel()
+        stopAudio()
+    }
+
+    func workoutDidResume() {
+        cueEndTask?.cancel()
+        prepareForWorkout()
+    }
+
+    private func restartIfNeeded() {
+        guard isTimerRunning, isEnabled, !engine.isRunning else { return }
+        log.notice("Restarting stopped audio engine")
+        session.activate()
         startEngine()
+    }
+
+    private func stopAudio() {
+        playerNode.stop()
+        engine.stop()
+        session.deactivate()
     }
 
     private func startEngine() {
@@ -90,11 +135,13 @@ final class VoicePlayer: CueChannel {
 
     func emit(_ cue: WorkoutCue) {
         guard let buffer = buffers[bufferKey(for: cue)] else { return }
+        session.duck()
         // Self-heal: the engine can be stopped by interruption paths that
         // never deliver a recoverable `.ended` (hard session takeover, media
         // services reset). Restarting here means the worst case is one
         // missed cue, never a silently dead rest-of-workout.
         if !engine.isRunning { startEngine() }
+        log.debug("Cue \(self.clipName(for: self.bufferKey(for: cue)), privacy: .public), engine running: \(self.engine.isRunning)")
         // `.interrupts` makes back-to-back cues (e.g. 3→2→1→GO)
         // replace the previous playback instead of queueing — the
         // older one would otherwise tail into the new cue.
@@ -102,11 +149,29 @@ final class VoicePlayer: CueChannel {
                                   at: nil,
                                   options: [.interrupts],
                                   completionHandler: nil)
+        let clipLength = Double(buffer.frameLength) / buffer.format.sampleRate
+        if case .finished = cue { isTimerRunning = false }
+        cueEndTask?.cancel()
+        cueEndTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(clipLength + Self.duckTail))
+            guard !Task.isCancelled else { return }
+            self?.cueDidEnd()
+        }
+    }
+
+    private func cueDidEnd() {
+        if isTimerRunning {
+            session.unduck()
+        } else {
+            // The workout is done, or a phase was skipped while paused.
+            stopAudio()
+        }
     }
 
     func workoutDidEnd() {
-        playerNode.stop()
-        engine.stop()
+        isTimerRunning = false
+        cueEndTask?.cancel()
+        stopAudio()
         buffers.removeAll()
     }
 

@@ -86,13 +86,16 @@ struct FavoritesView: View {
     /// discovering the gate mid-save on the training screen.
     private var emptyState: some View {
         ContentUnavailableView {
-            Label("Nog geen favorieten", systemImage: "heart")
+            Label(FavoritesStore.isUnavailable ? "Favorieten niet beschikbaar" : "Nog geen favorieten",
+                  systemImage: "heart")
         } description: {
-            Text(pro.isUnlocked
+            Text(FavoritesStore.isUnavailable
+                 ? "Je favorieten zijn nu niet beschikbaar. Start Roundly opnieuw en probeer het nog eens."
+                 : pro.isUnlocked
                  ? "Sla je veelgebruikte intervallen op vanaf het trainingsscherm."
                  : "Bewaar je veelgebruikte intervallen met Roundly Pro.")
         } actions: {
-            if !pro.isUnlocked {
+            if !pro.isUnlocked, !FavoritesStore.isUnavailable {
                 // iOS 26+: the kit's "Glass Prominent" capsule, matching the
                 // Home screen's primary CTA. Bordered-prominent fallback.
                 if #available(iOS 26.0, *) {

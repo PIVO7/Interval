@@ -74,12 +74,12 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         LSRequiresIPhoneOS: true
         UIApplicationSupportsIndirectInputEvents: true
-        # Only for iCloud's silent pushes, so favorites from another device
-        # arrive. The timer itself runs foreground-only in 1.0.
-        # If the user backgrounds the app the OS suspends us within a few
-        # seconds; recomputeFromWallClock fast-forwards through the missed
-        # phases when the user returns.
-        UIBackgroundModes: [ remote-notification ]
+        # audio: voice cues keep going on a locked phone while a workout runs
+        # (see VoicePlayer). With signal tones off there is nothing to play, so
+        # iOS suspends the app and recomputeFromWallClock catches up on return.
+        # remote-notification: iCloud's silent pushes, so favorites from
+        # another device arrive.
+        UIBackgroundModes: [ audio, remote-notification ]
         UILaunchStoryboardName: LaunchScreen
         UIRequiredDeviceCapabilities: [ arm64 ]
         UISupportedInterfaceOrientations:

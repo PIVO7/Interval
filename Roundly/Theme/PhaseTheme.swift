@@ -3,13 +3,10 @@ import SwiftUI
 /// A curated work/rest colour pairing for the active workout screen — a Pro
 /// feature. Each phase renders a two-stop gradient (`base → deep`).
 ///
-/// Contrast note: white text/controls sit over these gradients. The deep
-/// (bottom) stops land ≈3–4:1; the lighter base (top) stops are below WCAG AA
-/// and rely on the large, heavy timer numerals for legibility — the same
-/// trade-off the app's original hardcoded Coral/Sage made. Presets are tuned
-/// to stay within that established range (no theme is meaningfully worse than
-/// the default). If strict AA is ever needed, add a dark scrim behind the text
-/// rather than darkening the palettes.
+/// Contrast note: white timer numerals and labels sit over these gradients, so
+/// every stop has at least 3:1 contrast with white — the WCAG minimum for large
+/// text, checked in `PhaseThemeTests`. The smaller text at the top and bottom
+/// gets an extra scrim in `ActiveTrainingView`.
 ///
 /// Presets only — no free colour picker — so every combination stays on-brand
 /// and within the contrast envelope above. Most pairs follow the "warm = work,
@@ -41,18 +38,17 @@ struct PhaseTheme: Identifiable, Hashable, Sendable {
 }
 
 extension PhaseTheme {
-    /// The default — identical to the app's original hardcoded Coral/Sage look,
-    /// so free users (and anyone who never changes it) see no difference.
+    /// The default, and the only theme for free users.
     static let coral = PhaseTheme(
         id: "coral", nameKey: "Koraal",
-        workBase: 0xE8826B, workDeep: 0xC76A48,
-        restBase: 0xA8B89C, restDeep: 0x5B8071,
+        workBase: 0xD97963, workDeep: 0xC76A48,
+        restBase: 0x8A9880, restDeep: 0x5B8071,
         finishedDeep: 0x3D6353
     )
 
     static let sunset = PhaseTheme(
         id: "sunset", nameKey: "Zonsondergang",
-        workBase: 0xF2935C, workDeep: 0xD06E33,
+        workBase: 0xD27F4E, workDeep: 0xD06E33,
         restBase: 0x8E7BB5, restDeep: 0x584A86,
         finishedDeep: 0x3C3160
     )
@@ -66,22 +62,22 @@ extension PhaseTheme {
 
     static let berry = PhaseTheme(
         id: "berry", nameKey: "Bessen",
-        workBase: 0xE2738F, workDeep: 0xBE4A69,
-        restBase: 0x5DAFA9, restDeep: 0x357E79,
+        workBase: 0xDF718D, workDeep: 0xBE4A69,
+        restBase: 0x54A09A, restDeep: 0x357E79,
         finishedDeep: 0x24524E
     )
 
     static let amber = PhaseTheme(
         id: "amber", nameKey: "Amber",
-        workBase: 0xF0AB54, workDeep: 0xCC8527,
-        restBase: 0x84AE89, restDeep: 0x507F58,
+        workBase: 0xC08841, workDeep: 0xCC8527,
+        restBase: 0x769D7B, restDeep: 0x507F58,
         finishedDeep: 0x345B3D
     )
 
     static let indigo = PhaseTheme(
         id: "indigo", nameKey: "Indigo",
         workBase: 0x7C88DE, workDeep: 0x4E5BBE,
-        restBase: 0xE6A0A4, restDeep: 0xC06E76,
+        restBase: 0xBF8487, restDeep: 0xC06E76,
         finishedDeep: 0x8A4C55
     )
 

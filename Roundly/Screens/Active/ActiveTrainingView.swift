@@ -16,6 +16,11 @@ struct ActiveTrainingView: View {
         ZStack {
             phaseBackground.ignoresSafeArea()
             legibilityScrim
+            // Dims the whole screen, so a pause is visible from a distance.
+            Color.black.opacity(engine.isPaused ? 0.4 : 0)
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+                .animation(.easeInOut(duration: 0.25), value: engine.isPaused)
             switch engine.phase {
             case .countdown(let n):
                 CountdownView(count: n)
@@ -26,6 +31,8 @@ struct ActiveTrainingView: View {
             case .finished:
                 FinishedView(
                     workout: engine.workout,
+                    completedRounds: engine.completedRounds,
+                    trainedSeconds: Int(engine.trainedTime.rounded()),
                     onHome: { onClose() },
                     onRestart: { engine.restart() }
                 )
@@ -207,8 +214,18 @@ struct ActiveTrainingView: View {
                 .minimumScaleFactor(0.3)
                 .contentTransition(.numericText(countsDown: true))
                 .animation(.easeOut(duration: 0.3), value: engine.secondsLeft)
+
+                if engine.isPaused {
+                    Label("Gepauzeerd", systemImage: "pause.fill")
+                        .font(.system(.title2, design: .rounded, weight: .bold))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
+                        .transition(.opacity)
+                }
             }
             .padding(ringStroke * 1.5)
+            .animation(.easeInOut(duration: 0.25), value: engine.isPaused)
         }
         // The stroke is centred on the circle's edge; keep it inside.
         .padding(ringStroke / 2)

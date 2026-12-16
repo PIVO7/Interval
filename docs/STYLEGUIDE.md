@@ -18,9 +18,9 @@ alles wat tapbaar is drukt zichtbaar in en geeft een haptic.
 
 | Token | Hex | Gebruik |
 |---|---|---|
-| `coral` | `#E8826B` | Primair merk, work-fase, accenten |
+| `coral` | `#E8826B` | Primair merk, accenten |
 | `amber` | `#F4B860` | Secundair merk, gradient-partner van coral |
-| `sage` | `#A8B89C` | Rust/kalmte, rest-fase |
+| `sage` | `#A8B89C` | Rust/kalmte |
 | `cream` | `#FAF6F1` | Lichte achtergrond |
 
 ### Diepe varianten (onderste gradient-stops)

@@ -21,8 +21,10 @@ struct RoundlyApp: App {
         let settings = AudioSettings()
         _audioSettings = State(initialValue: settings)
         _cueOrchestrator = State(initialValue: .makeDefault(settings: settings))
+        // Only fails if even an empty in-memory store can't be created, which
+        // would be a mistake in the model itself.
         do {
-            modelContainer = try FavoritesStore.makeContainer()
+            modelContainer = try FavoritesStore.openContainer()
         } catch {
             fatalError("Failed to create ModelContainer: \(error)")
         }

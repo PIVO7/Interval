@@ -3,6 +3,8 @@ import SwiftData
 
 struct FinishedView: View {
     let workout: Workout
+    let completedRounds: Int
+    let trainedSeconds: Int
     let onHome: () -> Void
     let onRestart: () -> Void
 
@@ -26,6 +28,9 @@ struct FinishedView: View {
 
     /// Hero "Goed gedaan!" headline size scales with Dynamic Type.
     @ScaledMetric(relativeTo: .largeTitle) private var heroSize: CGFloat = 36
+
+    /// False when work phases were skipped: no trophy for those.
+    private var isComplete: Bool { completedRounds >= workout.rounds }
 
     private var alreadySaved: Bool {
         favorites.contains { $0.workSeconds == workout.workSeconds
@@ -71,7 +76,7 @@ struct FinishedView: View {
                 Circle()
                     .fill(Color.white.opacity(0.2))
                     .frame(width: 120, height: 120)
-                Image(systemName: "trophy.fill")
+                Image(systemName: isComplete ? "trophy.fill" : "flag.checkered")
                     .font(.system(size: 52))
                     .foregroundStyle(.white)
             }
@@ -82,14 +87,16 @@ struct FinishedView: View {
             VStack(spacing: 10) {
                 // Split emoji from text and re-label so VoiceOver doesn't
                 // read it as "party popper" mid-sentence.
-                Text("Goed gedaan! 🎉")
+                Text(isComplete ? "Goed gedaan! 🎉" : "Training beëindigd")
                     .font(.system(size: heroSize, weight: .black, design: .rounded))
                     .foregroundStyle(.white)
                     .multilineTextAlignment(.center)
-                    .accessibilityLabel(Text("Goed gedaan"))
-                Text("Training voltooid")
-                    .font(.system(.title3, design: .rounded, weight: .medium))
-                    .foregroundStyle(.white)
+                    .accessibilityLabel(isComplete ? Text("Goed gedaan") : Text("Training beëindigd"))
+                if isComplete {
+                    Text("Training voltooid")
+                        .font(.system(.title3, design: .rounded, weight: .medium))
+                        .foregroundStyle(.white)
+                }
             }
             .opacity(titleAppear ? 1 : 0)
             .offset(y: titleAppear ? 0 : 10)
@@ -101,7 +108,7 @@ struct FinishedView: View {
                 ? AnyLayout(VStackLayout(spacing: 16))
                 : AnyLayout(HStackLayout(spacing: 12))
             statsLayout {
-                statItem(label: "Ronden", value: "\(workout.rounds)")
+                statItem(label: "Ronden", value: isComplete ? "\(workout.rounds)" : "\(completedRounds)/\(workout.rounds)")
                 if !isStacked { divider }
                 statItem(
                     label: "Per ronde",
@@ -110,7 +117,7 @@ struct FinishedView: View {
                 if !isStacked { divider }
                 statItem(
                     label: "Totaal",
-                    value: workout.totalSeconds.asCompactDuration
+                    value: trainedSeconds.asCompactDuration
                 )
             }
             .padding(.horizontal, 16)
@@ -227,7 +234,7 @@ struct FinishedView: View {
     ZStack {
         LinearGradient(colors: [AppTheme.sageDeep, AppTheme.forestDeep],
                        startPoint: .topLeading, endPoint: .bottomTrailing).ignoresSafeArea()
-        FinishedView(workout: .placeholder, onHome: {}, onRestart: {})
+        FinishedView(workout: .placeholder, completedRounds: 8, trainedSeconds: 345, onHome: {}, onRestart: {})
             .environment(StoreManager())
             .modelContainer(for: WorkoutEntity.self, inMemory: true)
     }

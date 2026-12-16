@@ -27,7 +27,7 @@ Alternatief als bezet: `Roundly – Timer voor training`
 ```
 Roundly is een intervaltimer zonder gedoe, gemaakt voor coaches, kinesitherapeuten en iedereen die traint met blokken van inspanning en rust.
 
-Stel in enkele seconden je inspanning, rust en aantal ronden in en druk op start. Tijdens de training zie je in één oogopslag waar je zit: felle kleuren per fase, een grote klok en een rondeteller. Het scherm blijft automatisch aan zolang de training loopt.
+Stel in enkele seconden je inspanning, rust en aantal ronden in en druk op start. Tijdens de training zie je in één oogopslag waar je zit: felle kleuren per fase, een grote klok en een rondeteller. Het scherm blijft automatisch aan zolang de training loopt. Vergrendel je je iPhone toch, dan lopen de gesproken signalen gewoon door en je muziek wordt alleen tijdens een signaal even zachter.
 
 WAAROM ROUNDLY
 • Snel instellen: inspanning, rust en ronden in één oogopslag
@@ -74,7 +74,7 @@ Fallback: `Roundly – Workout Timer`
 ```
 Roundly is a no-nonsense interval timer, built for coaches, physical therapists and anyone who trains in blocks of work and rest.
 
-Set your work, rest and number of rounds in seconds and hit start. During the workout you can see where you are at a glance: bold colours per phase, a big clock and a round counter. The screen stays awake for as long as the workout runs.
+Set your work, rest and number of rounds in seconds and hit start. During the workout you can see where you are at a glance: bold colours per phase, a big clock and a round counter. The screen stays awake for as long as the workout runs. If you lock your iPhone anyway, the voice cues keep going, and your music is only lowered for a moment during a cue.
 
 WHY ROUNDLY
 • Quick setup: work, rest and rounds at a glance
@@ -121,7 +121,7 @@ Alternatief als bezet: `Roundly – Minuteur HIIT`
 ```
 Roundly est un minuteur d'intervalles sans superflu, conçu pour les coachs, les kinésithérapeutes et tous ceux qui s'entraînent en blocs d'effort et de repos.
 
-Réglez votre effort, votre repos et le nombre de tours en quelques secondes, puis lancez-vous. Pendant l'entraînement, vous voyez où vous en êtes d'un coup d'œil : couleurs vives par phase, grande horloge et compteur de tours. L'écran reste allumé tant que l'entraînement est en cours.
+Réglez votre effort, votre repos et le nombre de tours en quelques secondes, puis lancez-vous. Pendant l'entraînement, vous voyez où vous en êtes d'un coup d'œil : couleurs vives par phase, grande horloge et compteur de tours. L'écran reste allumé tant que l'entraînement est en cours. Si vous verrouillez tout de même votre iPhone, les signaux vocaux continuent et votre musique ne baisse qu'un instant pendant un signal.
 
 POURQUOI ROUNDLY
 • Réglage rapide : effort, repos et tours en un coup d'œil

@@ -1,51 +1,67 @@
 import AVFoundation
 import os
 
-/// Manages the shared `AVAudioSession` lifecycle for a workout.
+/// Manages the shared `AVAudioSession` for the voice cues.
 ///
-/// Activated when a workout starts so cues duck any background music
-/// during the session, and deactivated when it ends so Music/Spotify
-/// return to full volume immediately. Permanent activation (the old
-/// `AudioEngine` pattern) would leave music ducked even when the
-/// timer isn't running.
+/// The session stays active for as long as a workout runs: together with the
+/// `audio` background mode that keeps the timer going on a locked phone. It
+/// mixes with other audio, so music plays at full volume and is only lowered
+/// around a cue.
+///
+/// Session calls can block for half a second, so they run on a serial queue,
+/// which also keeps them in order.
 @MainActor
 final class AudioSessionController {
-    private let log = Logger(subsystem: "be.pivot-studio.roundly",
-                             category: "AudioSession")
+    private nonisolated static let log = Logger(subsystem: "be.pivot-studio.roundly",
+                                                category: "AudioSession")
+    private let queue = DispatchQueue(label: "be.pivot-studio.roundly.audio-session",
+                                      qos: .userInitiated)
+    private var isDucking = false
 
+    /// Active, next to other audio at full volume. Waits for the result: the
+    /// audio engine may only start on an active session.
     func activate() {
-        do {
-            let session = AVAudioSession.sharedInstance()
-            // `.duckOthers` lowers background music for as long as this
-            // session is ACTIVE — i.e. for the entire workout, not just
-            // during cues (per-cue activate/deactivate would add latency
-            // and volume flicker). `.interruptSpokenAudioAndMixWithOthers`
-            // pauses podcasts/audiobooks for the session (mid-sentence
-            // ducking would be worse) and mixes with music. Deliberate
-            // trade-off: music plays quieter during training, restored
-            // by `deactivate()` the moment the workout ends.
-            try session.setCategory(
-                .playback,
-                mode: .default,
-                options: [.duckOthers,
-                          .interruptSpokenAudioAndMixWithOthers]
-            )
-            try session.setActive(true)
-        } catch {
-            log.error("Activate failed: \(error.localizedDescription, privacy: .public)")
-        }
+        isDucking = false
+        queue.sync { Self.apply([.mixWithOthers]) }
+    }
+
+    /// Lower other audio for a cue. Cheap to repeat: 3-2-1-GO is one dip.
+    func duck() {
+        guard !isDucking else { return }
+        isDucking = true
+        queue.async { Self.apply([.duckOthers]) }
+    }
+
+    /// Restore other audio by changing the options rather than deactivating:
+    /// iOS would suspend the app if the session went inactive on a locked
+    /// phone.
+    func unduck() {
+        guard isDucking else { return }
+        isDucking = false
+        queue.async { Self.apply([.mixWithOthers]) }
     }
 
     func deactivate() {
+        isDucking = false
+        queue.async {
+            do {
+                try AVAudioSession.sharedInstance()
+                    .setActive(false, options: .notifyOthersOnDeactivation)
+                Self.log.debug("Session inactive")
+            } catch {
+                Self.log.error("Deactivate failed: \(error.localizedDescription, privacy: .public)")
+            }
+        }
+    }
+
+    private nonisolated static func apply(_ options: AVAudioSession.CategoryOptions) {
         do {
-            // `.notifyOthersOnDeactivation` tells Spotify/Music that
-            // we're done — they pop back to 100 % volume immediately
-            // instead of staying ducked until the user touches their
-            // playback controls.
-            try AVAudioSession.sharedInstance()
-                .setActive(false, options: .notifyOthersOnDeactivation)
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playback, mode: .default, options: options)
+            try session.setActive(true)
+            log.debug("Other audio \(options.contains(.duckOthers) ? "lowered" : "at full volume", privacy: .public)")
         } catch {
-            log.error("Deactivate failed: \(error.localizedDescription, privacy: .public)")
+            log.error("Activate failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 }

@@ -1,6 +1,6 @@
 # Audio architectuur — ontwerp (review vóór implementatie)
 
-**Status**: papieren ontwerp, niet geïmplementeerd. Bedoeld om de
+**Status**: historisch ontwerp; de code in `Roundly/Audio` is leidend (de audiosessie zit nu in `VoicePlayer`). Bedoeld om de
 interfaces te reviewen voor we de huidige `AudioEngine` herschrijven.
 
 ---

@@ -3,7 +3,7 @@ import Foundation
 import SwiftData
 @testable import Roundly
 
-@Suite("Favorites store")
+@Suite("Favorites store", .serialized)
 @MainActor
 struct FavoritesStoreTests {
     private func favorites(in container: ModelContainer) throws -> [WorkoutEntity] {
@@ -45,6 +45,27 @@ struct FavoritesStoreTests {
         #expect(entity.uniquenessConstraints.isEmpty)
         for attribute in entity.attributes {
             #expect(attribute.isOptional || attribute.defaultValue != nil, "\(attribute.name) has no default")
+        }
+    }
+
+    private struct BrokenStore: Error {}
+
+    @Test("Without iCloud the local store is used")
+    func fallsBackToLocal() throws {
+        let local = try FavoritesStore.makeInMemoryContainer()
+        let opened = try FavoritesStore.openContainer(cloud: { throw BrokenStore() }, local: { local })
+        #expect(opened === local)
+        #expect(!FavoritesStore.isUnavailable)
+    }
+
+    @Test("A broken store still opens the app, but refuses to save")
+    func fallsBackToMemory() throws {
+        let opened = try FavoritesStore.openContainer(cloud: { throw BrokenStore() }, local: { throw BrokenStore() })
+        // Reset the shared flag for the other tests.
+        defer { _ = try? FavoritesStore.openContainer(cloud: { opened }) }
+        #expect(FavoritesStore.isUnavailable)
+        #expect(throws: FavoritesUnavailableError.self) {
+            try opened.mainContext.saveFavorite(.placeholder)
         }
     }
 }

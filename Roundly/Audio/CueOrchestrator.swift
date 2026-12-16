@@ -7,40 +7,37 @@ import Foundation
 protocol CueOrchestrating: AnyObject {
     func prepareForWorkout()
     func emit(_ cue: WorkoutCue)
+    func workoutDidPause()
+    func workoutDidResume()
     func workoutDidEnd()
 }
 
 /// Fanout layer between `TimerEngine` and the cue channels.
 ///
-/// Holds the registered `CueChannel`s and the `AudioSessionController`,
-/// and dispatches lifecycle calls + per-cue emits in lockstep. No
+/// Holds the registered `CueChannel`s and dispatches lifecycle calls + per-cue emits in lockstep. No
 /// per-channel business logic lives here — each channel decides what
 /// to do with a cue (or to ignore it).
 @MainActor
 @Observable
 final class CueOrchestrator: CueOrchestrating {
-    // `@ObservationIgnored` on the channels/sessionController — the
+    // `@ObservationIgnored` on the channels — the
     // orchestrator has no observable state for SwiftUI views to read,
     // it only conforms to `Observable` so it can ride `.environment(_:)`.
     @ObservationIgnored private let channels: [CueChannel]
-    @ObservationIgnored private let sessionController: AudioSessionController
 
     // Active only between `prepareForWorkout()` and `workoutDidEnd()`,
-    // so interruption recovery never reactivates the session when the
+    // so interruption recovery never restarts a channel when the
     // timer is idle.
     @ObservationIgnored private var isActive = false
     @ObservationIgnored private var interruptionObserver: NSObjectProtocol?
 
-    init(channels: [CueChannel],
-         sessionController: AudioSessionController) {
+    init(channels: [CueChannel]) {
         self.channels = channels
-        self.sessionController = sessionController
     }
 
     func prepareForWorkout() {
         isActive = true
         registerInterruptionObserver()
-        sessionController.activate()
         for channel in channels {
             channel.prepareForWorkout()
         }
@@ -52,10 +49,17 @@ final class CueOrchestrator: CueOrchestrating {
         }
     }
 
+    func workoutDidPause() {
+        for channel in channels { channel.workoutDidPause() }
+    }
+
+    func workoutDidResume() {
+        for channel in channels { channel.workoutDidResume() }
+    }
+
     func workoutDidEnd() {
         // Idempotent: stop() reaches here via multiple routes (Stop button +
-        // onDisappear). The second call would redundantly re-stop channels
-        // and deactivate an already-inactive session.
+        // onDisappear). The second call would redundantly re-stop channels.
         guard isActive else { return }
         isActive = false
         if let interruptionObserver {
@@ -65,7 +69,6 @@ final class CueOrchestrator: CueOrchestrating {
         for channel in channels {
             channel.workoutDidEnd()
         }
-        sessionController.deactivate()
     }
 
     // MARK: - Interruption recovery
@@ -102,7 +105,6 @@ final class CueOrchestrator: CueOrchestrating {
         case .ended:
             let options = rawOptions.map(AVAudioSession.InterruptionOptions.init(rawValue:)) ?? []
             guard options.contains(.shouldResume) else { return }
-            sessionController.activate()
             for channel in channels {
                 channel.resumeAfterInterruption()
             }
@@ -122,8 +124,7 @@ extension CueOrchestrator {
                 VoicePlayer(settings: settings),
                 HapticPlayer(settings: settings),
                 AccessibilityAnnouncer(),
-            ],
-            sessionController: AudioSessionController()
+            ]
         )
     }
 }
