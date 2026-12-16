@@ -2,31 +2,29 @@ import SwiftUI
 import SwiftData
 
 struct RootTabView: View {
-    @Environment(AuthManager.self) private var auth
     @Environment(WorkoutStore.self) private var store
     @Environment(AudioSettings.self) private var audioSettings
     @Environment(CueOrchestrator.self) private var cueOrchestrator
     @Environment(StoreManager.self) private var pro
     @Environment(AppearanceSettings.self) private var appearance
     @Environment(ActiveSession.self) private var session
-    @Environment(FavoritesSync.self) private var favoritesSync
     @Environment(\.scenePhase) private var scenePhase
     @State private var selection: AppTab = .training
-    @State private var showCloudConnectError = false
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
 
-    enum AppTab: Hashable { case training, favorites, account }
+    enum AppTab: Hashable { case training, favorites, settings }
 
     var body: some View {
         Group {
-            if !auth.hasSeenOnboarding {
-                OnboardingView()
+            if !hasSeenOnboarding {
+                OnboardingView { hasSeenOnboarding = true }
                     .transition(.opacity)
             } else {
                 mainTabs
                     .transition(.opacity)
             }
         }
-        .animation(.easeInOut(duration: 0.4), value: auth.hasSeenOnboarding)
+        .animation(.easeInOut(duration: 0.4), value: hasSeenOnboarding)
     }
 
     private var mainTabs: some View {
@@ -41,8 +39,8 @@ struct RootTabView: View {
             Tab("Favorieten", systemImage: "heart", value: AppTab.favorites) {
                 FavoritesView()
             }
-            Tab("Account", systemImage: "person.crop.circle", value: AppTab.account) {
-                AccountView()
+            Tab("Instellingen", systemImage: "gearshape", value: AppTab.settings) {
+                SettingsView()
             }
         }
         // iPhone: bottom tab bar. iPad: the floating top tab bar that the
@@ -66,7 +64,6 @@ struct RootTabView: View {
                 .environment(pro)
                 .environment(appearance)
                 .environment(session)
-                .environment(favoritesSync)
             }
         }
         .onChange(of: store.pendingStart) { _, newValue in
@@ -80,29 +77,6 @@ struct RootTabView: View {
         .onChange(of: scenePhase) { _, newPhase in
             guard newPhase == .active else { return }
             session.engine?.recomputeFromWallClock()
-            // Retry anything queued while offline or in the background.
-            if auth.user?.supabaseUserId != nil { favoritesSync.requestSync() }
-        }
-        // Sync favorites with the server — at launch when a session is
-        // already present, and again the moment the async Apple→Supabase
-        // bridge lands a user id after sign-in (`task(id:)` re-runs on id
-        // change). Pushes queued local changes and reconciles edits and
-        // deletes from other devices; see FavoritesSync.
-        .task(id: auth.user?.supabaseUserId) {
-            guard auth.user?.supabaseUserId != nil else { return }
-            await favoritesSync.sync()
-        }
-        // Signed in with Apple but the cloud connection failed: say so,
-        // instead of letting the user believe their favorites sync. The
-        // Account tab offers the retry.
-        .onChange(of: auth.cloudErrorVersion) { _, _ in
-            showCloudConnectError = true
-        }
-        .alert("Synchronisatie niet verbonden", isPresented: $showCloudConnectError) {
-            Button("Naar Account") { selection = .account }
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("Je bent ingelogd, maar de verbinding met de cloud is mislukt. Je favorieten worden voorlopig alleen op dit toestel bewaard. Probeer opnieuw via Account.")
         }
     }
 }
@@ -124,7 +98,6 @@ private struct TabBarChrome: ViewModifier {
     RootTabView()
         .environment(WorkoutStore())
         .environment(audioSettings)
-        .environment(AuthManager())
         .environment(AppearanceSettings())
         .environment(CueOrchestrator.makeDefault(settings: audioSettings))
         .environment(StoreManager())

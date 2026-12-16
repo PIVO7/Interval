@@ -15,7 +15,7 @@ enum PurchaseOutcome {
 /// **The app charges for Pro:** `freeForEveryone` is `false`, so favorites
 /// and colour themes are gated behind the one-time unlock and the paywall
 /// shows for non-buyers. Flip `freeForEveryone` back to `true` to ship
-/// everything free again — all gates and the Account Pro card key off it.
+/// everything free again — all gates and the Settings Pro card key off it.
 ///
 /// StoreKit 2 gives us transaction verification for free (`VerificationResult`),
 /// a live `Transaction.updates` stream for purchases made elsewhere (e.g.

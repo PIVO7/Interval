@@ -7,11 +7,6 @@ options:
     icon:
       file: true
 
-packages:
-  Supabase:
-    url: https://github.com/supabase/supabase-swift
-    from: 2.0.0
-
 settings:
   base:
     # PRODUCT_NAME omitted — defaults to $(TARGET_NAME) per target so the app
@@ -40,13 +35,26 @@ targets:
     entitlements:
       path: Interval/Interval.entitlements
       properties:
-        com.apple.developer.applesignin:
-          - Default
-    dependencies:
-      - package: Supabase
-        product: Supabase
+        # Favorites sync through the user's private iCloud database. The
+        # container ID is repeated in FavoritesStore.swift. CloudKit announces
+        # changes from other devices with silent pushes, hence aps-environment.
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.com.superapp.interval
+        com.apple.developer.icloud-services:
+          - CloudKit
+        aps-environment: development
     sources:
       - path: Interval
+        # Internal docs live next to the code but must not ship.
+        excludes:
+          - "**/*.docx"
+          - "**/*.md"
+      # Privacy policy shown in-app — same pages as the website.
+      - path: docs/privacy-site
+        buildPhase: resources
+        includes:
+          - "privacy-roundly-*.html"
+          - styles.css
     info:
       path: Interval/Info.plist
       properties:
@@ -59,7 +67,7 @@ targets:
         # <real>6</real>, which App Store upload validation rejects — this
         # key must be the string "6.0".
         CFBundleInfoDictionaryVersion: "6.0"
-        CFBundleName: $(PRODUCT_NAME)
+        CFBundleName: Roundly
         CFBundlePackageType: $(PRODUCT_BUNDLE_PACKAGE_TYPE)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
@@ -67,15 +75,14 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         LSRequiresIPhoneOS: true
         UIApplicationSupportsIndirectInputEvents: true
-        # No UIBackgroundModes — the timer runs foreground-only in 1.0.
+        # Only for iCloud's silent pushes, so favorites from another device
+        # arrive. The timer itself runs foreground-only in 1.0.
         # If the user backgrounds the app the OS suspends us within a few
         # seconds; recomputeFromWallClock fast-forwards through the missed
-        # phases when the user returns. Live Activity / ambient audio /
-        # any other reason to keep the app alive in background were all
-        # removed for the 1.0 ship.
+        # phases when the user returns.
+        UIBackgroundModes: [ remote-notification ]
         UILaunchStoryboardName: LaunchScreen
         UIRequiredDeviceCapabilities: [ arm64 ]
-        UIRequiresFullScreen: true
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UISupportedInterfaceOrientations~ipad:

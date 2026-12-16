@@ -1,11 +1,11 @@
 # Roundly (codebase: Interval)
 
 Simpele, betrouwbare interval-timer voor iOS (work/rest/rounds) met stem-cues,
-haptics en optionele sync via Sign in with Apple + Supabase. De timer is
+haptics en sync tussen iPhone en iPad via iCloud, zonder account. De timer is
 volledig gratis; favorieten en trainingskleuren zitten achter een eenmalige
 "Roundly Pro"-aankoop (€4,99, non-consumable via StoreKit 2).
 
-In de App Store en op het beginscherm heet de app **Roundly**. Het Xcode-project,
+In de App Store en op het beginscherm heet de app **Roundly** (volledige App Store-naam: **Roundly: Interval timer**). Het Xcode-project,
 de targets en de bundle-ID (`com.superapp.interval`) heten bewust nog "Interval":
 die zijn onzichtbaar voor gebruikers, en de bundle-ID en het IAP-product-ID
 kunnen na registratie niet meer wijzigen.
@@ -15,18 +15,7 @@ kunnen na registratie niet meer wijzigen.
 1. **Vereisten:** Xcode 16+, [XcodeGen](https://github.com/yonaskolb/XcodeGen)
    (`brew install xcodegen`).
 
-2. **Supabase-config aanmaken** — dit bestand is bewust gitignored, zonder
-   bouwt het project niet:
-
-   ```bash
-   cp SupabaseConfig.example.swift "Interval/Supabase/SupabaseConfig.swift"
-   ```
-
-   Vul daarna je project-URL en publishable key in
-   (Supabase → Project Settings → API). Placeholders laten staan kan ook:
-   de app draait dan volledig lokaal, zonder login/sync.
-
-3. **Project genereren en openen:**
+2. **Project genereren en openen:**
 
    ```bash
    xcodegen generate
@@ -36,23 +25,26 @@ kunnen na registratie niet meer wijzigen.
    `project.pbxproj` wordt gegenereerd uit `project.yml` — nieuwe bestanden
    toevoegen = opnieuw `xcodegen generate` draaien.
 
-4. **Tests:** Cmd+U, of:
+3. **Tests:** Cmd+U, of:
 
    ```bash
    xcodebuild test -project "Interval.xcodeproj" -scheme "Interval" \
      -destination 'platform=iOS Simulator,name=iPhone 17'
    ```
 
-## Backend (Supabase)
+## iCloud-sync
 
-Migraties staan in `supabase/migrations/`. Deployen:
+Favorieten staan in SwiftData en worden door CloudKit gespiegeld naar de
+privé-database van de gebruiker (`FavoritesStore.swift`, container
+`iCloud.com.superapp.interval`). Er is geen eigen backend.
 
-```bash
-SUPABASE_DB_PASSWORD='<database-wachtwoord>' supabase db push
-```
-
-Let op: gratis Supabase-projecten pauzeren na ~1 week inactiviteit
-(dashboard → Restore project).
+- Elke eigenschap van `WorkoutEntity` heeft een standaardwaarde nodig en
+  `.unique` kan niet: eisen van CloudKit.
+- **Vóór TestFlight/App Store:** bewaar een favoriet op een echt toestel met
+  een debug-build (dat maakt het schema aan) en klik dan in de
+  [CloudKit Console](https://icloud.developer.apple.com) op *Deploy Schema
+  Changes* naar Production. Zonder die stap synchroniseert de
+  App Store-versie niet.
 
 ## Docs
 

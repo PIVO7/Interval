@@ -1,5 +1,8 @@
 # Interval app — handover na sessie 21–22 mei 2026
 
+> **Verouderd (december 2026):** Supabase, Sign in with Apple en de Live
+> Activity zijn verwijderd. Favorieten synchroniseren via iCloud. Zie README.md.
+
 ## Project context
 
 iOS-app `com.superapp.interval` voor coaches/kinesitherapeuten:

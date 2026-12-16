@@ -128,61 +128,6 @@
         }
       }
     },
-    "Account" : {
-      "comment" : "Account tab navigation title",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Account"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compte"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Account"
-          }
-        }
-      }
-    },
-    "Account verwijderen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete account"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Supprimer le compte"
-          }
-        }
-      }
-    },
-    "Account verwijderen?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete account?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Supprimer le compte ?"
-          }
-        }
-      }
-    },
     "Achtergrondgeluid" : {
       "comment" : "Section header in Account settings",
       "extractionState" : "stale",
@@ -208,22 +153,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toujours sombre"
-          }
-        }
-      }
-    },
-    "Altijd herbruikbaar" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Always reusable"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toujours réutilisable"
           }
         }
       }
@@ -476,22 +405,6 @@
         }
       }
     },
-    "Dit verwijdert je account en al je gesynchroniseerde favorieten definitief. Dit kan niet ongedaan worden gemaakt." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This permanently deletes your account and all your synced favorites. This cannot be undone."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cette action supprime définitivement votre compte et tous vos favoris synchronisés. Elle est irréversible."
-          }
-        }
-      }
-    },
     "Donker" : {
       "comment" : "Appearance mode: force dark",
       "localizations" : {
@@ -559,22 +472,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déverrouillez une fois pour enregistrer vos entraînements."
-          }
-        }
-      }
-    },
-    "Eenmalige aankoop · geen abonnement" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One-time purchase · no subscription"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Achat unique · sans abonnement"
           }
         }
       }
@@ -842,22 +739,6 @@
         }
       }
     },
-    "Herstel" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restaurer"
-          }
-        }
-      }
-    },
     "Herstel aankopen" : {
       "localizations" : {
         "en" : {
@@ -909,60 +790,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hervatten"
-          }
-        }
-      }
-    },
-    "Ingelogd met Apple" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Signed in with Apple"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connecté avec Apple"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ingelogd met Apple"
-          }
-        }
-      }
-    },
-    "Inloggen is optioneel. De app werkt volledig zonder account — log alleen in met Apple als je je favorieten tussen apparaten wilt synchroniseren." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Signing in is optional. The app works fully without an account — only sign in with Apple if you want to sync your favorites across devices."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La connexion est facultative. L'app fonctionne entièrement sans compte — connectez-vous avec Apple uniquement si vous souhaitez synchroniser vos favoris entre vos appareils."
-          }
-        }
-      }
-    },
-    "Inloggen mislukt" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign-in failed"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Échec de la connexion"
           }
         }
       }
@@ -1074,54 +901,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre achat est en attente d'approbation. Dès qu'il sera validé, Roundly Pro se déverrouillera automatiquement."
-          }
-        }
-      }
-    },
-    "Je bent ingelogd, maar de verbinding met de cloud is mislukt. Je favorieten worden voorlopig alleen op dit toestel bewaard. Probeer opnieuw via Account." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You're signed in, but connecting to the cloud failed. For now your favorites are only stored on this device. Try again from Account."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vous êtes connecté, mais la connexion au cloud a échoué. Pour l'instant, vos favoris sont enregistrés uniquement sur cet appareil. Réessayez depuis Compte."
-          }
-        }
-      }
-    },
-    "Je favorieten staan op al je apparaten." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your favorites are on all your devices."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vos favoris sont disponibles sur tous vos appareils."
-          }
-        }
-      }
-    },
-    "Je favorieten worden nu alleen op dit toestel bewaard. Verbind opnieuw om ze te synchroniseren." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your favorites are only stored on this device for now. Reconnect to sync them."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pour l'instant, vos favoris sont enregistrés uniquement sur cet appareil. Reconnectez-vous pour les synchroniser."
           }
         }
       }
@@ -1283,22 +1062,6 @@
         }
       }
     },
-    "Log uit" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Log out"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se déconnecter"
-          }
-        }
-      }
-    },
     "Meld je aan met Apple voor synchronisatie." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1352,22 +1115,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Naam"
-          }
-        }
-      }
-    },
-    "Naar Account" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Go to Account"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aller au compte"
           }
         }
       }
@@ -2009,29 +1756,6 @@
         }
       }
     },
-    "Sla je schema's op met Roundly Pro" : {
-      "comment" : "Onboarding feature description",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save your routines with Roundly Pro"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrez vos routines avec Roundly Pro"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sla je schema's op met Roundly Pro"
-          }
-        }
-      }
-    },
     "Sla je schema's op voor hergebruik" : {
       "comment" : "Onboarding feature description",
       "extractionState" : "stale",
@@ -2134,22 +1858,6 @@
         }
       }
     },
-    "Start je opgeslagen favorieten zo vaak je wilt." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start your saved favorites as often as you like."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lancez vos favoris enregistrés aussi souvent que vous le souhaitez."
-          }
-        }
-      }
-    },
     "Stop" : {
       "localizations" : {
         "en" : {
@@ -2208,54 +1916,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stoppen"
-          }
-        }
-      }
-    },
-    "Sync je trainingen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sync your workouts"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Synchronisez vos entraînements"
-          }
-        }
-      }
-    },
-    "Synchronisatie niet verbonden" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sync not connected"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Synchronisation non connectée"
-          }
-        }
-      }
-    },
-    "Synct overal" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Syncs everywhere"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Synchronisation partout"
           }
         }
       }
@@ -2490,22 +2150,6 @@
         }
       }
     },
-    "Trainingen worden gesyncd" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Workouts are synced"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entraînements synchronisés"
-          }
-        }
-      }
-    },
     "Trainingskleuren" : {
       "localizations" : {
         "en" : {
@@ -2552,54 +2196,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "v2"
-          }
-        }
-      }
-    },
-    "Verbind opnieuw om je favorieten te synchroniseren" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reconnect to sync your favorites"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reconnectez-vous pour synchroniser vos favoris"
-          }
-        }
-      }
-    },
-    "Verbinden met de cloud…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connecting to the cloud…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connexion au cloud…"
-          }
-        }
-      }
-    },
-    "Verder zonder account" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continue without an account"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continuer sans compte"
           }
         }
       }
@@ -2703,22 +2299,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwijderen"
-          }
-        }
-      }
-    },
-    "Verwijderen is niet gelukt. Controleer je internetverbinding, log zo nodig opnieuw in met Apple en probeer het dan nog eens." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deletion failed. Check your internet connection, sign in with Apple again if needed, and try again."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La suppression a échoué. Vérifiez votre connexion Internet, reconnectez-vous avec Apple si nécessaire, puis réessayez."
           }
         }
       }
@@ -2919,6 +2499,290 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entraînement terminé"
+          }
+        }
+      }
+    },
+    "Privacybeleid" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy policy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
+          }
+        }
+      }
+    },
+    "Herstellen mislukt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore failed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec de la restauration"
+          }
+        }
+      }
+    },
+    "Koraal" : {
+      "comment" : "Colour theme name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coral"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corail"
+          }
+        }
+      }
+    },
+    "Zonsondergang" : {
+      "comment" : "Colour theme name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunset"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coucher de soleil"
+          }
+        }
+      }
+    },
+    "Magma" : {
+      "comment" : "Colour theme name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magma"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magma"
+          }
+        }
+      }
+    },
+    "Bessen" : {
+      "comment" : "Colour theme name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berry"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baies"
+          }
+        }
+      }
+    },
+    "Amber" : {
+      "comment" : "Colour theme name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amber"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambre"
+          }
+        }
+      }
+    },
+    "Indigo" : {
+      "comment" : "Colour theme name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indigo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indigo"
+          }
+        }
+      }
+    },
+    "De timer is gratis. Met Pro bewaar je favorieten en kies je kleurthema's. Eenmalig %@, geen abonnement." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The timer is free. With Pro you save favorites and pick color themes. %@ once, no subscription."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le minuteur est gratuit. Avec Pro, enregistrez vos favoris et choisissez vos thèmes de couleurs. %@ une seule fois, sans abonnement."
+          }
+        }
+      }
+    },
+    "De timer is gratis. Met Pro bewaar je favorieten en kies je kleurthema's. Eenmalige aankoop, geen abonnement." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The timer is free. With Pro you save favorites and pick color themes. One-time purchase, no subscription."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le minuteur est gratuit. Avec Pro, enregistrez vos favoris et choisissez vos thèmes de couleurs. Achat unique, sans abonnement."
+          }
+        }
+      }
+    },
+    "Instellingen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages"
+          }
+        }
+      }
+    },
+    "Aan de slag" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get started"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer"
+          }
+        }
+      }
+    },
+    "Op iPhone en iPad" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On iPhone and iPad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur iPhone et iPad"
+          }
+        }
+      }
+    },
+    "Je favorieten synchroniseren automatisch via iCloud." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your favorites sync automatically through iCloud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos favoris se synchronisent automatiquement via iCloud."
+          }
+        }
+      }
+    },
+    "iCloud-synchronisatie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud sync"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronisation iCloud"
+          }
+        }
+      }
+    },
+    "Je favorieten staan op al je apparaten met hetzelfde Apple-account." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your favorites are on all your devices with the same Apple Account."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos favoris sont sur tous vos appareils associés au même compte Apple."
+          }
+        }
+      }
+    },
+    "iCloud is niet beschikbaar. Je favorieten staan nu alleen op dit toestel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud isn't available. Your favorites are only on this device for now."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud n'est pas disponible. Vos favoris sont pour l'instant uniquement sur cet appareil."
           }
         }
       }

@@ -45,7 +45,7 @@ struct IntervalsListView: View {
 
             ValuePickerRow(
                 title: "Rest",
-                systemImage: "apple.meditate",
+                systemImage: "leaf.fill",
                 tint: AppTheme.sage,
                 textTint: AppTheme.sageText,
                 value: restSeconds.asMinuteSecond,

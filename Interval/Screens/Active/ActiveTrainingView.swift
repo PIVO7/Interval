@@ -7,6 +7,7 @@ struct ActiveTrainingView: View {
     /// Ends the session for good (stop button, finished screen).
     let onClose: () -> Void
     @Environment(AppearanceSettings.self) private var appearance
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var showStopAlert = false
     @State private var showAdjustSheet = false
@@ -18,7 +19,7 @@ struct ActiveTrainingView: View {
             switch engine.phase {
             case .countdown(let n):
                 CountdownView(count: n)
-                    .transition(.opacity.combined(with: .scale))
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale))
             case .work, .rest:
                 activeContent
                     .transition(.opacity)
@@ -28,14 +29,17 @@ struct ActiveTrainingView: View {
                     onHome: { onClose() },
                     onRestart: { engine.restart() }
                 )
-                .transition(.opacity.combined(with: .move(edge: .bottom)))
+                .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
             }
         }
         .animation(.easeInOut(duration: 0.45), value: phaseKey)
         .statusBarHidden()
         // Keep the screen awake while the training runs; the engine catches
         // up from the wall clock after suspension (see RootTabView).
-        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+        // The finished screen may sleep again.
+        .onChange(of: phaseKey, initial: true) { _, key in
+            UIApplication.shared.isIdleTimerDisabled = key != "finished"
+        }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .alert("Training stoppen?", isPresented: $showStopAlert) {
             Button("Stoppen", role: .destructive) { onClose() }
@@ -72,19 +76,26 @@ struct ActiveTrainingView: View {
     private var activeContent: some View {
         VStack(spacing: 0) {
             roundIndicator
-            Spacer()
+            Spacer(minLength: 12)
             timerRing
-            Spacer()
+                // First pick of the free height; the ring shrinks when the
+                // other rows need the space.
+                .layoutPriority(1)
+            Spacer(minLength: 12)
             phaseLabel
-            Spacer()
+            Spacer(minLength: 12)
             VStack(spacing: 18) {
                 adjustPill
                 controlButtons
             }
             .animation(.snappy(duration: 0.32, extraBounce: 0.02), value: engine.canAdjust)
-            .padding(.bottom, 48)
+            .padding(.bottom, 32)
         }
-        .padding(.top, 52)
+        .padding(.top, 36)
+        .padding(.horizontal, 20)
+        // The timer itself is huge already. Capping the rest keeps every
+        // control on screen at the largest text sizes.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 
     /// Subtle "Aanpassen" pill that fades in only when the engine accepts
@@ -105,8 +116,8 @@ struct ActiveTrainingView: View {
                 }
                 .foregroundStyle(.white)
                 .padding(.horizontal, 18)
-                .padding(.vertical, 10)
-                .liquidGlassSurface(in: .capsule, fallbackOpacity: 0.18)
+                .frame(minHeight: 44)
+                .liquidGlassSurface(in: .capsule)
             }
             .transition(
                 .opacity.combined(with: .move(edge: .bottom))
@@ -151,16 +162,16 @@ struct ActiveTrainingView: View {
         }
     }
 
-    // Visual sizing for the timer ring + countdown text, scaled relative to
-    // Dynamic Type so users with accessibility text sizes see a proportionally
-    // larger hero element. Base values fit within iPhone SE's 375pt width.
-    @ScaledMetric(relativeTo: .largeTitle) private var ringSize: CGFloat = 340
-    @ScaledMetric(relativeTo: .largeTitle) private var ringStroke: CGFloat = 22
+    // Upper bounds for the timer ring + countdown text. The ring grows with
+    // Dynamic Type where there is room, but always fits the screen; the text
+    // scales down to stay inside it.
+    @ScaledMetric(relativeTo: .largeTitle) private var maxRingSize: CGFloat = 340
+    private let ringStroke: CGFloat = 22
     @ScaledMetric(relativeTo: .largeTitle) private var timeFontSize: CGFloat = 108
 
     // Control button dimensions also scale with Dynamic Type so they stay
-    // proportional to the ring/text on accessibility sizes and don't dwarf
-    // the hero on iPad landscape with default sizing.
+    // proportional to the ring/text. Capped where used, so three of them
+    // always fit next to each other.
     @ScaledMetric(relativeTo: .body) private var primaryButtonSize: CGFloat = 72
     @ScaledMetric(relativeTo: .body) private var secondaryButtonSize: CGFloat = 52
 
@@ -169,7 +180,6 @@ struct ActiveTrainingView: View {
             // Track
             Circle()
                 .stroke(Color.white.opacity(0.3), lineWidth: ringStroke)
-                .frame(width: ringSize, height: ringSize)
             // Progress — driven by wall clock via TimelineView so the ring
             // stays exactly in sync with the underlying timer (closes fully
             // at phase end, snaps cleanly to full at phase start). Paused
@@ -182,7 +192,6 @@ struct ActiveTrainingView: View {
                         Color.white,
                         style: StrokeStyle(lineWidth: ringStroke, lineCap: .round)
                     )
-                    .frame(width: ringSize, height: ringSize)
                     .rotationEffect(.degrees(-90))
             }
 
@@ -195,12 +204,16 @@ struct ActiveTrainingView: View {
                 .font(.system(size: timeFontSize, weight: .heavy, design: .rounded).monospacedDigit())
                 .foregroundStyle(.white)
                 .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .minimumScaleFactor(0.3)
                 .contentTransition(.numericText(countsDown: true))
                 .animation(.easeOut(duration: 0.3), value: engine.secondsLeft)
             }
-            .frame(maxWidth: ringSize - ringStroke * 2)
+            .padding(ringStroke * 1.5)
         }
+        // The stroke is centred on the circle's edge; keep it inside.
+        .padding(ringStroke / 2)
+        .aspectRatio(1, contentMode: .fit)
+        .frame(maxWidth: maxRingSize + ringStroke, maxHeight: maxRingSize + ringStroke)
     }
 
     private var phaseLabel: some View {
@@ -213,6 +226,7 @@ struct ActiveTrainingView: View {
         }
         .font(.system(size: 34, weight: .heavy, design: .rounded))
         .foregroundStyle(.white)
+        .fixedSize()
         .tracking(4)
     }
 
@@ -220,20 +234,20 @@ struct ActiveTrainingView: View {
     private var controlButtons: some View {
         HStack(alignment: .bottom, spacing: 28) {
             controlItem(
-                icon: "xmark", size: secondaryButtonSize, bgOpacity: 0.18,
+                icon: "xmark", size: min(secondaryButtonSize, 72),
                 label: "Stop",
                 accessibility: Text("Stop training")
             ) { showStopAlert = true }
 
             controlItem(
                 icon: engine.isPaused ? "play.fill" : "pause.fill",
-                size: primaryButtonSize, bgOpacity: 0.28,
+                size: min(primaryButtonSize, 96),
                 label: engine.isPaused ? "Hervat" : "Pauze",
                 accessibility: engine.isPaused ? Text("Hervatten") : Text("Pauzeren")
             ) { engine.togglePause() }
 
             controlItem(
-                icon: "forward.end.fill", size: secondaryButtonSize, bgOpacity: 0.18,
+                icon: "forward.end.fill", size: min(secondaryButtonSize, 72),
                 label: "Skip",
                 accessibility: Text("Volgende fase overslaan")
             ) { engine.skip() }
@@ -243,7 +257,6 @@ struct ActiveTrainingView: View {
     private func controlItem(
         icon: String,
         size: CGFloat,
-        bgOpacity: Double,
         label: LocalizedStringKey,
         accessibility: Text,
         action: @escaping () -> Void
@@ -254,11 +267,11 @@ struct ActiveTrainingView: View {
                     .font(.system(size: size * 0.38, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(width: size, height: size)
-                    .liquidGlassSurface(in: .circle, fallbackOpacity: bgOpacity)
+                    .liquidGlassSurface(in: .circle)
             }
             Text(label)
                 .font(.system(.caption, design: .rounded, weight: .medium))
-                .foregroundStyle(.white.opacity(0.85))
+                .foregroundStyle(.white)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(accessibility)

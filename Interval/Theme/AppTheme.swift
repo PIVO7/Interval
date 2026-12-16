@@ -22,7 +22,7 @@ enum AppTheme {
 
     // Text
     static let textPrimary = Color(hex: 0x2B2B2B)
-    static let textSecondary = Color(hex: 0x7A7A7A)
+    static let textSecondary = Color(hex: 0x6B6B6B)
     static let error = Color(hex: 0xD9534F)
 
     // Adaptive
@@ -120,24 +120,24 @@ extension View {
 
 // MARK: - Liquid Glass surface
 /// Subtle Liquid Glass backdrop for controls sitting on the vibrant workout
-/// gradients (iOS 26+). Falls back to the original translucent-white fill on
-/// earlier systems so the layout doesn't shift between OS generations.
+/// gradients (iOS 26+), with a translucent fill on earlier systems. Both are
+/// darkened: untinted glass brightens the gradient to ~1.8:1 against the white
+/// icons on top, below the 3:1 minimum.
 struct LiquidGlassSurface: ViewModifier {
     let shape: AnyShape
-    let fallbackOpacity: Double
 
     func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
-            content.glassEffect(.regular.interactive(), in: shape)
+            content.glassEffect(.regular.tint(.black.opacity(0.4)).interactive(), in: shape)
         } else {
-            content.background(shape.fill(Color.white.opacity(fallbackOpacity)))
+            content.background(shape.fill(Color.black.opacity(0.25)))
         }
     }
 }
 
 extension View {
-    func liquidGlassSurface(in shape: some Shape, fallbackOpacity: Double) -> some View {
-        modifier(LiquidGlassSurface(shape: AnyShape(shape), fallbackOpacity: fallbackOpacity))
+    func liquidGlassSurface(in shape: some Shape) -> some View {
+        modifier(LiquidGlassSurface(shape: AnyShape(shape)))
     }
 }
 

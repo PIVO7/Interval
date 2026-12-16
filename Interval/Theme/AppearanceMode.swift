@@ -29,7 +29,7 @@ enum AppearanceMode: String, CaseIterable, Identifiable, Codable, Sendable {
 
     var icon: String {
         switch self {
-        case .system: "iphone"
+        case .system: "circle.lefthalf.filled"
         case .light:  "sun.max.fill"
         case .dark:   "moon.stars.fill"
         }

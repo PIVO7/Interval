@@ -113,14 +113,15 @@ final class CueOrchestrator: CueOrchestrating {
 }
 
 extension CueOrchestrator {
-    /// Convenience factory wiring the default channel stack (voice +
-    /// haptics) against the user's `AudioSettings`. App-level callers
+    /// Convenience factory wiring the default channel stack (voice,
+    /// haptics, VoiceOver) against the user's `AudioSettings`. App-level callers
     /// use this; tests build a `MockCueOrchestrator` instead.
     static func makeDefault(settings: AudioSettings) -> CueOrchestrator {
         CueOrchestrator(
             channels: [
                 VoicePlayer(settings: settings),
                 HapticPlayer(settings: settings),
+                AccessibilityAnnouncer(),
             ],
             sessionController: AudioSessionController()
         )

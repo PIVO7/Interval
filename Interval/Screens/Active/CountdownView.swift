@@ -11,7 +11,8 @@ struct CountdownView: View {
         VStack(spacing: 20) {
             Text("Klaar voor de start?")
                 .font(.system(.title2, design: .rounded, weight: .semibold))
-                .foregroundStyle(.white.opacity(0.95))
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
 
             ZStack {
                 Circle()
@@ -23,6 +24,9 @@ struct CountdownView: View {
                 Text(verbatim: "\(count)")
                     .font(.system(size: countdownSize, weight: .black, design: .rounded))
                     .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .frame(maxWidth: 170)
                     .contentTransition(.numericText(countsDown: true))
                     .animation(.appSmooth, value: count)
             }
@@ -36,7 +40,7 @@ struct CountdownView: View {
 
             Text("Begin...")
                 .font(.system(.callout, design: .rounded))
-                .foregroundStyle(.white.opacity(0.85))
+                .foregroundStyle(.white)
         }
     }
 }

@@ -6,10 +6,11 @@ struct FinishedView: View {
     let onHome: () -> Void
     let onRestart: () -> Void
 
-    @Environment(FavoritesSync.self) private var favoritesSync
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(StoreManager.self) private var pro
     @Query private var favorites: [WorkoutEntity]
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var showSaveSheet = false
     @State private var showPaywall = false
     @State private var continueToSaveAfterUnlock = false
@@ -33,6 +34,36 @@ struct FinishedView: View {
     }
 
     var body: some View {
+        FittingScrollView {
+            content
+        }
+        .onAppear {
+            withAnimation(.appBounce.delay(0.05)) { trophyAppear = true }
+            withAnimation(.appSmooth.delay(0.25)) { titleAppear = true }
+            withAnimation(.appSmooth.delay(0.4)) { statsAppear = true }
+            withAnimation(.appSmooth.delay(0.55)) { buttonsAppear = true }
+        }
+        .sheet(isPresented: $showSaveSheet) {
+            SaveFavoriteSheet(workout: workout, onSave: saveFavorite)
+                .presentationDetents([.medium])
+        }
+        .fullScreenCover(isPresented: $showPaywall, onDismiss: {
+            if continueToSaveAfterUnlock {
+                continueToSaveAfterUnlock = false
+                showSaveSheet = true
+            }
+        }) {
+            PaywallView { continueToSaveAfterUnlock = true }
+        }
+        .sensoryFeedback(.success, trigger: savedTrigger)
+        .alert("Opslaan mislukt", isPresented: $showSyncErrorAlert) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(syncErrorMessage ?? "")
+        }
+    }
+
+    private var content: some View {
         VStack(spacing: 32) {
             Spacer()
             // Trophy icon
@@ -54,33 +85,39 @@ struct FinishedView: View {
                 Text("Goed gedaan! 🎉")
                     .font(.system(size: heroSize, weight: .black, design: .rounded))
                     .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
                     .accessibilityLabel(Text("Goed gedaan"))
                 Text("Training voltooid")
                     .font(.system(.title3, design: .rounded, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.75))
+                    .foregroundStyle(.white)
             }
             .opacity(titleAppear ? 1 : 0)
             .offset(y: titleAppear ? 0 : 10)
 
             // Stats card
-            HStack(spacing: 32) {
+            // Stacked at accessibility sizes, where three columns get truncated.
+            let isStacked = dynamicTypeSize.isAccessibilitySize
+            let statsLayout = isStacked
+                ? AnyLayout(VStackLayout(spacing: 16))
+                : AnyLayout(HStackLayout(spacing: 12))
+            statsLayout {
                 statItem(label: "Ronden", value: "\(workout.rounds)")
-                divider
+                if !isStacked { divider }
                 statItem(
                     label: "Per ronde",
                     value: workout.workSeconds.asCompactDuration
                 )
-                divider
+                if !isStacked { divider }
                 statItem(
                     label: "Totaal",
                     value: workout.totalSeconds.asCompactDuration
                 )
             }
-            .padding(.horizontal, 28)
+            .padding(.horizontal, 16)
             .padding(.vertical, 22)
             // Content layer, not a control — plain translucent fill; Apple
             // advises against decorative Liquid Glass in the content area.
-            .background(Color.white.opacity(0.18))
+            .background(Color.black.opacity(0.18))
             .clipShape(RoundedRectangle(cornerRadius: 24))
             .opacity(statsAppear ? 1 : 0)
             .offset(y: statsAppear ? 0 : 12)
@@ -101,7 +138,7 @@ struct FinishedView: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 16)
                             .foregroundStyle(.white)
-                            .liquidGlassSurface(in: .capsule, fallbackOpacity: 0.22)
+                            .liquidGlassSurface(in: .capsule)
                     }
                 }
 
@@ -111,15 +148,16 @@ struct FinishedView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 16)
                         .background(Color.white)
-                        .foregroundStyle(AppTheme.coral)
+                        .foregroundStyle(Color(hex: 0xAC5535))
                         .clipShape(Capsule())
                 }
 
                 Button(action: onHome) {
                     Text("Terug naar home")
                         .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.85))
-                        .padding(.vertical, 8)
+                        .foregroundStyle(.white)
+                        .frame(minHeight: 44)
+                        .contentShape(.rect)
                 }
                 .accessibilityLabel("Terug naar home")
             }
@@ -134,30 +172,6 @@ struct FinishedView: View {
         .padding(.horizontal, 32)
         .frame(maxWidth: 560)
         .frame(maxWidth: .infinity)
-        .onAppear {
-            withAnimation(.appBounce.delay(0.05)) { trophyAppear = true }
-            withAnimation(.appSmooth.delay(0.25)) { titleAppear = true }
-            withAnimation(.appSmooth.delay(0.4)) { statsAppear = true }
-            withAnimation(.appSmooth.delay(0.55)) { buttonsAppear = true }
-        }
-        .sheet(isPresented: $showSaveSheet) {
-            SaveFavoriteSheet(workout: workout, onSave: saveFavorite)
-                .presentationDetents([.medium])
-        }
-        .sheet(isPresented: $showPaywall, onDismiss: {
-            if continueToSaveAfterUnlock {
-                continueToSaveAfterUnlock = false
-                showSaveSheet = true
-            }
-        }) {
-            PaywallView { continueToSaveAfterUnlock = true }
-        }
-        .sensoryFeedback(.success, trigger: savedTrigger)
-        .alert("Opslaan mislukt", isPresented: $showSyncErrorAlert) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(syncErrorMessage ?? "")
-        }
     }
 
     /// Gate the save action behind the Pro paywall; continue to the save
@@ -170,13 +184,10 @@ struct FinishedView: View {
         }
     }
 
-    /// Persist this workout as a favorite and queue it for sync.
-    /// Guest mode / unconfigured backends are not surfaced as errors.
+    /// Persist this workout as a favorite.
     private func saveFavorite(_ saved: Workout) {
-        // The upload is queued and retried by FavoritesSync, so only a
-        // local save failure is surfaced.
         do {
-            try favoritesSync.saveNew(saved)
+            try modelContext.saveFavorite(saved)
         } catch {
             syncErrorMessage = error.localizedDescription
             showSyncErrorAlert = true
@@ -203,7 +214,7 @@ struct FinishedView: View {
                 .minimumScaleFactor(0.7)
             Text(label)
                 .font(.system(.caption, design: .rounded))
-                .foregroundStyle(.white.opacity(0.7))
+                .foregroundStyle(.white)
                 .lineLimit(1)
                 .minimumScaleFactor(0.85)
         }
@@ -218,7 +229,6 @@ struct FinishedView: View {
                        startPoint: .topLeading, endPoint: .bottomTrailing).ignoresSafeArea()
         FinishedView(workout: .placeholder, onHome: {}, onRestart: {})
             .environment(StoreManager())
-            .environment(PreviewStore.favoritesSync)
-            .modelContainer(PreviewStore.container)
+            .modelContainer(for: WorkoutEntity.self, inMemory: true)
     }
 }

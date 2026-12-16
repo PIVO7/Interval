@@ -7,12 +7,10 @@ struct IntervalApp: App {
     // No default here — built once in init() and shared with the cue stack,
     // so there's no throwaway instance.
     @State private var audioSettings: AudioSettings
-    @State private var auth = AuthManager()
     @State private var appearance = AppearanceSettings()
     @State private var store = StoreManager()
     @State private var cueOrchestrator: CueOrchestrator
     @State private var activeSession = ActiveSession()
-    @State private var favoritesSync: FavoritesSync
 
     let modelContainer: ModelContainer
 
@@ -23,19 +21,11 @@ struct IntervalApp: App {
         let settings = AudioSettings()
         _audioSettings = State(initialValue: settings)
         _cueOrchestrator = State(initialValue: .makeDefault(settings: settings))
-        let container: ModelContainer
         do {
-            container = try ModelContainer(for: WorkoutEntity.self)
+            modelContainer = try FavoritesStore.makeContainer()
         } catch {
             fatalError("Failed to create ModelContainer: \(error)")
         }
-        modelContainer = container
-        // Sync works on the same main context the views' @Query reads, so
-        // reconciled changes show up immediately.
-        _favoritesSync = State(initialValue: FavoritesSync(
-            context: container.mainContext,
-            remote: SupabaseManager.shared
-        ))
         Self.applyRoundedNavigationTitles()
     }
 
@@ -44,7 +34,12 @@ struct IntervalApp: App {
     /// the bar background stays untouched so the system look keeps working.
     private static func applyRoundedNavigationTitles() {
         func roundedFont(style: UIFont.TextStyle, weight: UIFont.Weight) -> UIFont {
-            let size = UIFont.preferredFont(forTextStyle: style).pointSize
+            // The size at the default text setting: `scaledFont` below applies
+            // Dynamic Type, so an already-scaled size would be scaled twice.
+            let size = UIFont.preferredFont(
+                forTextStyle: style,
+                compatibleWith: UITraitCollection(preferredContentSizeCategory: .large)
+            ).pointSize
             let base = UIFont.systemFont(ofSize: size, weight: weight)
             guard let descriptor = base.fontDescriptor.withDesign(.rounded) else { return base }
             return UIFontMetrics(forTextStyle: style).scaledFont(for: UIFont(descriptor: descriptor, size: size))
@@ -59,13 +54,11 @@ struct IntervalApp: App {
             RootTabView()
                 .environment(workoutStore)
                 .environment(audioSettings)
-                .environment(auth)
                 .environment(appearance)
                 .environment(cueOrchestrator)
                 .environment(store)
                 .environment(activeSession)
-                .environment(favoritesSync)
-                .tint(AppTheme.coral)
+                .tint(AppTheme.coralText)
                 .preferredColorScheme(appearance.mode.colorScheme)
                 .task {
                     // Load the Pro product and reconcile entitlements at launch.

@@ -1,7 +1,7 @@
 import SwiftUI
 import StoreKit
 
-/// One-time "Roundly Pro" unlock paywall, shown the moment a free user tries
+/// Full-screen "Roundly Pro" unlock paywall, shown the moment a free user tries
 /// to save a favorite. Deliberately framed around the value the user just
 /// reached for (saving + reusing named workouts) rather than a generic
 /// feature wall.
@@ -19,131 +19,159 @@ struct PaywallView: View {
     @State private var showNothingToRestore = false
 
     var body: some View {
-        NavigationStack {
-            ZStack {
-                AppTheme.background.ignoresSafeArea()
-                ScrollView {
-                    VStack(spacing: 28) {
-                        hero
-                        benefits
-                        Spacer(minLength: 8)
-                        purchaseSection
-                    }
-                    .padding(24)
-                    .frame(maxWidth: 560)
-                    .frame(maxWidth: .infinity)
+        ZStack(alignment: .topTrailing) {
+            BrandBackground().ignoresSafeArea()
+            FittingScrollView {
+                VStack(spacing: 0) {
+                    hero
+                        .padding(.top, 56)
+                    Spacer(minLength: 24)
+                    benefits
+                    Spacer(minLength: 24)
+                    purchaseSection
                 }
+                .padding(.horizontal, 32)
+                .padding(.bottom, 16)
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
             }
-            .navigationTitle("Roundly Pro")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Sluit") { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Herstel") {
-                        Task { await restore() }
-                    }
-                    .disabled(store.purchaseInFlight)
-                }
-            }
-            .alert("Aankoop niet gelukt", isPresented: $showError) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text("Er is niets in rekening gebracht. Probeer het later opnieuw.")
-            }
-            .alert("Geen aankoop gevonden", isPresented: $showNothingToRestore) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text("Er is geen eerdere aankoop gevonden op dit Apple-account.")
-            }
-            .alert("Aankoop in behandeling", isPresented: $showPending) {
-                Button("OK", role: .cancel) { dismiss() }
-            } message: {
-                Text("Je aankoop wacht op goedkeuring. Zodra die rond is, wordt Roundly Pro automatisch ontgrendeld.")
-            }
+            closeButton
         }
-        .presentationDetents([.large])
+        .alert("Aankoop niet gelukt", isPresented: $showError) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Er is niets in rekening gebracht. Probeer het later opnieuw.")
+        }
+        .alert("Geen aankoop gevonden", isPresented: $showNothingToRestore) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Er is geen eerdere aankoop gevonden op dit Apple-account.")
+        }
+        .alert("Aankoop in behandeling", isPresented: $showPending) {
+            Button("OK", role: .cancel) { dismiss() }
+        } message: {
+            Text("Je aankoop wacht op goedkeuring. Zodra die rond is, wordt Roundly Pro automatisch ontgrendeld.")
+        }
         // The launch-time product load may have failed (offline, store
         // hiccup) — try again whenever the paywall opens.
         .task { await store.loadProductIfNeeded() }
     }
 
+    private var closeButton: some View {
+        Button { dismiss() } label: {
+            Image(systemName: "xmark")
+                .font(.headline)
+                .foregroundStyle(.white)
+                .frame(width: 44, height: 44)
+                .liquidGlassSurface(in: .circle)
+        }
+        // Keeps the symbol inside its circle at the largest text sizes.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .accessibilityLabel(Text("Sluit"))
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+    }
+
     // MARK: - Hero
     private var hero: some View {
-        VStack(spacing: 16) {
-            BrandIconCircle(size: 96) {
+        VStack(spacing: 20) {
+            ZStack {
+                Circle()
+                    .fill(Color.white.opacity(0.18))
+                    .frame(width: 112, height: 112)
                 Image(systemName: "heart.fill")
-                    .font(.system(size: 40))
+                    .font(.system(size: 50, weight: .semibold))
+                    .foregroundStyle(.white)
             }
-            .padding(.top, 12)
-            VStack(spacing: 8) {
-                Text("Bewaar je favorieten")
-                    .font(.system(.title, design: .rounded, weight: .bold))
-                    .foregroundStyle(AppTheme.primaryText)
-                    .multilineTextAlignment(.center)
+            .accessibilityHidden(true)
+            VStack(spacing: 10) {
+                Text("Roundly Pro")
+                    .font(.system(.largeTitle, design: .rounded, weight: .black))
+                    .accessibilityAddTraits(.isHeader)
                 Text("Eenmalig kopen. Geen abonnement. Voor altijd van jou.")
-                    .font(.system(.subheadline, design: .rounded))
-                    .foregroundStyle(AppTheme.secondaryText)
-                    .multilineTextAlignment(.center)
+                    .font(.system(.title3, design: .rounded, weight: .medium))
             }
+            .foregroundStyle(.white)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 
     // MARK: - Benefits
     private var benefits: some View {
-        VStack(spacing: 0) {
+        VStack(alignment: .leading, spacing: 20) {
             benefitRow(
                 icon: "square.and.arrow.down.fill",
                 title: "Onbeperkt opslaan",
                 subtitle: "Bewaar al je workouts met een eigen naam."
             )
-            Divider().padding(.leading, 60)
-            benefitRow(
-                icon: "arrow.clockwise",
-                title: "Altijd herbruikbaar",
-                subtitle: "Start je opgeslagen favorieten zo vaak je wilt."
-            )
-            Divider().padding(.leading, 60)
             benefitRow(
                 icon: "icloud.fill",
-                title: "Synct overal",
-                subtitle: "Je favorieten staan op al je apparaten."
+                title: "Op iPhone en iPad",
+                subtitle: "Je favorieten synchroniseren automatisch via iCloud."
             )
-            Divider().padding(.leading, 60)
             benefitRow(
                 icon: "paintpalette.fill",
                 title: "Trainingskleuren",
                 subtitle: "Geef je timer je eigen kleuren."
             )
+            themePreview
         }
-        .softCard()
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.black.opacity(0.22))
+        .clipShape(.rect(cornerRadius: 24))
+    }
+
+    /// The real themes, so people see what they're buying.
+    private var themePreview: some View {
+        HStack(spacing: 8) {
+            ForEach(PhaseTheme.all) { theme in
+                HStack(spacing: 0) {
+                    Rectangle().fill(theme.workSwatch)
+                    Rectangle().fill(theme.restSwatch)
+                }
+                .frame(height: 36)
+                .frame(maxWidth: .infinity)
+                .clipShape(.rect(cornerRadius: 10))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 10).stroke(.white.opacity(0.5), lineWidth: 1)
+                }
+            }
+        }
+        .accessibilityHidden(true)
     }
 
     private func benefitRow(icon: String, title: LocalizedStringKey, subtitle: LocalizedStringKey) -> some View {
-        HStack(spacing: 14) {
-            ZStack {
-                Circle().fill(AppTheme.coral.opacity(0.18)).frame(width: 36, height: 36)
-                Image(systemName: icon).foregroundStyle(AppTheme.coral).font(.callout)
-            }
-            VStack(alignment: .leading, spacing: 2) {
+        HStack(spacing: 16) {
+            Image(systemName: icon)
+                .font(.headline)
+                .frame(width: 44, height: 44)
+                .background(Color.white.opacity(0.2), in: .rect(cornerRadius: 12))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
                 Text(title)
-                    .font(.system(.body, design: .rounded, weight: .semibold))
-                    .foregroundStyle(AppTheme.primaryText)
+                    .font(.system(.headline, design: .rounded, weight: .semibold))
                 Text(subtitle)
-                    .font(.system(.caption, design: .rounded))
-                    .foregroundStyle(AppTheme.secondaryText)
+                    .font(.system(.subheadline, design: .rounded))
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer()
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
+        .foregroundStyle(.white)
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: - Purchase
     private var purchaseSection: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 8) {
+            if store.product == nil, store.productLoadFailed, !store.isLoadingProduct {
+                Text("De App Store is niet bereikbaar. Controleer je verbinding en probeer opnieuw.")
+                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
             Button {
                 Task {
                     if store.product == nil {
@@ -155,35 +183,37 @@ struct PaywallView: View {
             } label: {
                 ZStack {
                     if store.purchaseInFlight || store.isLoadingProduct {
-                        ProgressView().tint(.white)
+                        ProgressView().tint(Self.ctaText)
                     } else {
                         Text(buyButtonTitle)
                             .font(.system(.headline, design: .rounded, weight: .bold))
+                            .multilineTextAlignment(.center)
                     }
                 }
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, minHeight: 24)
                 .padding(.vertical, 16)
-                .background(AppTheme.buttonGradient)
-                .foregroundStyle(.white)
-                .clipShape(Capsule())
+                .padding(.horizontal, 20)
+                .foregroundStyle(Self.ctaText)
+                .background(.white, in: .capsule)
             }
             .buttonStyle(PressableButtonStyle())
             .disabled(store.purchaseInFlight || store.isLoadingProduct)
 
-            if store.product == nil, store.productLoadFailed, !store.isLoadingProduct {
-                Text("De App Store is niet bereikbaar. Controleer je verbinding en probeer opnieuw.")
-                    .font(.system(.caption, design: .rounded))
-                    .foregroundStyle(AppTheme.secondaryText)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-            } else {
-                Text("Eenmalige aankoop · geen abonnement")
-                    .font(.system(.caption, design: .rounded))
-                    .foregroundStyle(AppTheme.secondaryText)
+            Button {
+                Task { await restore() }
+            } label: {
+                Text("Herstel aankopen")
+                    .font(.system(.headline, design: .rounded, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(minHeight: 44)
+                    .contentShape(.rect)
             }
+            .disabled(store.purchaseInFlight)
         }
-        .padding(.bottom, 12)
     }
+
+    /// The light-mode `coralText`; the button stays white in dark mode too.
+    private static let ctaText = Color(hex: 0xAC5535)
 
     private var buyButtonTitle: LocalizedStringKey {
         if store.product == nil, store.productLoadFailed {
@@ -213,6 +243,8 @@ struct PaywallView: View {
     private func restore() async {
         do {
             try await store.restore()
+        } catch StoreKitError.userCancelled {
+            return // Backed out of the App Store sign-in — stay quiet.
         } catch {
             showError = true
             return
@@ -226,4 +258,9 @@ struct PaywallView: View {
             showNothingToRestore = true
         }
     }
+}
+
+#Preview {
+    PaywallView()
+        .environment(StoreManager())
 }

@@ -72,10 +72,8 @@ struct SaveFavoriteSheet: View {
         var saved = workout
         // A save always creates a NEW favorite. The incoming workout may
         // carry the id of an existing favorite (started from FavoritesView,
-        // or saved earlier from Home) — and WorkoutEntity.id is unique, so
-        // keeping it would silently overwrite that favorite both locally and
-        // in Supabase. Fresh id + timestamp also keeps the createdAt-sorted
-        // list honest.
+        // or saved earlier from Home), and two favorites with the same id
+        // break the list. A fresh timestamp keeps its sorting honest.
         saved.id = UUID()
         saved.createdAt = .now
         // Trim whitespace so " " typed by accident doesn't produce a

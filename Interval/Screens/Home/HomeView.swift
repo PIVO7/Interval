@@ -6,7 +6,7 @@ struct HomeView: View {
     @Environment(CueOrchestrator.self) private var cueOrchestrator
     @Environment(StoreManager.self) private var pro
     @Environment(ActiveSession.self) private var session
-    @Environment(FavoritesSync.self) private var favoritesSync
+    @Environment(\.modelContext) private var modelContext
 
     @State private var showSaveSheet = false
     @State private var showPaywall = false
@@ -55,7 +55,7 @@ struct HomeView: View {
                 SaveFavoriteSheet(workout: store.current, onSave: saveFavorite)
                     .presentationDetents([.medium])
             }
-            .sheet(isPresented: $showPaywall, onDismiss: {
+            .fullScreenCover(isPresented: $showPaywall, onDismiss: {
                 // Continue to the save sheet only after the paywall has fully
                 // dismissed, avoiding a present-while-dismissing race.
                 if continueToSaveAfterUnlock {
@@ -91,16 +91,11 @@ struct HomeView: View {
         }
     }
 
-    /// Persist the current workout as a favorite, queue it for sync, and
-    /// flash the "Opgeslagen" confirmation. Guest mode / unconfigured
-    /// backends are not surfaced as errors — the local save is enough.
+    /// Persist the current workout as a favorite and flash the "Opgeslagen"
+    /// confirmation.
     private func saveFavorite(_ saved: Workout) {
-        // Persists immediately — SwiftData's autosave can lag, and showing
-        // the success toast while the row isn't yet on disk risks losing
-        // the save if the app dies. The upload is queued and retried by
-        // FavoritesSync, so only a local failure is surfaced.
         do {
-            try favoritesSync.saveNew(saved)
+            try modelContext.saveFavorite(saved)
         } catch {
             syncErrorMessage = error.localizedDescription
             showSyncErrorAlert = true
@@ -240,6 +235,7 @@ struct HomeView: View {
         .environment(WorkoutStore())
         .environment(AudioSettings())
         .environment(StoreManager())
-        .environment(PreviewStore.favoritesSync)
-        .modelContainer(PreviewStore.container)
+        .environment(ActiveSession())
+        .environment(CueOrchestrator.makeDefault(settings: AudioSettings()))
+        .modelContainer(for: WorkoutEntity.self, inMemory: true)
 }

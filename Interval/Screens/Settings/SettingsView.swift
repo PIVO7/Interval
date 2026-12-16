@@ -1,21 +1,19 @@
 import SwiftUI
-import SwiftData
-import AuthenticationServices
+import CloudKit
+import StoreKit
 
-struct AccountView: View {
+struct SettingsView: View {
     @Environment(AudioSettings.self) private var audioSettings
-    @Environment(AuthManager.self) private var auth
     @Environment(AppearanceSettings.self) private var appearance
     @Environment(StoreManager.self) private var pro
-    @Environment(\.modelContext) private var modelContext
 
-    @State private var showAuthErrorAlert = false
+    /// Nil until iCloud has answered.
+    @State private var iCloudAvailable: Bool?
     @State private var showPaywall = false
     @State private var restoreInFlight = false
-    @State private var showDeleteConfirm = false
-    @State private var deleteInFlight = false
-    @State private var showDeleteError = false
-    @State private var deleteErrorMessage: String?
+    @State private var showNothingToRestore = false
+    @State private var showRestoreError = false
+    @State private var showPrivacyPolicy = false
 
     var body: some View {
         NavigationStack {
@@ -23,33 +21,41 @@ struct AccountView: View {
                 AppTheme.background.ignoresSafeArea()
                 ScrollView {
                     VStack(spacing: 20) {
-                        profileCard
                         // Pro upgrade/restore card; hidden only when the app
                         // ships free (StoreManager.freeForEveryone).
                         if !StoreManager.freeForEveryone { proSection }
                         signalSection
                         appearanceSection
                         themeSection
-                        logoutButton
+                        privacyButton
                     }
                     .padding(20)
                     .frame(maxWidth: 720)
                     .frame(maxWidth: .infinity)
                 }
             }
-            .navigationTitle("Account")
-            // Observe errorVersion (monotonic counter) instead of errorMessage
-            // so an identical error string thrown twice still re-presents.
-            .onChange(of: auth.errorVersion) { _, _ in
-                if auth.errorMessage != nil { showAuthErrorAlert = true }
+            .navigationTitle("Instellingen")
+            .task {
+                await updateICloudStatus()
+                for await _ in NotificationCenter.default.notifications(named: .CKAccountChanged) {
+                    await updateICloudStatus()
+                }
             }
-            .alert("Inloggen mislukt", isPresented: $showAuthErrorAlert) {
-                Button("OK", role: .cancel) { auth.clearError() }
-            } message: {
-                Text(auth.errorMessage ?? "")
-            }
-            .sheet(isPresented: $showPaywall) {
+            .fullScreenCover(isPresented: $showPaywall) {
                 PaywallView()
+            }
+            .sheet(isPresented: $showPrivacyPolicy) {
+                PrivacyPolicyView()
+            }
+            .alert("Geen aankoop gevonden", isPresented: $showNothingToRestore) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Er is geen eerdere aankoop gevonden op dit Apple-account.")
+            }
+            .alert("Herstellen mislukt", isPresented: $showRestoreError) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("De App Store is niet bereikbaar. Controleer je verbinding en probeer opnieuw.")
             }
         }
     }
@@ -81,13 +87,20 @@ struct AccountView: View {
                     if !pro.isUnlocked {
                         Button("Ontgrendel") { showPaywall = true }
                             .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                            .foregroundStyle(AppTheme.coral)
+                            .foregroundStyle(AppTheme.coralText)
+                            .frame(minHeight: 44)
+                            .contentShape(.rect)
                     }
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
 
-                if !pro.isUnlocked {
+                if pro.isUnlocked {
+                    if let iCloudAvailable {
+                        Divider().padding(.leading, 60)
+                        iCloudRow(available: iCloudAvailable)
+                    }
+                } else {
                     Divider().padding(.leading, 60)
                     Button {
                         Task { await restorePurchases() }
@@ -121,113 +134,48 @@ struct AccountView: View {
     private func restorePurchases() async {
         restoreInFlight = true
         defer { restoreInFlight = false }
-        try? await pro.restore()
+        do {
+            try await pro.restore()
+            showNothingToRestore = !pro.isUnlocked
+        } catch StoreKitError.userCancelled {
+            // User backed out of the App Store sign-in — nothing to report.
+        } catch {
+            showRestoreError = true
+        }
     }
 
-    // MARK: - Profile
-    private var profileCard: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 16) {
-                BrandIconCircle {
-                    if let initials = userInitials {
-                        Text(initials)
-                            .font(.system(.title, design: .rounded, weight: .bold))
-                    } else {
-                        Image(systemName: "person.fill")
-                            .font(.title)
-                    }
-                }
-                VStack(alignment: .leading, spacing: 4) {
-                    if auth.isSignedIn {
-                        if let fullName = auth.user?.fullName, !fullName.isEmpty {
-                            Text(fullName)
-                                .font(.system(.title3, design: .rounded, weight: .bold))
-                                .foregroundStyle(AppTheme.primaryText)
-                        } else {
-                            Text("Ingelogd met Apple")
-                                .font(.system(.title3, design: .rounded, weight: .bold))
-                                .foregroundStyle(AppTheme.primaryText)
-                        }
-                        if auth.needsCloudReconnect {
-                            // Don't claim sync works when the cloud
-                            // connection never completed.
-                            Label("Synchronisatie niet verbonden", systemImage: "exclamationmark.icloud.fill")
-                                .font(.system(.footnote, design: .rounded, weight: .semibold))
-                                .foregroundStyle(AppTheme.coralText)
-                        } else if auth.cloudConnection == .connecting {
-                            Label("Verbinden met de cloud…", systemImage: "icloud")
-                                .font(.system(.footnote, design: .rounded))
-                                .foregroundStyle(AppTheme.secondaryText)
-                        } else if let email = auth.user?.email, !email.isEmpty {
-                            Text(email)
-                                .font(.system(.footnote, design: .rounded))
-                                .foregroundStyle(AppTheme.secondaryText)
-                                .lineLimit(1)
-                        } else if auth.user?.supabaseUserId != nil {
-                            Label("Trainingen worden gesyncd", systemImage: "checkmark.icloud.fill")
-                                .font(.system(.footnote, design: .rounded))
-                                .foregroundStyle(AppTheme.secondaryText)
-                        }
-                    } else {
-                        Text("Sync je trainingen")
-                            .font(.system(.title3, design: .rounded, weight: .bold))
-                            .foregroundStyle(AppTheme.primaryText)
-                        Text("Inloggen is optioneel. De app werkt volledig zonder account — log alleen in met Apple als je je favorieten tussen apparaten wilt synchroniseren.")
-                            .font(.system(.footnote, design: .rounded))
-                            .foregroundStyle(AppTheme.secondaryText)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                Spacer()
+    // MARK: - iCloud
+    /// Favorites sync by themselves; this only tells whether iCloud is on, so
+    /// nobody has to guess why a favorite doesn't show up elsewhere.
+    private func iCloudRow(available: Bool) -> some View {
+        HStack(spacing: 14) {
+            ZStack {
+                Circle().fill(AppTheme.sage.opacity(0.18)).frame(width: 30, height: 30)
+                Image(systemName: available ? "checkmark.icloud.fill" : "exclamationmark.icloud.fill")
+                    .foregroundStyle(AppTheme.sage)
+                    .font(.caption)
             }
-
-            if !auth.isSignedIn {
-                SignInWithAppleButton(
-                    .signIn,
-                    onRequest: { request in
-                        auth.configureSignInRequest(request)
-                    },
-                    onCompletion: { result in
-                        auth.handleAuthorization(result)
-                    }
-                )
-                .signInWithAppleButtonStyle(.black)
-                .frame(height: 48)
-                .clipShape(Capsule())
-            } else if auth.needsCloudReconnect {
-                // Retry needs a fresh Apple identity token (they expire
-                // within minutes), so it goes through Sign in with Apple
-                // again rather than replaying the old credential.
-                Text("Je favorieten worden nu alleen op dit toestel bewaard. Verbind opnieuw om ze te synchroniseren.")
-                    .font(.system(.footnote, design: .rounded))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("iCloud-synchronisatie")
+                    .font(.system(.body, design: .rounded))
+                    .foregroundStyle(AppTheme.primaryText)
+                Text(available
+                     ? "Je favorieten staan op al je apparaten met hetzelfde Apple-account."
+                     : "iCloud is niet beschikbaar. Je favorieten staan nu alleen op dit toestel.")
+                    .font(.system(.caption, design: .rounded))
                     .foregroundStyle(AppTheme.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
-                SignInWithAppleButton(
-                    .continue,
-                    onRequest: { request in
-                        auth.configureSignInRequest(request)
-                    },
-                    onCompletion: { result in
-                        auth.handleAuthorization(result)
-                    }
-                )
-                .signInWithAppleButtonStyle(.black)
-                .frame(height: 48)
-                .clipShape(Capsule())
-                .accessibilityHint(Text("Verbind opnieuw om je favorieten te synchroniseren"))
             }
+            Spacer()
         }
-        .padding(20)
-        .softCard()
-        .animation(.appSmooth, value: auth.isSignedIn)
-        .animation(.appSmooth, value: auth.needsCloudReconnect)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .accessibilityElement(children: .combine)
     }
 
-    private var userInitials: String? {
-        guard let name = auth.user?.fullName, !name.isEmpty else { return nil }
-        let parts = name.split(separator: " ").prefix(2)
-        let initials = parts.map { $0.prefix(1) }.joined().uppercased()
-        return initials.isEmpty ? nil : initials
+    private func updateICloudStatus() async {
+        let container = CKContainer(identifier: FavoritesStore.cloudContainerID)
+        iCloudAvailable = (try? await container.accountStatus()) == .available
     }
 
     // MARK: - Signal tones & haptics
@@ -289,7 +237,7 @@ struct AccountView: View {
                 if !pro.isUnlocked { proBadge }
                 Spacer()
             }
-            ScrollView(.horizontal, showsIndicators: false) {
+            ScrollView(.horizontal) {
                 HStack(spacing: 14) {
                     ForEach(PhaseTheme.all) { theme in
                         themeChip(theme)
@@ -298,6 +246,7 @@ struct AccountView: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 14)
             }
+            .scrollIndicators(.hidden)
             .softCard()
         }
         .animation(.appSmooth, value: appearance.phaseThemeID)
@@ -309,7 +258,7 @@ struct AccountView: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 2)
             .background(Capsule().fill(AppTheme.coral.opacity(0.18)))
-            .foregroundStyle(AppTheme.coral)
+            .foregroundStyle(AppTheme.coralText)
     }
 
     private func themeChip(_ theme: PhaseTheme) -> some View {
@@ -395,7 +344,7 @@ struct AccountView: View {
             Spacer()
             if selected {
                 Image(systemName: "checkmark")
-                    .foregroundStyle(AppTheme.coral)
+                    .foregroundStyle(AppTheme.coralText)
                     .font(.callout.weight(.semibold))
             }
         }
@@ -405,86 +354,27 @@ struct AccountView: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    // MARK: - Logout & account deletion
-    private var logoutButton: some View {
-        Group {
-            if auth.isSignedIn {
-                VStack(spacing: 14) {
-                    // iOS 26+: the kit's plain "Glass" capsule in its
-                    // destructive variant — the role tints the label red.
-                    // Outline capsule fallback on older systems.
-                    if #available(iOS 26.0, *) {
-                        Button(role: .destructive) {
-                            auth.signOut(modelContext: modelContext)
-                        } label: {
-                            Text("Log uit")
-                                .font(.system(.headline, design: .rounded, weight: .semibold))
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.glass)
-                        .buttonBorderShape(.capsule)
-                        .controlSize(.large)
-                    } else {
-                        Button(role: .destructive) {
-                            auth.signOut(modelContext: modelContext)
-                        } label: {
-                            Text("Log uit")
-                                .font(.system(.headline, design: .rounded, weight: .semibold))
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 14)
-                                .background(Capsule().stroke(AppTheme.error.opacity(0.4), lineWidth: 1))
-                                .foregroundStyle(AppTheme.error)
-                        }
-                    }
-
-                    // Required by App Store Review Guideline 5.1.1(v): a user
-                    // who can create an account must be able to delete it
-                    // in-app. Double-confirmed because it's irreversible.
-                    Button {
-                        showDeleteConfirm = true
-                    } label: {
-                        HStack(spacing: 6) {
-                            if deleteInFlight { ProgressView().tint(AppTheme.error) }
-                            Text("Account verwijderen")
-                                .font(.system(.subheadline, design: .rounded, weight: .medium))
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 8)
-                        .foregroundStyle(AppTheme.error)
-                    }
-                    .disabled(deleteInFlight)
+    // MARK: - Privacy
+    private var privacyButton: some View {
+        Button {
+            showPrivacyPolicy = true
+        } label: {
+            HStack(spacing: 14) {
+                ZStack {
+                    Circle().fill(AppTheme.sage.opacity(0.18)).frame(width: 30, height: 30)
+                    Image(systemName: "hand.raised.fill").foregroundStyle(AppTheme.sage).font(.caption)
                 }
-                .padding(.top, 4)
-                .alert("Account verwijderen?", isPresented: $showDeleteConfirm) {
-                    Button("Verwijder", role: .destructive) {
-                        Task { await deleteAccount() }
-                    }
-                    Button("Annuleer", role: .cancel) {}
-                } message: {
-                    Text("Dit verwijdert je account en al je gesynchroniseerde favorieten definitief. Dit kan niet ongedaan worden gemaakt.")
-                }
-                .alert("Verwijderen mislukt", isPresented: $showDeleteError) {
-                    Button("OK", role: .cancel) {}
-                } message: {
-                    Text(deleteErrorMessage ?? "Probeer het later opnieuw.")
-                }
+                Text("Privacybeleid")
+                    .font(.system(.body, design: .rounded))
+                    .foregroundStyle(AppTheme.primaryText)
+                Spacer()
             }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .contentShape(.rect)
         }
-    }
-
-    private func deleteAccount() async {
-        deleteInFlight = true
-        defer { deleteInFlight = false }
-        do {
-            try await auth.deleteAccount(modelContext: modelContext)
-        } catch {
-            // Raw SDK errors are technical English strings — give the user
-            // an actionable Dutch message instead. The most common real
-            // cause is a missing/expired Supabase session (e.g. signed in
-            // with Apple while offline), fixed by signing in again.
-            deleteErrorMessage = String(localized: "Verwijderen is niet gelukt. Controleer je internetverbinding, log zo nodig opnieuw in met Apple en probeer het dan nog eens.")
-            showDeleteError = true
-        }
+        .buttonStyle(.plain)
+        .softCard()
     }
 
     // MARK: - Helpers
@@ -496,18 +386,21 @@ struct AccountView: View {
     }
 
     private func toggleRow(icon: String, tint: Color, label: LocalizedStringKey, sub: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
-        HStack(spacing: 14) {
-            ZStack {
-                Circle().fill(tint.opacity(0.18)).frame(width: 30, height: 30)
-                Image(systemName: icon).foregroundStyle(tint).font(.caption)
+        // Text inside the toggle's label, so VoiceOver reads the row as one
+        // switch with its explanation.
+        Toggle(isOn: isOn) {
+            HStack(spacing: 14) {
+                ZStack {
+                    Circle().fill(tint.opacity(0.18)).frame(width: 30, height: 30)
+                    Image(systemName: icon).foregroundStyle(tint).font(.caption)
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(label).font(.system(.body, design: .rounded)).foregroundStyle(AppTheme.primaryText)
+                    Text(sub).font(.system(.caption, design: .rounded)).foregroundStyle(AppTheme.secondaryText)
+                }
             }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(label).font(.system(.body, design: .rounded)).foregroundStyle(AppTheme.primaryText)
-                Text(sub).font(.system(.caption, design: .rounded)).foregroundStyle(AppTheme.secondaryText)
-            }
-            Spacer()
-            Toggle(label, isOn: isOn).tint(AppTheme.coral).labelsHidden()
         }
+        .tint(AppTheme.coral)
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
     }
@@ -515,10 +408,8 @@ struct AccountView: View {
 }
 
 #Preview {
-    AccountView()
+    SettingsView()
         .environment(AudioSettings())
-        .environment(AuthManager())
         .environment(AppearanceSettings())
         .environment(StoreManager())
-        .modelContainer(for: WorkoutEntity.self, inMemory: true)
 }

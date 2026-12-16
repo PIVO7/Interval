@@ -31,9 +31,9 @@ import HealthKit
 /// 2. In Xcode, target **Interval** → tab **Signing & Capabilities** →
 ///    `+ Capability` → **HealthKit**.
 /// 3. Add to `Info.plist` (or `project.yml` properties):
-///    - `NSHealthShareUsageDescription` → "Interval gebruikt Apple Health om
+///    - `NSHealthShareUsageDescription` → "Roundly gebruikt Apple Health om
 ///      je intervaltrainingen naar je Apple Watch te sturen."
-///    - `NSHealthUpdateUsageDescription` → "Interval slaat voltooide trainingen
+///    - `NSHealthUpdateUsageDescription` → "Roundly slaat voltooide trainingen
 ///      op in Apple Health."
 /// 4. Add a button to UI (Favorieten rij of Home actionButtons):
 ///    ```

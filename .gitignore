@@ -39,7 +39,7 @@ web-build/
 .env.local
 
 # Local secrets — never commit
-Interval/Supabase/SupabaseConfig.swift
+/SupabaseConfig.swift
 
 # Claude Code local state
 .claude/

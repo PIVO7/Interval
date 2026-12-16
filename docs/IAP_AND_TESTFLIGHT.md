@@ -57,7 +57,7 @@ exact gelijk zijn — het kan na aanmaken niet meer wijzigen.
    (iOS 16+). Log **niet** uit bij je echte Apple ID onder Media & Aankopen.
 4. Start de app → trigger de paywall (Opslaan als favoriet / een thema) → tik kopen →
    sandbox-dialoog ("je wordt niet belast") → bevestig → **Pro ontgrendeld, €0**.
-5. Test ook **"Herstel aankopen"** in Account.
+5. Test ook **"Herstel aankopen"** in Instellingen.
 
 ### C. Opnieuw de vergrendelde staat testen
 Een non-consumable blijft "gekocht" voor dat sandbox-account. Om de **gratis/locked**

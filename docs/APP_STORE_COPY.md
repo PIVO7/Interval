@@ -14,7 +14,7 @@ passen binnen de limiet.
 
 ## Nederlands (nl-NL)
 
-**Naam** (max 30): `Roundly: Interval Timer`
+**Naam** (max 30): `Roundly: Interval timer`
 Alternatief als bezet: `Roundly – Timer voor training`
 
 **Ondertitel** (max 30): `Intervaltimer voor coaches`
@@ -29,7 +29,7 @@ Roundly is een intervaltimer zonder gedoe, gemaakt voor coaches, kinesitherapeut
 
 Stel in enkele seconden je inspanning, rust en aantal ronden in en druk op start. Tijdens de training zie je in één oogopslag waar je zit: felle kleuren per fase, een grote klok en een rondeteller. Het scherm blijft automatisch aan zolang de training loopt.
 
-WAAROM INTERVAL
+WAAROM ROUNDLY
 • Snel instellen: inspanning, rust en ronden in één oogopslag
 • "Three, two, one — GO": gesproken aftelling bij elke ronde
 • Signaaltonen bij de start van inspanning en rust en de laatste 3 seconden
@@ -38,13 +38,13 @@ WAAROM INTERVAL
 • Overzicht na afloop: totale duur, tijd per ronde en aantal ronden
 • Licht, donker of automatisch mee met je toestel
 
-INTERVAL PRO — EENMALIG, GEEN ABONNEMENT
+ROUNDLY PRO — EENMALIG, GEEN ABONNEMENT
 Eén aankoop, voor altijd van jou:
 • Onbeperkt favorieten: bewaar workouts onder een eigen naam en start ze met één tik
 • Kleurthema's: kies de trainingskleuren die bij jou passen
 
 PRIVACY VOOROP
-Geen account nodig: de timer werkt volledig zonder registratie. Log alleen in met Apple als je je favorieten tussen je apparaten wilt synchroniseren.
+Geen account nodig. Je favorieten synchroniseren via je eigen iCloud tussen iPhone en iPad; wij kunnen ze niet zien.
 
 Vragen of suggesties? Mail naar jelle@pivo7.be.
 ```
@@ -61,7 +61,7 @@ hiit,tabata,workout,training,fitness,rust,ronden,stopwatch,fysio,kine,sport,cros
 
 ## Engels (en-US, ook bruikbaar voor en-GB)
 
-**Name** (max 30): `Roundly: Interval Timer`
+**Name** (max 30): `Roundly: Interval timer`
 Fallback: `Roundly – Workout Timer`
 
 **Subtitle** (max 30): `Interval timer for coaches`
@@ -76,7 +76,7 @@ Roundly is a no-nonsense interval timer, built for coaches, physical therapists 
 
 Set your work, rest and number of rounds in seconds and hit start. During the workout you can see where you are at a glance: bold colours per phase, a big clock and a round counter. The screen stays awake for as long as the workout runs.
 
-WHY INTERVAL
+WHY ROUNDLY
 • Quick setup: work, rest and rounds at a glance
 • "Three, two, one — GO": a spoken countdown into every round
 • Signal tones at the start of work and rest and for the final 3 seconds
@@ -85,13 +85,13 @@ WHY INTERVAL
 • A summary when you finish: total duration, time per round and rounds completed
 • Light, dark or automatic with your device
 
-INTERVAL PRO — ONE PURCHASE, NO SUBSCRIPTION
+ROUNDLY PRO — ONE PURCHASE, NO SUBSCRIPTION
 Buy once, yours forever:
 • Unlimited favorites: save workouts under their own name and start them with one tap
 • Colour themes: pick the workout colours that suit you
 
 PRIVACY FIRST
-No account needed: the timer works fully without signing up. Only sign in with Apple if you want to sync your favorites across your devices.
+No account needed. Your favorites sync between iPhone and iPad through your own iCloud; we can't see them.
 
 Questions or ideas? Email jelle@pivo7.be.
 ```
@@ -123,7 +123,7 @@ Roundly est un minuteur d'intervalles sans superflu, conçu pour les coachs, les
 
 Réglez votre effort, votre repos et le nombre de tours en quelques secondes, puis lancez-vous. Pendant l'entraînement, vous voyez où vous en êtes d'un coup d'œil : couleurs vives par phase, grande horloge et compteur de tours. L'écran reste allumé tant que l'entraînement est en cours.
 
-POURQUOI INTERVAL
+POURQUOI ROUNDLY
 • Réglage rapide : effort, repos et tours en un coup d'œil
 • « Three, two, one — GO » : décompte vocal à chaque tour
 • Signaux sonores au début de l'effort et du repos et pendant les 3 dernières secondes
@@ -132,13 +132,13 @@ POURQUOI INTERVAL
 • Bilan à la fin : durée totale, temps par tour et tours effectués
 • Clair, sombre ou automatique selon votre appareil
 
-INTERVAL PRO — UN SEUL ACHAT, SANS ABONNEMENT
+ROUNDLY PRO — UN SEUL ACHAT, SANS ABONNEMENT
 Achetez une fois, à vous pour toujours :
 • Favoris illimités : enregistrez vos entraînements sous leur propre nom et lancez-les d'un geste
 • Thèmes de couleurs : choisissez les couleurs d'entraînement qui vous conviennent
 
 LA CONFIDENTIALITÉ D'ABORD
-Aucun compte requis : le minuteur fonctionne entièrement sans inscription. Connectez-vous avec Apple uniquement si vous souhaitez synchroniser vos favoris entre vos appareils.
+Aucun compte requis. Vos favoris se synchronisent entre iPhone et iPad via votre propre iCloud ; nous ne pouvons pas les voir.
 
 Des questions ou des idées ? Écrivez à jelle@pivo7.be.
 ```
@@ -170,4 +170,5 @@ hier strenger dan bij de app-beschrijving).
 - [ ] Zoekwoorden: geen woorden herhalen die al in naam/ondertitel staan (Apple negeert ze en het kost tekens).
 - [ ] Screenshots per taal: de app in die taal draaien (Edit Scheme → Run → Options → App Language) en dezelfde schermen schieten: home, actieve training (inspanning + rust), klaar-scherm, favorieten, paywall.
 - [ ] Support-URL en privacy policy-URL invullen (privacy policy idealiter ook in EN/FR — zie docs/PRIVACY.md).
+- [ ] App-privacy: "Data Not Collected" kiezen — de app verzamelt niets (favorieten staan in de privé-iCloud van de gebruiker).
 - [ ] Paywall-screenshot uploaden bij de IAP zelf (verplicht voor review).

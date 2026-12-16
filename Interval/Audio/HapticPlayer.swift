@@ -58,11 +58,22 @@ final class HapticPlayer: CueChannel {
     func emit(_ cue: WorkoutCue) {
         guard let engine, let pattern = patterns[patternKey(for: cue)] else { return }
         do {
-            let player = try engine.makePlayer(with: pattern)
-            try player.start(atTime: CHHapticTimeImmediate)
+            try play(pattern, on: engine)
         } catch {
-            log.error("Pattern playback failed: \(error.localizedDescription, privacy: .public)")
+            // The system stops the engine when the app is suspended, without
+            // calling `resetHandler`. Restart once so haptics come back for
+            // the rest of the workout.
+            do {
+                try engine.start()
+                try play(pattern, on: engine)
+            } catch {
+                log.error("Pattern playback failed: \(error.localizedDescription, privacy: .public)")
+            }
         }
+    }
+
+    private func play(_ pattern: CHHapticPattern, on engine: CHHapticEngine) throws {
+        try engine.makePlayer(with: pattern).start(atTime: CHHapticTimeImmediate)
     }
 
     /// Restart the haptic engine after an interruption ends. The
