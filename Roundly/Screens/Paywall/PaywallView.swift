@@ -24,7 +24,7 @@ struct PaywallView: View {
             FittingScrollView {
                 VStack(spacing: 0) {
                     hero
-                        .padding(.top, 56)
+                        .padding(.top, 40)
                     Spacer(minLength: 24)
                     benefits
                     Spacer(minLength: 24)
@@ -74,22 +74,22 @@ struct PaywallView: View {
 
     // MARK: - Hero
     private var hero: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: 16) {
             ZStack {
                 Circle()
                     .fill(Color.white.opacity(0.18))
-                    .frame(width: 112, height: 112)
+                    .frame(width: 88, height: 88)
                 Image(systemName: "heart.fill")
-                    .font(.system(size: 50, weight: .semibold))
+                    .font(.system(size: 40, weight: .semibold))
                     .foregroundStyle(.white)
             }
             .accessibilityHidden(true)
             VStack(spacing: 10) {
                 Text("Roundly Pro")
-                    .font(.system(.largeTitle, design: .rounded, weight: .black))
+                    .font(.system(.title3, design: .rounded, weight: .semibold))
+                Text("Je favoriete trainingen, altijd bij de hand")
+                    .font(.system(.title, design: .rounded, weight: .black))
                     .accessibilityAddTraits(.isHeader)
-                Text("Eenmalig kopen. Geen abonnement. Voor altijd van jou.")
-                    .font(.system(.title3, design: .rounded, weight: .medium))
             }
             .foregroundStyle(.white)
             .multilineTextAlignment(.center)
@@ -103,7 +103,7 @@ struct PaywallView: View {
             benefitRow(
                 icon: "square.and.arrow.down.fill",
                 title: "Onbeperkt opslaan",
-                subtitle: "Bewaar al je workouts met een eigen naam."
+                subtitle: "Bewaar je intervallen en start ze opnieuw met één tik."
             )
             benefitRow(
                 icon: "icloud.fill",
@@ -113,7 +113,7 @@ struct PaywallView: View {
             benefitRow(
                 icon: "paintpalette.fill",
                 title: "Trainingskleuren",
-                subtitle: "Geef je timer je eigen kleuren."
+                subtitle: "Kies je favoriete kleuren voor je timer."
             )
             themePreview
         }
@@ -199,6 +199,11 @@ struct PaywallView: View {
             .buttonStyle(PressableButtonStyle())
             .disabled(store.purchaseInFlight || store.isLoadingProduct)
 
+            Text("Eenmalige aankoop. Geen abonnement.")
+                .font(.system(.subheadline, design: .rounded, weight: .medium))
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+
             Button {
                 Task { await restore() }
             } label: {
@@ -220,7 +225,7 @@ struct PaywallView: View {
             return "Opnieuw proberen"
         }
         if let price = store.displayPrice {
-            return "Ontgrendel voor \(price)"
+            return "Ontgrendel Roundly Pro · \(price)"
         }
         return "Ontgrendel Roundly Pro"
     }

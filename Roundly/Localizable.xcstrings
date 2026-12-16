@@ -337,22 +337,6 @@
         }
       }
     },
-    "Bewaar al je workouts met een eigen naam." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save all your workouts with a custom name."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrez tous vos entraînements avec un nom personnalisé."
-          }
-        }
-      }
-    },
     "Bewaar je favorieten" : {
       "localizations" : {
         "en" : {
@@ -365,6 +349,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrez vos favoris"
+          }
+        }
+      }
+    },
+    "Bewaar je intervallen en start ze opnieuw met één tik." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save your intervals and start them again with one tap."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrez vos intervalles et relancez-les d'un simple toucher."
           }
         }
       }
@@ -457,34 +457,34 @@
         }
       }
     },
-    "De timer is gratis. Met Pro bewaar je favorieten en kies je kleurthema's. Eenmalig %@, geen abonnement." : {
+    "De timer is gratis. Favorieten en kleurthema's ontgrendel je eenmalig voor %@." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The timer is free. With Pro you save favorites and pick color themes. %@ once, no subscription."
+            "value" : "The timer is free. Unlock favorites and color themes once for %@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le minuteur est gratuit. Avec Pro, enregistrez vos favoris et choisissez vos thèmes de couleurs. %@ une seule fois, sans abonnement."
+            "value" : "Le minuteur est gratuit. Débloquez favoris et thèmes de couleurs en une fois pour %@."
           }
         }
       }
     },
-    "De timer is gratis. Met Pro bewaar je favorieten en kies je kleurthema's. Eenmalige aankoop, geen abonnement." : {
+    "De timer is gratis. Favorieten en kleurthema's ontgrendel je met één aankoop." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The timer is free. With Pro you save favorites and pick color themes. One-time purchase, no subscription."
+            "value" : "The timer is free. Unlock favorites and color themes with one purchase."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le minuteur est gratuit. Avec Pro, enregistrez vos favoris et choisissez vos thèmes de couleurs. Achat unique, sans abonnement."
+            "value" : "Le minuteur est gratuit. Débloquez favoris et thèmes de couleurs avec un seul achat."
           }
         }
       }
@@ -528,22 +528,6 @@
         }
       }
     },
-    "Eenmalig kopen. Geen abonnement. Voor altijd van jou." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buy once. No subscription. Yours forever."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un seul achat. Sans abonnement. À vous pour toujours."
-          }
-        }
-      }
-    },
     "Eenmalig ontgrendelen om workouts te bewaren." : {
       "localizations" : {
         "en" : {
@@ -556,6 +540,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déverrouillez une fois pour enregistrer vos entraînements."
+          }
+        }
+      }
+    },
+    "Eenmalige aankoop. Geen abonnement." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One-time purchase. No subscription."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achat unique. Sans abonnement."
           }
         }
       }
@@ -673,29 +673,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favoris indisponibles"
-          }
-        }
-      }
-    },
-    "Geef je timer je eigen kleuren." : {
-      "comment" : "Paywall benefit subtitle (colour themes)",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Give your timer your own colors."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Donnez vos propres couleurs à votre minuteur."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geef je timer je eigen kleuren."
           }
         }
       }
@@ -1009,25 +986,18 @@
         }
       }
     },
-    "Intervaltimer voor coaches\nen kinesitherapeuten" : {
-      "comment" : "Onboarding tagline",
+    "Intervaltimer voor sporters, coaches en kinesitherapeuten" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Interval timer for coaches\nand physical therapists"
+            "value" : "Interval timer for athletes, coaches and physical therapists"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Minuteur d'intervalles pour coachs\net kinésithérapeutes"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Intervaltimer voor coaches\nen kinesitherapeuten"
+            "value" : "Minuteur d'intervalles pour sportifs, coachs et kinésithérapeutes"
           }
         }
       }
@@ -1044,6 +1014,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre achat est en attente d'approbation. Dès qu'il sera validé, Roundly Pro se déverrouillera automatiquement."
+          }
+        }
+      }
+    },
+    "Je favoriete trainingen, altijd bij de hand" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your favorite workouts, always at hand"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos entraînements favoris, toujours à portée de main"
           }
         }
       }
@@ -1131,6 +1117,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vos modifications n'ont pas pu être enregistrées. Veuillez réessayer."
+          }
+        }
+      }
+    },
+    "Kies je favoriete kleuren voor je timer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick your favorite colors for your timer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez vos couleurs préférées pour votre minuteur."
           }
         }
       }
@@ -1267,6 +1269,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Log out"
+          }
+        }
+      }
+    },
+    "Made by PIVOT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Made by PIVOT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Made by PIVOT"
           }
         }
       }
@@ -1540,18 +1558,18 @@
         }
       }
     },
-    "Ontgrendel voor %@" : {
+    "Ontgrendel Roundly Pro · %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unlock for %@"
+            "value" : "Unlock Roundly Pro · %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Déverrouiller pour %@"
+            "value" : "Déverrouiller Roundly Pro · %@"
           }
         }
       }
@@ -1568,6 +1586,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sur iPhone et iPad"
+          }
+        }
+      }
+    },
+    "Opent de website" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the website"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre le site web"
           }
         }
       }

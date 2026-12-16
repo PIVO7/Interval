@@ -62,10 +62,11 @@ struct OnboardingView: View {
                     .offset(y: appeared ? 0 : 12)
                     .animation(.easeOut(duration: 0.5).delay(0.3), value: appeared)
 
-                Text("Intervaltimer voor coaches\nen kinesitherapeuten")
+                Text("Intervaltimer voor sporters, coaches en kinesitherapeuten")
                     .font(.system(.title3, design: .rounded, weight: .medium))
                     .foregroundStyle(.white)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .opacity(appeared ? 1 : 0)
                     .offset(y: appeared ? 0 : 8)
                     .animation(.easeOut(duration: 0.5).delay(0.4), value: appeared)
@@ -103,9 +104,9 @@ struct OnboardingView: View {
     /// without it (offline) the text just says it's a one-time purchase.
     private var proDescription: LocalizedStringKey {
         if let price = pro.displayPrice {
-            "De timer is gratis. Met Pro bewaar je favorieten en kies je kleurthema's. Eenmalig \(price), geen abonnement."
+            "De timer is gratis. Favorieten en kleurthema's ontgrendel je eenmalig voor \(price)."
         } else {
-            "De timer is gratis. Met Pro bewaar je favorieten en kies je kleurthema's. Eenmalige aankoop, geen abonnement."
+            "De timer is gratis. Favorieten en kleurthema's ontgrendel je met één aankoop."
         }
     }
 

@@ -28,6 +28,7 @@ struct SettingsView: View {
                         appearanceSection
                         themeSection
                         privacyButton
+                        madeByLink
                     }
                     .padding(20)
                     .frame(maxWidth: 720)
@@ -375,6 +376,19 @@ struct SettingsView: View {
         }
         .buttonStyle(.plain)
         .softCard()
+    }
+
+    // MARK: - PIVOT
+    private var madeByLink: some View {
+        Link(destination: URL(string: "https://pivot-studio.be")!) {
+            Text("Made by PIVOT")
+                .font(.system(.footnote, design: .rounded, weight: .medium))
+                .foregroundStyle(AppTheme.secondaryText)
+                .frame(minHeight: 44)
+                .padding(.horizontal, 16)
+                .contentShape(.rect)
+        }
+        .accessibilityHint(Text("Opent de website"))
     }
 
     // MARK: - Helpers

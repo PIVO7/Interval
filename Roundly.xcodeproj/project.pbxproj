@@ -29,6 +29,7 @@
 		4266C006A3F6983D94F7F31F /* AppearanceSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85635F4BB6E4EEA28BB1917A /* AppearanceSettings.swift */; };
 		442FA9F89E44822DAAB6C0D3 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 250237AABE2AC22753ED06E0 /* OnboardingView.swift */; };
 		4531D957557404C8CD7FC0EA /* FavoriteRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3BE761204C8F92ADC4D995C /* FavoriteRowView.swift */; };
+		45AD6524F77744C245601D68 /* WorkoutStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C175E9480B431E47B78E0F6 /* WorkoutStoreTests.swift */; };
 		4AF58C7EEF6B0D79887DA27A /* BrandBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2FD05B96049BE42F47FBAF6 /* BrandBackground.swift */; };
 		4AFE1A791BAF3390D87EF591 /* BrandIconCircle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36100183CBD11E21780AD513 /* BrandIconCircle.swift */; };
 		4CE88E6C8C7D7B365E7DBEAA /* FinishedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD128903AA2B30F7940FA27 /* FinishedView.swift */; };
@@ -89,6 +90,7 @@
 /* Begin PBXFileReference section */
 		021C771582B7F1C68736EA90 /* WorkoutEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutEntity.swift; sourceTree = "<group>"; };
 		0A99965D6BF53CBECE23209C /* RoundlyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundlyApp.swift; sourceTree = "<group>"; };
+		0C175E9480B431E47B78E0F6 /* WorkoutStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutStoreTests.swift; sourceTree = "<group>"; };
 		12BB0AB02B5378AB904425E5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		14233F4558B2EB176BEFA2D6 /* privacy-roundly-fr.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "privacy-roundly-fr.html"; sourceTree = "<group>"; };
 		15CA3FF9C040F5187113938C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -282,6 +284,7 @@
 				606D4DA5B681180FDBD88829 /* TimerEngineTests.swift */,
 				5CD9D54405F0B97454E6B901 /* WorkoutEntityTests.swift */,
 				37589D0EB7CCA37AAAA6F26E /* WorkoutKitExporterTests.swift */,
+				0C175E9480B431E47B78E0F6 /* WorkoutStoreTests.swift */,
 				2415BA64C9A4763BBC7179A4 /* WorkoutTests.swift */,
 			);
 			path = "Roundly Tests";
@@ -506,6 +509,7 @@
 				C74205D8946DBB8EC289A80F /* TimerEngineTests.swift in Sources */,
 				CD2F5F134D778E6C48DE1732 /* WorkoutEntityTests.swift in Sources */,
 				25FCCF4BAC94C4601ADD3061 /* WorkoutKitExporterTests.swift in Sources */,
+				45AD6524F77744C245601D68 /* WorkoutStoreTests.swift in Sources */,
 				3F1BE836C50529942FE5706C /* WorkoutTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
