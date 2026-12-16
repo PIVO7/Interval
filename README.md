@@ -5,9 +5,9 @@ haptics en sync tussen iPhone en iPad via iCloud, zonder account. De timer is
 volledig gratis; favorieten en trainingskleuren zitten achter een eenmalige
 "Roundly Pro"-aankoop (€4,99, non-consumable via StoreKit 2).
 
-De volledige App Store-naam is **Roundly: Interval timer**. Alleen de bundle-ID
-(`com.superapp.interval`) en het IAP-product-ID dragen nog de oude werknaam
-"Interval": die kunnen na registratie niet meer wijzigen, en gebruikers zien ze niet.
+De volledige App Store-naam is **Roundly: Interval timer**. Bundle-ID: `be.pivot-studio.roundly`.
+De testversies van vóór december 2026 gebruikten `com.superapp.interval`; dat is
+voor Apple een andere app.
 
 ## Project opzetten (verse clone)
 
@@ -35,7 +35,7 @@ De volledige App Store-naam is **Roundly: Interval timer**. Alleen de bundle-ID
 
 Favorieten staan in SwiftData en worden door CloudKit gespiegeld naar de
 privé-database van de gebruiker (`FavoritesStore.swift`, container
-`iCloud.com.superapp.roundly`). Er is geen eigen backend.
+`iCloud.be.pivot-studio.roundly`). Er is geen eigen backend.
 
 - Elke eigenschap van `WorkoutEntity` heeft een standaardwaarde nodig en
   `.unique` kan niet: eisen van CloudKit.

@@ -12,7 +12,7 @@ Run `xcodegen generate` again any time you add/remove files or change
 
 ## 2. iCloud
 
-Xcode registers the iCloud container (`iCloud.com.superapp.roundly`) and push
+Xcode registers the iCloud container (`iCloud.be.pivot-studio.roundly`) and push
 capability automatically the first time you build to a device with the team
 selected. Before shipping, deploy the CloudKit schema to Production — see
 README.md.

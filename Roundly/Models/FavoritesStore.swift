@@ -5,7 +5,7 @@ import SwiftData
 /// in to iCloud get their favorites on every device, others keep them locally.
 enum FavoritesStore {
     /// Must match the iCloud container in `project.yml`.
-    static let cloudContainerID = "iCloud.com.superapp.roundly"
+    static let cloudContainerID = "iCloud.be.pivot-studio.roundly"
 
     static func makeContainer() throws -> ModelContainer {
         try ModelContainer(

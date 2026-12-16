@@ -1,6 +1,6 @@
 name: Roundly
 options:
-  bundleIdPrefix: com.superapp
+  bundleIdPrefix: be.pivot-studio
   developmentLanguage: nl
   # Icon Composer packages must be a single file reference, not exploded.
   fileTypes:
@@ -30,8 +30,7 @@ targets:
     deploymentTarget: '18.0'
     settings:
       base:
-        # Keeps the old name: fixed since the first TestFlight upload.
-        PRODUCT_BUNDLE_IDENTIFIER: com.superapp.interval
+        PRODUCT_BUNDLE_IDENTIFIER: be.pivot-studio.roundly
         CODE_SIGN_ENTITLEMENTS: Roundly/Roundly.entitlements
     entitlements:
       path: Roundly/Roundly.entitlements
@@ -40,7 +39,7 @@ targets:
         # container ID is repeated in FavoritesStore.swift. CloudKit announces
         # changes from other devices with silent pushes, hence aps-environment.
         com.apple.developer.icloud-container-identifiers:
-          - iCloud.com.superapp.roundly
+          - iCloud.be.pivot-studio.roundly
         com.apple.developer.icloud-services:
           - CloudKit
         aps-environment: development
@@ -101,7 +100,7 @@ targets:
       - target: Roundly
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.superapp.interval.tests
+        PRODUCT_BUNDLE_IDENTIFIER: be.pivot-studio.roundly.tests
         GENERATE_INFOPLIST_FILE: YES
 
 schemes:
