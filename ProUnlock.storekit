@@ -27,7 +27,7 @@
           "locale" : "nl"
         }
       ],
-      "productID" : "be.pivot-studio.roundly.pro_unlock",
+      "productID" : "be.pivotstudio.roundly.pro_unlock",
       "referenceName" : "Roundly Pro Unlock",
       "type" : "NonConsumable"
     }
