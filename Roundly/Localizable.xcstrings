@@ -541,6 +541,12 @@
             "state" : "translated",
             "value" : "Déverrouillez une fois pour enregistrer vos entraînements."
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eenmalig ontgrendelen om trainingen te bewaren."
+          }
         }
       }
     },
@@ -811,7 +817,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haptic feedback"
+            "value" : "Trillingen"
           }
         }
       }
@@ -2101,6 +2107,12 @@
             "state" : "translated",
             "value" : "Passer"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overslaan"
+          }
         }
       }
     },
@@ -2697,6 +2709,12 @@
             "state" : "translated",
             "value" : "Annonces vocales"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesproken aanwijzingen"
+          }
         }
       }
     },
@@ -2849,6 +2867,12 @@
             "state" : "translated",
             "value" : "Ajuster l'entraînement"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Training aanpassen"
+          }
         }
       }
     },
@@ -2864,6 +2888,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entraînement terminé"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Training voltooid"
           }
         }
       }

@@ -10,7 +10,6 @@ struct SaveFavoriteSheet: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                AppTheme.background.ignoresSafeArea()
                 VStack(spacing: 20) {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Naam")
@@ -29,20 +28,18 @@ struct SaveFavoriteSheet: View {
                         .foregroundStyle(AppTheme.secondaryText)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     Spacer()
-                    // iOS 26+: zelfde behandeling als de Home-CTA — de
-                    // merk-gradient onder helder interactief glas. Older
-                    // systems keep the gradient capsule.
+                    // iOS 26+: the system's prominent glass button, like the
+                    // Home CTA. Older systems keep the gradient capsule.
                     if #available(iOS 26.0, *) {
                         Button(action: save) {
                             Text("Opslaan")
                                 .font(.system(.headline, design: .rounded, weight: .bold))
                                 .frame(maxWidth: .infinity)
-                                .foregroundStyle(.white)
-                                .padding(.vertical, 16)
-                                .glassEffect(.clear.interactive(), in: .capsule)
-                                .background(Capsule().fill(AppTheme.buttonGradient))
                         }
-                        .buttonStyle(PressableButtonStyle())
+                        .buttonStyle(.glassProminent)
+                        .buttonBorderShape(.capsule)
+                        .controlSize(.large)
+                        .tint(AppTheme.coralDeep)
                     } else {
                         Button(action: save) {
                             Text("Opslaan")
@@ -58,11 +55,12 @@ struct SaveFavoriteSheet: View {
                 }
                 .padding(24)
             }
+            .sheetBackground()
             .navigationTitle("Favoriet opslaan")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Annuleer") { dismiss() }
+                    ToolbarRoleButton(title: "Annuleer", kind: .cancel) { dismiss() }
                 }
             }
         }

@@ -84,6 +84,12 @@ struct HomeView: View {
     /// favorites is the Pro feature — gate behind the paywall, then continue
     /// to the save sheet once unlocked.
     private func requestSaveFavorite() {
+        // Never sell Pro for a save that can't succeed.
+        guard !FavoritesStore.isUnavailable else {
+            syncErrorMessage = FavoritesUnavailableError().localizedDescription
+            showSyncErrorAlert = true
+            return
+        }
         if pro.isUnlocked {
             showSaveSheet = true
         } else {
@@ -148,24 +154,19 @@ struct HomeView: View {
     }
 
     // MARK: - Action buttons
-    // iOS 26+: Liquid Glass — merk-gradient onder helder glas voor de
-    // primaire CTA, plain "Glass" voor de secundaire. Older systems keep
-    // the original gradient capsule.
+    // iOS 26+: the system's Liquid Glass button styles — prominent for the
+    // primary CTA, plain glass for the secondary. Older systems keep the
+    // original gradient capsule.
     private var actionButtons: some View {
         VStack(spacing: 14) {
             if #available(iOS 26.0, *) {
-                // Zelfde oranje als de hero-medaillon bovenaan: de
-                // coral→amber `buttonGradient` onder `.clear` glas (à la
-                // BrandIconCircle) i.p.v. een getinte glassProminent, die
-                // het oranje naar dof baksteen frostte.
                 Button(action: startTraining) {
                     startLabel
-                        .foregroundStyle(.white)
-                        .padding(.vertical, 15)
-                        .glassEffect(.clear.interactive(), in: .capsule)
-                        .background(Capsule().fill(AppTheme.buttonGradient))
                 }
-                .buttonStyle(PressableButtonStyle())
+                .buttonStyle(.glassProminent)
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
+                .tint(AppTheme.coralDeep)
                 // Full width on iPhone, but not a bar across the whole
                 // column on iPad.
                 .frame(maxWidth: 440)

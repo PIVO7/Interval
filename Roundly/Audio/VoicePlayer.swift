@@ -36,9 +36,13 @@ final class VoicePlayer: CueChannel {
 
     private var buffers: [BufferKey: AVAudioPCMBuffer] = [:]
     private var isTimerRunning = false
+    private var isConnected = false
     private var cueEndTask: Task<Void, Never>?
     /// How long other audio stays lowered after a clip.
     private static let duckTail: TimeInterval = 0.4
+    /// A countdown tick is followed by the next cue a second later. Holding on
+    /// until then makes 3-2-1-GO one dip instead of four.
+    private static let countdownHold: TimeInterval = 1.4
 
     /// `BufferKey` includes the countdown second so 3/2/1 each get
     /// their own pre-loaded buffer (different voice clips per digit).
@@ -63,9 +67,6 @@ final class VoicePlayer: CueChannel {
     init(settings: AudioSettings) {
         self.settings = settings
         engine.attach(playerNode)
-        engine.connect(playerNode,
-                       to: engine.mainMixerNode,
-                       format: Self.voiceFormat)
         // Connecting or removing AirPods stops the engine. Restart it right
         // away: on a locked phone iOS would otherwise suspend the timer.
         NotificationCenter.default.addObserver(
@@ -115,12 +116,20 @@ final class VoicePlayer: CueChannel {
     }
 
     private func stopAudio() {
-        playerNode.stop()
-        engine.stop()
+        if isConnected {
+            playerNode.stop()
+            engine.stop()
+        }
         session.deactivate()
     }
 
     private func startEngine() {
+        // `mainMixerNode` opens the audio hardware. Waiting for the first
+        // workout keeps a slow audio system from blocking the app launch.
+        if !isConnected {
+            engine.connect(playerNode, to: engine.mainMixerNode, format: Self.voiceFormat)
+            isConnected = true
+        }
         guard !engine.isRunning else {
             playerNode.play()
             return
@@ -150,10 +159,12 @@ final class VoicePlayer: CueChannel {
                                   options: [.interrupts],
                                   completionHandler: nil)
         let clipLength = Double(buffer.frameLength) / buffer.format.sampleRate
+        var duckTime = clipLength + Self.duckTail
+        if case .countdownTick = cue { duckTime = max(duckTime, Self.countdownHold) }
         if case .finished = cue { isTimerRunning = false }
         cueEndTask?.cancel()
-        cueEndTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(clipLength + Self.duckTail))
+        cueEndTask = Task { [weak self, duckTime] in
+            try? await Task.sleep(for: .seconds(duckTime))
             guard !Task.isCancelled else { return }
             self?.cueDidEnd()
         }
@@ -225,6 +236,20 @@ final class VoicePlayer: CueChannel {
         }
     }
 
+    /// The clips end in up to 1.2 s of silence, which would keep music lowered
+    /// for no reason. Shortens the buffer to just after the last audible frame.
+    nonisolated static func trimTrailingSilence(_ buffer: AVAudioPCMBuffer) {
+        guard let channels = buffer.floatChannelData else { return }
+        let threshold: Float = 0.003 // about -50 dB
+        var end = Int(buffer.frameLength)
+        while end > 0, (0..<Int(buffer.format.channelCount)).allSatisfy({ abs(channels[$0][end - 1]) < threshold }) {
+            end -= 1
+        }
+        guard end > 0 else { return }
+        let margin = Int(buffer.format.sampleRate * 0.05)
+        buffer.frameLength = min(buffer.frameLength, AVAudioFrameCount(end + margin))
+    }
+
     private func loadBundledBuffer(named name: String) -> AVAudioPCMBuffer? {
         guard let url = Bundle.main.url(forResource: name, withExtension: "m4a") else {
             return nil
@@ -245,6 +270,7 @@ final class VoicePlayer: CueChannel {
                 frameCapacity: AVAudioFrameCount(file.length)
             ) else { return nil }
             try file.read(into: buffer)
+            Self.trimTrailingSilence(buffer)
             return buffer
         } catch {
             log.error("Failed to load \(name, privacy: .public): \(error.localizedDescription, privacy: .public)")

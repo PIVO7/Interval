@@ -636,6 +636,16 @@ struct TimerEngineTests {
         #expect(Int(engine.trainedTime.rounded()) == 4)
     }
 
+    @Test("A round skipped just before the end doesn't count as completed")
+    func skipJustBeforeEnd() {
+        let clock = TestClock()
+        let engine = makeClockedEngine(workSeconds: 30, restSeconds: 15, rounds: 2, clock: clock, cues: MockCueOrchestrator())
+        engine.skip()
+        clock.date += 29.6
+        engine.skip()
+        #expect(engine.completedRounds == 0)
+    }
+
     @Test("Paused time doesn't count, also when skipping while paused")
     func trainedTimePaused() {
         let clock = TestClock()

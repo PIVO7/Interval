@@ -11,6 +11,14 @@ struct ActiveTrainingView: View {
 
     @State private var showStopAlert = false
     @State private var showAdjustSheet = false
+    /// The shortest side of the screen or window.
+    @State private var shortSide: CGFloat = 0
+
+    /// 1 on iPhone. On iPad the ring takes 65% of the shortest side, so the
+    /// timer can be read from across the room; the text grows along.
+    private var screenScale: CGFloat {
+        shortSide > 600 ? max(1, shortSide * 0.65 / 340) : 1
+    }
 
     var body: some View {
         ZStack {
@@ -23,7 +31,7 @@ struct ActiveTrainingView: View {
                 .animation(.easeInOut(duration: 0.25), value: engine.isPaused)
             switch engine.phase {
             case .countdown(let n):
-                CountdownView(count: n)
+                CountdownView(count: n, scale: screenScale)
                     .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale))
             case .work, .rest:
                 activeContent
@@ -39,6 +47,7 @@ struct ActiveTrainingView: View {
                 .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
             }
         }
+        .onGeometryChange(for: CGFloat.self) { min($0.size.width, $0.size.height) } action: { shortSide = $0 }
         .animation(.easeInOut(duration: 0.45), value: phaseKey)
         .statusBarHidden()
         // Keep the screen awake while the training runs; the engine catches
@@ -91,9 +100,11 @@ struct ActiveTrainingView: View {
             Spacer(minLength: 12)
             phaseLabel
             Spacer(minLength: 12)
-            VStack(spacing: 18) {
-                adjustPill
-                controlButtons
+            GlassGroup {
+                VStack(spacing: 18) {
+                    adjustPill
+                    controlButtons
+                }
             }
             .animation(.snappy(duration: 0.32, extraBounce: 0.02), value: engine.canAdjust)
             .padding(.bottom, 32)
@@ -136,7 +147,7 @@ struct ActiveTrainingView: View {
     private var roundIndicator: some View {
         VStack(spacing: 10) {
             Text("Ronde \(engine.currentRound) / \(engine.workout.rounds)")
-                .font(.system(.title3, design: .rounded, weight: .heavy))
+                .font(.system(screenScale > 1 ? .largeTitle : .title3, design: .rounded, weight: .heavy))
                 .foregroundStyle(.white)
                 .contentTransition(.numericText())
             roundProgressIndicator
@@ -173,7 +184,7 @@ struct ActiveTrainingView: View {
     // Dynamic Type where there is room, but always fits the screen; the text
     // scales down to stay inside it.
     @ScaledMetric(relativeTo: .largeTitle) private var maxRingSize: CGFloat = 340
-    private let ringStroke: CGFloat = 22
+    private var ringStroke: CGFloat { 22 * screenScale }
     @ScaledMetric(relativeTo: .largeTitle) private var timeFontSize: CGFloat = 108
 
     // Control button dimensions also scale with Dynamic Type so they stay
@@ -208,7 +219,7 @@ struct ActiveTrainingView: View {
                     Duration.seconds(engine.secondsLeft),
                     format: .time(pattern: .minuteSecond)
                 )
-                .font(.system(size: timeFontSize, weight: .heavy, design: .rounded).monospacedDigit())
+                .font(.system(size: timeFontSize * screenScale, weight: .heavy, design: .rounded).monospacedDigit())
                 .foregroundStyle(.white)
                 .lineLimit(1)
                 .minimumScaleFactor(0.3)
@@ -217,7 +228,7 @@ struct ActiveTrainingView: View {
 
                 if engine.isPaused {
                     Label("Gepauzeerd", systemImage: "pause.fill")
-                        .font(.system(.title2, design: .rounded, weight: .bold))
+                        .font(.system(screenScale > 1 ? .largeTitle : .title2, design: .rounded, weight: .bold))
                         .foregroundStyle(.white)
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
@@ -230,7 +241,7 @@ struct ActiveTrainingView: View {
         // The stroke is centred on the circle's edge; keep it inside.
         .padding(ringStroke / 2)
         .aspectRatio(1, contentMode: .fit)
-        .frame(maxWidth: maxRingSize + ringStroke, maxHeight: maxRingSize + ringStroke)
+        .frame(maxWidth: maxRingSize * screenScale + ringStroke, maxHeight: maxRingSize * screenScale + ringStroke)
     }
 
     private var phaseLabel: some View {
@@ -241,7 +252,7 @@ struct ActiveTrainingView: View {
                 Text("REST")
             }
         }
-        .font(.system(size: 34, weight: .heavy, design: .rounded))
+        .font(.system(size: 34 * min(screenScale, 1.7), weight: .heavy, design: .rounded))
         .foregroundStyle(.white)
         .fixedSize()
         .tracking(4)

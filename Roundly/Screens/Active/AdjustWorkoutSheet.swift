@@ -26,7 +26,6 @@ struct AdjustWorkoutSheet: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                AppTheme.background.ignoresSafeArea()
                 ScrollView {
                     VStack(spacing: 20) {
                         IntervalsListView(
@@ -41,12 +40,12 @@ struct AdjustWorkoutSheet: View {
                     .frame(maxWidth: .infinity)
                 }
             }
+            .sheetBackground()
             .navigationTitle("Aanpassen")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Klaar") { dismiss() }
-                        .fontWeight(.semibold)
+                    ToolbarRoleButton(title: "Klaar", kind: .confirm) { dismiss() }
                 }
             }
         }

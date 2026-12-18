@@ -320,7 +320,8 @@ final class TimerEngine {
         switch phase {
         case .work:
             trainedTime += elapsed
-            if Int(elapsed.rounded()) >= phaseTotal { completedRounds += 1 }
+            // The margin only absorbs floating-point noise in the dates.
+            if elapsed >= TimeInterval(phaseTotal) - 0.01 { completedRounds += 1 }
         case .rest:
             trainedTime += elapsed
         case .countdown, .finished:

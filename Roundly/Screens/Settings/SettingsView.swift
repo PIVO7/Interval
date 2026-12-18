@@ -160,7 +160,9 @@ struct SettingsView: View {
                 Text("iCloud-synchronisatie")
                     .font(.system(.body, design: .rounded))
                     .foregroundStyle(AppTheme.primaryText)
-                Text(available
+                Text(FavoritesStore.isUnavailable
+                     ? "Je favorieten zijn nu niet beschikbaar. Start Roundly opnieuw en probeer het nog eens."
+                     : available
                      ? "Je favorieten staan op al je apparaten met hetzelfde Apple-account."
                      : "iCloud is niet beschikbaar. Je favorieten staan nu alleen op dit toestel.")
                     .font(.system(.caption, design: .rounded))
@@ -175,6 +177,12 @@ struct SettingsView: View {
     }
 
     private func updateICloudStatus() async {
+        // An account alone isn't enough: the app may have fallen back to a
+        // store without iCloud.
+        guard FavoritesStore.isCloudBacked else {
+            iCloudAvailable = false
+            return
+        }
         let container = CKContainer(identifier: FavoritesStore.cloudContainerID)
         iCloudAvailable = (try? await container.accountStatus()) == .available
     }

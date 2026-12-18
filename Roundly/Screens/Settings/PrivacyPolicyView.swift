@@ -15,7 +15,7 @@ struct PrivacyPolicyView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Sluit") { dismiss() }
+                        ToolbarRoleButton(title: "Sluit", kind: .close) { dismiss() }
                     }
                 }
         }

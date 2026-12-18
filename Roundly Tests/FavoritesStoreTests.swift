@@ -55,6 +55,7 @@ struct FavoritesStoreTests {
         let local = try FavoritesStore.makeInMemoryContainer()
         let opened = try FavoritesStore.openContainer(cloud: { throw BrokenStore() }, local: { local })
         #expect(opened === local)
+        #expect(!FavoritesStore.isCloudBacked)
         #expect(!FavoritesStore.isUnavailable)
     }
 

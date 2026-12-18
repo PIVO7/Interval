@@ -30,7 +30,6 @@ struct EditFavoriteSheet: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                AppTheme.background.ignoresSafeArea()
                 ScrollView {
                     VStack(spacing: 20) {
                         nameField
@@ -46,15 +45,15 @@ struct EditFavoriteSheet: View {
                     .frame(maxWidth: .infinity)
                 }
             }
+            .sheetBackground()
             .navigationTitle("Favoriet bewerken")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Annuleer") { dismiss() }
+                    ToolbarRoleButton(title: "Annuleer", kind: .cancel) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Bewaar", action: save)
-                        .fontWeight(.semibold)
+                    ToolbarRoleButton(title: "Bewaar", kind: .confirm, action: save)
                         // Disable rather than silently dropping an empty
                         // rename — the previous behaviour kept the old
                         // name with no user feedback, which felt like a

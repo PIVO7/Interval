@@ -13,6 +13,9 @@ enum FavoritesStore {
     /// then; the stored data itself is left untouched for the next launch.
     @MainActor private(set) static var isUnavailable = false
 
+    /// True when the store in use is the one that syncs through iCloud.
+    @MainActor private(set) static var isCloudBacked = false
+
     /// Never lets a storage problem stand in the way of the timer: without
     /// iCloud it opens the same favorites on the device only, and if those
     /// can't be opened either, the app runs without favorites.
@@ -23,8 +26,11 @@ enum FavoritesStore {
     ) throws -> ModelContainer {
         let log = Logger(subsystem: "be.pivot-studio.roundly", category: "Favorites")
         isUnavailable = false
+        isCloudBacked = false
         do {
-            return try cloud()
+            let container = try cloud()
+            isCloudBacked = true
+            return container
         } catch {
             log.error("iCloud store failed, trying local: \(error.localizedDescription, privacy: .public)")
         }

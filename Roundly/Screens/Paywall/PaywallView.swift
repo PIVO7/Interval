@@ -164,7 +164,13 @@ struct PaywallView: View {
     // MARK: - Purchase
     private var purchaseSection: some View {
         VStack(spacing: 8) {
-            if store.product == nil, store.productLoadFailed, !store.isLoadingProduct {
+            if FavoritesStore.isUnavailable {
+                Text("Je favorieten zijn nu niet beschikbaar. Start Roundly opnieuw en probeer het nog eens.")
+                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if store.product == nil, store.productLoadFailed, !store.isLoadingProduct {
                 Text("De App Store is niet bereikbaar. Controleer je verbinding en probeer opnieuw.")
                     .font(.system(.subheadline, design: .rounded, weight: .semibold))
                     .foregroundStyle(.white)
@@ -197,7 +203,8 @@ struct PaywallView: View {
                 .background(.white, in: .capsule)
             }
             .buttonStyle(PressableButtonStyle())
-            .disabled(store.purchaseInFlight || store.isLoadingProduct)
+            .disabled(store.purchaseInFlight || store.isLoadingProduct || FavoritesStore.isUnavailable)
+            .opacity(FavoritesStore.isUnavailable ? 0.5 : 1)
 
             Text("Eenmalige aankoop. Geen abonnement.")
                 .font(.system(.subheadline, design: .rounded, weight: .medium))

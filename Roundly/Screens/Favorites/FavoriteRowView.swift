@@ -18,7 +18,7 @@ struct FavoriteRowView: View {
             Button(action: onStart) {
                 Image(systemName: "play.fill")
                     .foregroundStyle(AppTheme.coral)
-                    .modifier(GlassControlCircle(
+                    .modifier(ControlCircle(
                         tint: AppTheme.coral.opacity(0.15),
                         diameter: 44
                     ))
@@ -41,7 +41,7 @@ struct FavoriteRowView: View {
                 Image(systemName: "slider.horizontal.3")
                     .foregroundStyle(AppTheme.secondaryText)
                     .font(.callout.weight(.semibold))
-                    .modifier(GlassControlCircle(
+                    .modifier(ControlCircle(
                         tint: AppTheme.coral.opacity(0.08),
                         diameter: 36
                     ))
@@ -56,22 +56,15 @@ struct FavoriteRowView: View {
     }
 }
 
-/// iOS 26+: the row's round controls sit on interactive Liquid Glass, so the
-/// two tappable zones read as raised controls against the flat card. Earlier
-/// systems keep the original flat tinted circle — same size, no layout shift.
-private struct GlassControlCircle: ViewModifier {
+/// Flat tinted circle behind the row's two controls. Deliberately no Liquid
+/// Glass: the row is content, and glass belongs to controls that float above it.
+private struct ControlCircle: ViewModifier {
     let tint: Color
     let diameter: CGFloat
 
     func body(content: Content) -> some View {
-        if #available(iOS 26.0, *) {
-            content
-                .frame(width: diameter, height: diameter)
-                .glassEffect(.regular.tint(tint).interactive(), in: .circle)
-        } else {
-            content
-                .frame(width: diameter, height: diameter)
-                .background(Circle().fill(tint))
-        }
+        content
+            .frame(width: diameter, height: diameter)
+            .background(Circle().fill(tint))
     }
 }

@@ -184,6 +184,12 @@ struct FinishedView: View {
     /// Gate the save action behind the Pro paywall; continue to the save
     /// sheet once unlocked.
     private func requestSaveFavorite() {
+        // Never sell Pro for a save that can't succeed.
+        guard !FavoritesStore.isUnavailable else {
+            syncErrorMessage = FavoritesUnavailableError().localizedDescription
+            showSyncErrorAlert = true
+            return
+        }
         if pro.isUnlocked {
             showSaveSheet = true
         } else {

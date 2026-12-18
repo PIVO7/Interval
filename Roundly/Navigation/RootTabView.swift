@@ -47,7 +47,6 @@ struct RootTabView: View {
         // user can expand into a sidebar (HIG: tab bar or sidebar, never a
         // custom switcher).
         .tabViewStyle(.sidebarAdaptable)
-        .modifier(TabBarChrome())
         // Presented from the tab root (not HomeView) so the cover overlays
         // the entire tab UI regardless of the selected tab.
         .fullScreenCover(
@@ -77,18 +76,6 @@ struct RootTabView: View {
         .onChange(of: scenePhase) { _, newPhase in
             guard newPhase == .active else { return }
             session.engine?.recomputeFromWallClock()
-        }
-    }
-}
-
-/// iOS 26 tab bar chrome: Liquid Glass minimize-on-scroll. No-op on
-/// earlier systems.
-private struct TabBarChrome: ViewModifier {
-    func body(content: Content) -> some View {
-        if #available(iOS 26.0, *) {
-            content.tabBarMinimizeBehavior(.onScrollDown)
-        } else {
-            content
         }
     }
 }
