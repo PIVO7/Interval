@@ -46,7 +46,7 @@ Eén aankoop, voor altijd van jou:
 PRIVACY VOOROP
 Geen account nodig. Je favorieten synchroniseren via je eigen iCloud tussen iPhone en iPad; wij kunnen ze niet zien.
 
-Vragen of suggesties? Mail naar jelle@pivo7.be.
+Vragen of suggesties? Mail naar jelle@pivot-studio.be.
 ```
 
 **Zoekwoorden** (max 100, incl. komma's — 91 tekens):
@@ -55,7 +55,7 @@ hiit,tabata,workout,training,fitness,rust,ronden,stopwatch,fysio,kine,sport,cros
 ```
 
 **Versie-info "Nieuw in deze versie"**:
-> Eerste release. Veel plezier met trainen — feedback is welkom via jelle@pivo7.be.
+> Eerste release. Veel plezier met trainen — feedback is welkom via jelle@pivot-studio.be.
 
 ---
 
@@ -93,7 +93,7 @@ Buy once, yours forever:
 PRIVACY FIRST
 No account needed. Your favorites sync between iPhone and iPad through your own iCloud; we can't see them.
 
-Questions or ideas? Email jelle@pivo7.be.
+Questions or ideas? Email jelle@pivot-studio.be.
 ```
 
 **Keywords** (max 100 — 89 tekens):
@@ -102,7 +102,7 @@ hiit,tabata,workout,fitness,rest,rounds,stopwatch,physio,gym,crossfit,boxing,cir
 ```
 
 **What's New**:
-> First release. Enjoy your training — feedback is welcome at jelle@pivo7.be.
+> First release. Enjoy your training — feedback is welcome at jelle@pivot-studio.be.
 
 ---
 
@@ -140,7 +140,7 @@ Achetez une fois, à vous pour toujours :
 LA CONFIDENTIALITÉ D'ABORD
 Aucun compte requis. Vos favoris se synchronisent entre iPhone et iPad via votre propre iCloud ; nous ne pouvons pas les voir.
 
-Des questions ou des idées ? Écrivez à jelle@pivo7.be.
+Des questions ou des idées ? Écrivez à jelle@pivot-studio.be.
 ```
 
 **Mots-clés** (max 100 — 90 tekens):
@@ -149,7 +149,7 @@ hiit,tabata,entrainement,fitness,repos,rounds,chrono,kine,sport,crossfit,boxe,ci
 ```
 
 **Nouveautés**:
-> Première version. Bon entraînement — vos retours sont les bienvenus : jelle@pivo7.be.
+> Première version. Bon entraînement — vos retours sont les bienvenus : jelle@pivot-studio.be.
 
 ---
 

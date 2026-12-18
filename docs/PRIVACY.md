@@ -6,7 +6,7 @@ Roundly is een interval-timer-app voor coaches, kinesitherapeuten en iedereen di
 
 ## 1. Wie we zijn
 
-**Verantwoordelijke voor de gegevensverwerking** (AVG art. 4(7)): Jelle Wauters, e-mail [jelle@pivo7.be](mailto:jelle@pivo7.be).
+**Verantwoordelijke voor de gegevensverwerking** (AVG art. 4(7)): Jelle Wauters, e-mail [jelle@pivot-studio.be](mailto:jelle@pivot-studio.be).
 
 ## 2. Welke gegevens de app bewaart
 
@@ -42,7 +42,7 @@ Verwijder een favoriet in de app en hij verdwijnt ook van je andere apparaten. V
 
 ## 6. Jouw rechten
 
-Onder de AVG heb je recht op inzage, rectificatie, verwijdering, beperking, overdraagbaarheid en bezwaar. Omdat wij je trainingen niet kunnen zien, gaat dat in de praktijk alleen over e-mails die je ons stuurde. Mail ons op [jelle@pivo7.be](mailto:jelle@pivo7.be); je krijgt binnen 30 dagen antwoord.
+Onder de AVG heb je recht op inzage, rectificatie, verwijdering, beperking, overdraagbaarheid en bezwaar. Omdat wij je trainingen niet kunnen zien, gaat dat in de praktijk alleen over e-mails die je ons stuurde. Mail ons op [jelle@pivot-studio.be](mailto:jelle@pivot-studio.be); je krijgt binnen 30 dagen antwoord.
 
 Je kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit ([gegevensbeschermingsautoriteit.be](https://www.gegevensbeschermingsautoriteit.be)) of bij de toezichthouder in je eigen EU-land.
 
