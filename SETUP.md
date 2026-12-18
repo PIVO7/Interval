@@ -1,10 +1,10 @@
-# Interval — setup
+# Roundly — setup
 
 ## 1. Generate the Xcode project
 
 ```bash
 xcodegen generate
-open "Interval.xcodeproj"
+open "Roundly.xcodeproj"
 ```
 
 Run `xcodegen generate` again any time you add/remove files or change
@@ -12,37 +12,35 @@ Run `xcodegen generate` again any time you add/remove files or change
 
 ## 2. iCloud
 
-Favorites sync through the user's private CloudKit database
-(container `iCloud.be.pivot-studio.roundly`). In Xcode → Signing &
-Capabilities, make sure **iCloud → CloudKit** (with that container) and
-**Push Notifications** are enabled. Before shipping, deploy the CloudKit
-schema from Development to Production in the CloudKit Console.
+Xcode registers the iCloud container (`iCloud.be.pivot-studio.roundly`) and push
+capability automatically the first time you build to a device with the team
+selected. Before shipping, deploy the CloudKit schema to Production — see
+README.md.
 
 ## 3. Bundle the ambient audio files
 
-See [`Interval/Resources/Audio/README.md`](Interval/Resources/Audio/README.md)
+See [`Roundly/Resources/Audio/README.md`](Roundly/Resources/Audio/README.md)
 for the seven required files, format, and licensing notes. The app runs fine
 without them — unavailable sounds are skipped at runtime.
 
 ## 4. Localization
 
-Strings live in [`Interval/Localizable.xcstrings`](Interval/Localizable.xcstrings).
+Strings live in [`Roundly/Localizable.xcstrings`](Roundly/Localizable.xcstrings).
 Open the file in Xcode to add English translations alongside the Dutch
 source. The build extracts new strings automatically because
 `SWIFT_EMIT_LOC_STRINGS` is enabled in `project.yml`.
 
 ## 5. Build & run
 
-Select the **Interval** scheme and run on an iPhone simulator (or device).
-Without an iCloud account the app works the same, with favorites kept
-on the device only.
+Select the **Roundly** scheme and run on an iPhone simulator (or device).
+Favorites work without iCloud; to see them sync, sign in to iCloud on two devices.
 
 ## v1 scope summary
 
 In v1:
 - Set work/rest/rounds, start timer
 - Background audio + signal tones + haptics
-- Favorites persisted locally (SwiftData) + synced via iCloud (CloudKit)
+- Favorites stored with SwiftData and synced through iCloud
 - Dutch UI, English translation infrastructure ready
 
 Not in v1: workout history, templates, coach→patient sharing, Apple Watch,

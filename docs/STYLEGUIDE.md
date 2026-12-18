@@ -1,8 +1,8 @@
-# Interval — Styleguide
+# Roundly — Styleguide
 
-Referentie voor de visuele taal van Interval, bedoeld om dezelfde stijl toe te
+Referentie voor de visuele taal van Roundly, bedoeld om dezelfde stijl toe te
 passen op andere PIVO7-apps (o.a. Pump). Alle waarden komen rechtstreeks uit de
-code (`Interval/Theme/`); bij twijfel is de code de bron van waarheid.
+code (`Roundly/Theme/`); bij twijfel is de code de bron van waarheid.
 
 ## 1. Merkgevoel
 
@@ -18,9 +18,9 @@ alles wat tapbaar is drukt zichtbaar in en geeft een haptic.
 
 | Token | Hex | Gebruik |
 |---|---|---|
-| `coral` | `#E8826B` | Primair merk, work-fase, accenten |
+| `coral` | `#E8826B` | Primair merk, accenten |
 | `amber` | `#F4B860` | Secundair merk, gradient-partner van coral |
-| `sage` | `#A8B89C` | Rust/kalmte, rest-fase |
+| `sage` | `#A8B89C` | Rust/kalmte |
 | `cream` | `#FAF6F1` | Lichte achtergrond |
 
 ### Diepe varianten (onderste gradient-stops)
@@ -150,7 +150,7 @@ haptics spelen ook als audio gedempt is.
 
 ## 9. App-icoon (Liquid Glass, Icon Composer)
 
-- `.icon`-package met gelaagde glyphs: aparte SVG-lagen (bij Interval: ring,
+- `.icon`-package met gelaagde glyphs: aparte SVG-lagen (bij Roundly: ring,
   wijzer, kroon) in **solid wit**, alle met `glass: true`, specular en
   combined lighting.
 - Hoofdvorm: translucency **0.72**, blur-material **0.35** — de gradient
@@ -165,7 +165,7 @@ haptics spelen ook als audio gedempt is.
 ## 10. Copy & toon
 
 - Nederlands als basistaal (ook EN/FR), **je-vorm**, kort en direct:
-  "Verder zonder account", "Start training".
+  "Aan de slag", "Start training".
 - CTA's zijn werkwoorden; geen uitroeptekens buiten celebratiemomenten.
 - Geen schermintro's of subtitels onder de titel: het scherm spreekt voor zich.
 

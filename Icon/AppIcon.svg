@@ -1,33 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Composited app icon source - merges IntervalIcon_Background.svg and
-  IntervalIcon_Foreground.svg into a single 1024x1024 file ready for
-  rendering to PNG (qlmanage -t -s 1024 -o out AppIcon.svg).
-
-  iOS 26 Liquid Glass lives in Interval/AppIcon.icon (Icon Composer).
-  That package splits the stopwatch into Ring / Hand / Crown layers
-  so the system can apply glass per piece. This SVG remains the flat
-  composite for the iOS 18 asset-catalog fallback.
--->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Flat iOS 18 version of Roundly/AppIcon.icon (C2). -->
   <defs>
-    <linearGradient id="warmGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E8826B"/>
-      <stop offset="55%" stop-color="#EE946F"/>
-      <stop offset="100%" stop-color="#F4B860"/>
+    <linearGradient id="warmGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D96A4E"/>
+      <stop offset="100%" stop-color="#C07E24"/>
     </linearGradient>
   </defs>
-
-  <!-- Background: warm coral → amber gradient -->
   <rect width="1024" height="1024" fill="url(#warmGradient)"/>
-
-  <!-- Foreground: white stopwatch (shifted up 37px so top + bottom
-       empty space match — see IntervalIcon_Foreground.svg for the math) -->
-  <rect x="470" y="163" width="84" height="48" rx="16" fill="white"/>
-  <rect x="494" y="203" width="36" height="40" fill="white"/>
-  <circle cx="512" cy="535" r="290"
-          stroke="white" stroke-width="72" fill="none"/>
-  <line x1="512" y1="535" x2="653.4" y2="393.6"
-        stroke="white" stroke-width="58" stroke-linecap="round"/>
-  <circle cx="512" cy="535" r="34" fill="white"/>
+  <path fill="#fff" opacity="0.36" d="M245.303,731.195 A318,318 0 0 1 528.643,240.436 A48,48 0 0 1 523.619,336.304 A222,222 0 0 0 325.815,678.91 A48,48 0 0 1 245.303,731.195 Z"/>
+  <path fill="#fff" d="M512,240 A318,318 0 1 1 236.604,717 A48,48 0 0 1 319.742,669 A222,222 0 1 0 512,336 A48,48 0 0 1 512,240 Z"/>
+  <rect x="442" y="141" width="140" height="68" rx="24" fill="#fff"/>
 </svg>

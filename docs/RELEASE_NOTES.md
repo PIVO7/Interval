@@ -7,25 +7,6 @@ release-/TestFlight-notes en getest moeten worden vóór archive.
 
 ## Wijzigingen sinds vorige build
 
-### Nieuwe bundle-ID: `be.pivot-studio.roundly`
-- Bundle-ID `com.superapp.interval` → `be.pivot-studio.roundly` (tests:
-  `be.pivot-studio.roundly.tests`), IAP `be.pivot-studio.roundly.pro_unlock`, iCloud-container
-  `iCloud.be.pivot-studio.roundly`. Ook de Logger-subsystems.
-- Handmatig te doen vóór de eerste build met deze ID:
-  - [ ] Xcode → Signing & Capabilities: laat Xcode de nieuwe App ID aanmaken
-        (automatic signing), vink iCloud → CloudKit aan en kies/maak de
-        container `iCloud.be.pivot-studio.roundly`. Push Notifications aan.
-  - [ ] App Store Connect: nieuw app-record "Roundly" met bundle-ID
-        `be.pivot-studio.roundly`. Het oude record (`com.superapp.interval`) kan niet
-        omgezet worden; laat het staan of verwijder het.
-  - [ ] Nieuwe IAP `be.pivot-studio.roundly.pro_unlock` (non-consumable) met de
-        lokalisaties uit APP_STORE_COPY.md en een paywall-screenshot.
-  - [ ] TestFlight-testers opnieuw toevoegen aan het nieuwe record.
-  - [ ] CloudKit Console: schema van `iCloud.be.pivot-studio.roundly` naar Production
-        deployen vóór release.
-- Oude TestFlight-installaties zijn een andere app: favorieten daaruit komen
-  niet mee. Voor testers is dat geen probleem (nog niet live).
-
 ### Nieuwe feature: workout aanpassen tijdens pauze
 - Tijdens een lopende workout kun je nu work/rest/rounds aanpassen,
   enkel terwijl gepauzeerd (in work- of rest-fase). Niet tijdens de
@@ -83,7 +64,7 @@ release-/TestFlight-notes en getest moeten worden vóór archive.
   emission via `cues.emittedCues` zonder enige audio/haptics
   hardware nodig.
 - **Voice clips gebundled**: 8 ElevenLabs-AI-stemclips
-  (Engels) zitten in `Interval/Resources/Audio/`:
+  (Engels) zitten in `Roundly/Resources/Audio/`:
   `cue_three / two / one / work_start / rest_start / halfway /
   last_round / finished`. Synth-code volledig uit `VoicePlayer`
   verwijderd. AAC m4a 44.1 kHz stereo, ~94 KB elk, totaal ~750 KB
@@ -138,26 +119,34 @@ release-/TestFlight-notes en getest moeten worden vóór archive.
   15s rust · 8 ronden") verwijderd — info staat al in de
   `IntervalsListView` daaronder, plus de middle-dots ogen rommelig.
 
-### Supabase en login verwijderd → iCloud-sync
-- Geen Sign in with Apple, geen Supabase en geen eigen backend meer.
-  Favorieten synchroniseren via SwiftData + CloudKit in de privé
-  iCloud-database van de gebruiker. Werkt zonder login; zonder
-  iCloud-account blijven favorieten lokaal.
-- Onboarding eindigt met één knop "Aan de slag". Account toont of
-  iCloud-sync actief is; uitloggen en accountverwijdering zijn weg
-  (geen account = Guideline 5.1.1(v) is niet meer van toepassing).
-- `WorkoutEntity`: geen `.unique` meer en een default op elke property
-  (CloudKit-vereisten). De zelfgebouwde sync-wachtrij is weg — CloudKit
-  doet retries, conflicten en verwijderingen zelf.
-- Privacy: niets verzameld. PrivacyInfo, docs/PRIVACY.md en de
-  privacy-site zijn bijgewerkt; App Privacy = "Data Not Collected".
+### Van Supabase naar iCloud (december 2026)
+- Geen login en geen eigen server meer. Favorieten synchroniseren via
+  SwiftData + CloudKit (privé-database van de gebruiker); zie
+  `FavoritesStore`. De punten over de sync-wachtrij en sign-in hieronder
+  zijn daarmee vervallen.
 
-### Review-fixes vóór release (timer, store)
+### Review-fixes vóór release (sync, timer, store, sign-in)
+- **Sync-wachtrij** (`FavoritesSync`): elke opslag/bewerking zet
+  `needsUpload` op de favoriet, elke verwijdering een tombstone. Een
+  mislukte upload/delete blijft in de wachtrij en wordt opnieuw
+  geprobeerd bij launch, sign-in, terug naar de voorgrond en de
+  volgende lokale wijziging. Geen rollback meer bij een offline delete.
+- **Conflicten**: last-writer-wins op `updatedAt` (lokale bewerktijd
+  vs. `updated_at` van de server). Een oudere servercopy overschrijft
+  geen nieuwere offline-bewerking meer.
+- **Verwijderingen synchroniseren**: favorieten die al gesynct waren
+  maar niet meer op de server staan, worden lokaal verwijderd.
+- **Migratie**: bestaande favorieten krijgen `needsUpload = true` +
+  `updatedAt = distantPast` — ze worden geüpload tenzij de server al
+  een copy heeft, en dus nooit als "elders verwijderd" weggegooid.
 - **Timer-drift**: automatische fase-overgangen starten vanaf de
   geplande deadline i.p.v. het (late) tick-moment. Een lange stall
   spoelt stil door (één cue voor de fase waarin je landt).
 - **Paywall**: laadt het product opnieuw bij openen als het bij launch
   mislukte; bij een fout toont de knop "Opnieuw proberen".
+- **Sign-in**: lukt Apple wel maar de cloud-koppeling niet, dan krijg
+  je een melding en toont Account "Synchronisatie niet verbonden" met
+  een knop om opnieuw te verbinden.
 
 ---
 
@@ -220,15 +209,12 @@ Build groen, ~30 tests in totaal.
       op één regel, niet wrapped
 - [ ] FinishedView stats card: drie kolommen op één regel uitgelijnd,
       ook voor lange workouts
-- [ ] iCloud-sync: favoriet opslaan op toestel A → verschijnt op
-      toestel B (zelfde iCloud-account) na openen
-- [ ] iCloud-sync: bewerken en verwijderen op A → ook op B
-- [ ] iCloud uit (Instellingen) → Account toont "iCloud staat uit",
-      favorieten werken lokaal
+- [ ] iCloud: favoriet opslaan, bewerken en verwijderen op iPhone →
+      zelfde resultaat op iPad (zelfde Apple-account)
+- [ ] iCloud: favoriet opslaan in vliegtuigmodus → online → verschijnt
+      op het 2e toestel
+- [ ] iCloud uit of niet ingelogd → favorieten werken gewoon lokaal
 - [ ] Update over een bestaande build met favorieten: niets verdwijnt
-      (SwiftData-migratie: `.unique` en sync-velden weg)
-- [ ] CloudKit Console: schema naar Production gedeployed vóór de
-      App Store-build
 - [ ] Timer: 8×(30/15)-workout eindigt binnen ~1s van de geplande
       totale tijd
 - [ ] Paywall: app starten in vliegtuigmodus → paywall toont

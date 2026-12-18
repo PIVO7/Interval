@@ -1,0 +1,838 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0401F1D17378CD5D924FDC8C /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37710468F1648A521DA70834 /* RootTabView.swift */; };
+		074C7989D079416E8F5A99A4 /* AdjustWorkoutSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B84F644FD06B33B67A7DC67D /* AdjustWorkoutSheet.swift */; };
+		12635E0BABE1179A7A1FCC4C /* Animations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 315AD5B6329315C8D3E668C4 /* Animations.swift */; };
+		1789625A315BAAEA84E9EBEA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FB122A8F901D35B1D16C06CB /* PrivacyInfo.xcprivacy */; };
+		1A6E5B6CE5B83CC1F1B9E807 /* WorkoutEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 021C771582B7F1C68736EA90 /* WorkoutEntity.swift */; };
+		1AF7E4F623D00017509B7A86 /* HapticPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4022F94BCB747E5EB36F979C /* HapticPlayer.swift */; };
+		1DF1822A2EA28F3870A3711B /* PrivacyPolicyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 725CAFA069676C0FBBEC9A97 /* PrivacyPolicyView.swift */; };
+		1F83E68B50E2FF0C3E1A449F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5831B160793B00DD76C925D8 /* Localizable.xcstrings */; };
+		24D5CB1B2A0E900691009D4F /* AccessibilityAnnouncer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B1F63980AEFB9F5DB273C7D /* AccessibilityAnnouncer.swift */; };
+		259370A3F0A5F17315774808 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B4ECCDDE0529EAA69D60C90 /* PaywallView.swift */; };
+		25EE7E601633E4E0D5E48ED3 /* privacy-roundly-en.html in Resources */ = {isa = PBXBuildFile; fileRef = FF30039176BD006443B995B6 /* privacy-roundly-en.html */; };
+		25FCCF4BAC94C4601ADD3061 /* WorkoutKitExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37589D0EB7CCA37AAAA6F26E /* WorkoutKitExporterTests.swift */; };
+		32DAAAE8AB5E42E3D9829062 /* RoundlyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A99965D6BF53CBECE23209C /* RoundlyApp.swift */; };
+		38CC91145D653D8513659F9D /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C046271293330003D790462E /* HomeView.swift */; };
+		3C2F499564F298B276037AF9 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12BB0AB02B5378AB904425E5 /* SettingsView.swift */; };
+		3DF9B91EF38C927151ED3EFC /* InlineTimeWheel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3F644D8CBF8C0DAEB6113AE /* InlineTimeWheel.swift */; };
+		3E61691E399364B2E1A31B3C /* cue_finished.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 714D06CCD2E6E2860ED531C2 /* cue_finished.m4a */; };
+		3F1BE836C50529942FE5706C /* WorkoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2415BA64C9A4763BBC7179A4 /* WorkoutTests.swift */; };
+		41B12B03CBB2E111DDA48F79 /* CueChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A91B8ED3CAFB1BA5FC7D1F5 /* CueChannel.swift */; };
+		4266C006A3F6983D94F7F31F /* AppearanceSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85635F4BB6E4EEA28BB1917A /* AppearanceSettings.swift */; };
+		442FA9F89E44822DAAB6C0D3 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 250237AABE2AC22753ED06E0 /* OnboardingView.swift */; };
+		4531D957557404C8CD7FC0EA /* FavoriteRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3BE761204C8F92ADC4D995C /* FavoriteRowView.swift */; };
+		45AD6524F77744C245601D68 /* WorkoutStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C175E9480B431E47B78E0F6 /* WorkoutStoreTests.swift */; };
+		4AF58C7EEF6B0D79887DA27A /* BrandBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2FD05B96049BE42F47FBAF6 /* BrandBackground.swift */; };
+		4AFE1A791BAF3390D87EF591 /* BrandIconCircle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36100183CBD11E21780AD513 /* BrandIconCircle.swift */; };
+		4CE88E6C8C7D7B365E7DBEAA /* FinishedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD128903AA2B30F7940FA27 /* FinishedView.swift */; };
+		52448059C910370DABE4887E /* cue_halfway.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7CC702286E4E711D5452F314 /* cue_halfway.m4a */; };
+		55974FFC09F16677B7F066F0 /* AudioSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C45FB6C17D172C3C2D2F61B /* AudioSettings.swift */; };
+		559F9FA71CB5D712919D9D7D /* cue_last_round.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 36FE5954EF5AB929D1BF536B /* cue_last_round.m4a */; };
+		57CD0681C05EB0DFED0D3316 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = E416FE92243222C32BACFA93 /* AppIcon.icon */; };
+		58B411A5912FFB83F7B55150 /* FittingScrollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F85383919999A4E7AAA9FD2 /* FittingScrollView.swift */; };
+		5A6A89DBC93344F3557CA933 /* IntervalsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 648AB9EFC8699C2508AA1267 /* IntervalsListView.swift */; };
+		5D8A163C5DEE886D56DD1AAB /* cue_rest_start.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB6FAC423817D4F34B033982 /* cue_rest_start.m4a */; };
+		60D9ED6D8D56DF1D3E144501 /* CueOrchestrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2793133D36D08C150C85047E /* CueOrchestrator.swift */; };
+		6102722C35B940DBC521F5E5 /* WorkoutKitExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53B57822B2CED00047020F81 /* WorkoutKitExporter.swift */; };
+		6547AEC476440D9A89B6D53C /* privacy-roundly-nl.html in Resources */ = {isa = PBXBuildFile; fileRef = C76E9EDD18183D936ED01127 /* privacy-roundly-nl.html */; };
+		7127AB700139A7855B8785CC /* WorkoutCue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66DF1CDA8F906DA4FDC224DC /* WorkoutCue.swift */; };
+		71C06AA420C8B71A98E010AB /* privacy-roundly-fr.html in Resources */ = {isa = PBXBuildFile; fileRef = 14233F4558B2EB176BEFA2D6 /* privacy-roundly-fr.html */; };
+		77E8DE95514E007363E2D188 /* FavoritesStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A37D2EEA55997B390BE4684 /* FavoritesStoreTests.swift */; };
+		81C9A05962156EE93031C037 /* ActiveTrainingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE786629A254804B37BB2B42 /* ActiveTrainingView.swift */; };
+		82BB6D39611B6390F4B53B56 /* CountdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 993EA51248C2D0BD968A4D1B /* CountdownView.swift */; };
+		8665150AFD6355F915030483 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F622E6DE2C20093D812E008E /* LaunchScreen.storyboard */; };
+		8E4961BF73941D34545B203A /* EditFavoriteSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9E4B178C6E3DDC68FA46BF3 /* EditFavoriteSheet.swift */; };
+		9045E742E0CA9A3227831D62 /* AudioSessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22C590586299482D6180484E /* AudioSessionController.swift */; };
+		9B729A19316CCF5CF2343BCE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FEC415D26DFB07A0879BB595 /* Assets.xcassets */; };
+		9E8F5442F8B5FA4394DCCE69 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC3E38BFBA342A00F4430C71 /* StoreManager.swift */; };
+		A06CEDB05EED6FF1C70BBDF1 /* AppearanceMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38FA4BA22B516E52412577AC /* AppearanceMode.swift */; };
+		AE638A71A7E4F6A9ED4AD748 /* VoicePlayerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 585DEC878770B41F62CE999D /* VoicePlayerTests.swift */; };
+		AF23F74FD9B28B75580B1305 /* TimerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFAD9A2C361B95E01717A3B7 /* TimerEngine.swift */; };
+		B4FE51641CB9872DB2D03A4C /* cue_two.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B4FA327A21681C15E79CAB1D /* cue_two.m4a */; };
+		B644F524AE110914C650EA23 /* cue_one.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 2AF1D976F7395995B5E7ACC1 /* cue_one.m4a */; };
+		BA1C8124C90EA3F9CAA743DC /* VoicePlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC25A6777B2B0FA893D340B /* VoicePlayer.swift */; };
+		C16DAAE9A3D65536FFB87802 /* SaveFavoriteSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37A51CBDBBD523EE589C95C9 /* SaveFavoriteSheet.swift */; };
+		C6C6EF4B7EBA6082202ED7E0 /* Duration+Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC083D9E881923BA6BB2F1EE /* Duration+Formatting.swift */; };
+		C74205D8946DBB8EC289A80F /* TimerEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 606D4DA5B681180FDBD88829 /* TimerEngineTests.swift */; };
+		CC790042179ED64BF652700B /* styles.css in Resources */ = {isa = PBXBuildFile; fileRef = BBED14E9234622013D31E82A /* styles.css */; };
+		CD2F5F134D778E6C48DE1732 /* WorkoutEntityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CD9D54405F0B97454E6B901 /* WorkoutEntityTests.swift */; };
+		D5D2B754CCC6E7CB1D422F7E /* FavoritesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3433083FB897110813A15E /* FavoritesStore.swift */; };
+		D738B044F2BDD779EEC41FDC /* PhaseThemeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77438FEB99B7474C97DAF65C /* PhaseThemeTests.swift */; };
+		DBF43B371702576AA3C5C13E /* ActiveSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC2F61A598B90EC8618DB422 /* ActiveSession.swift */; };
+		DD1346683CA56542A970F263 /* ValuePickerRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763C3CDBE566E4A33A68AC45 /* ValuePickerRow.swift */; };
+		E3713C73D2BD518688A200D1 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BDD331F93D57F622E0FEE46 /* FavoritesView.swift */; };
+		E60F2BA8BFE6B1601E81E050 /* SystemChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42B92BFFF5F303A7F8DEB70A /* SystemChrome.swift */; };
+		E7E91604AABED7BB7646C741 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE9EBD1280EAD3169A7A75CA /* AppTheme.swift */; };
+		EA1303F1E335674FFF9A4408 /* PhaseTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40483791EC310975767BF2C /* PhaseTheme.swift */; };
+		F5EA30B59DFA4982F8CA1C38 /* Workout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D857FD88D32D4ACA2B32A5B6 /* Workout.swift */; };
+		F9DD5E12A0872014367191A7 /* InlineRoundsWheel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F74F36D706E429CDB5E7DB6 /* InlineRoundsWheel.swift */; };
+		FDA00C06F00BD7DF3B961032 /* cue_three.m4a in Resources */ = {isa = PBXBuildFile; fileRef = EEAF0C17564BC136FEDDC4D4 /* cue_three.m4a */; };
+		FE85816F3D8566DFC8384D23 /* WorkoutStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BF0B26F52EAC8497A12DCC8 /* WorkoutStore.swift */; };
+		FF40D7E2BB5C08CEEECE6ACF /* cue_work_start.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B978D8EAAAB638D0947331FB /* cue_work_start.m4a */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BAF2B2C1F5E6ABE1C7B95296 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CA6576F755C9E67E235B2BDF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FD62037D4CBA9F99E2F9BA0B;
+			remoteInfo = Roundly;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		021C771582B7F1C68736EA90 /* WorkoutEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutEntity.swift; sourceTree = "<group>"; };
+		0A99965D6BF53CBECE23209C /* RoundlyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundlyApp.swift; sourceTree = "<group>"; };
+		0C175E9480B431E47B78E0F6 /* WorkoutStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutStoreTests.swift; sourceTree = "<group>"; };
+		12BB0AB02B5378AB904425E5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		14233F4558B2EB176BEFA2D6 /* privacy-roundly-fr.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "privacy-roundly-fr.html"; sourceTree = "<group>"; };
+		15CA3FF9C040F5187113938C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		1A91B8ED3CAFB1BA5FC7D1F5 /* CueChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CueChannel.swift; sourceTree = "<group>"; };
+		22C590586299482D6180484E /* AudioSessionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionController.swift; sourceTree = "<group>"; };
+		2415BA64C9A4763BBC7179A4 /* WorkoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTests.swift; sourceTree = "<group>"; };
+		250237AABE2AC22753ED06E0 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		2793133D36D08C150C85047E /* CueOrchestrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CueOrchestrator.swift; sourceTree = "<group>"; };
+		2AF1D976F7395995B5E7ACC1 /* cue_one.m4a */ = {isa = PBXFileReference; path = cue_one.m4a; sourceTree = "<group>"; };
+		315AD5B6329315C8D3E668C4 /* Animations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Animations.swift; sourceTree = "<group>"; };
+		36100183CBD11E21780AD513 /* BrandIconCircle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandIconCircle.swift; sourceTree = "<group>"; };
+		36FE5954EF5AB929D1BF536B /* cue_last_round.m4a */ = {isa = PBXFileReference; path = cue_last_round.m4a; sourceTree = "<group>"; };
+		37589D0EB7CCA37AAAA6F26E /* WorkoutKitExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutKitExporterTests.swift; sourceTree = "<group>"; };
+		37710468F1648A521DA70834 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		37A51CBDBBD523EE589C95C9 /* SaveFavoriteSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveFavoriteSheet.swift; sourceTree = "<group>"; };
+		38FA4BA22B516E52412577AC /* AppearanceMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceMode.swift; sourceTree = "<group>"; };
+		3B1F63980AEFB9F5DB273C7D /* AccessibilityAnnouncer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityAnnouncer.swift; sourceTree = "<group>"; };
+		3B4ECCDDE0529EAA69D60C90 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		4022F94BCB747E5EB36F979C /* HapticPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticPlayer.swift; sourceTree = "<group>"; };
+		42B92BFFF5F303A7F8DEB70A /* SystemChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemChrome.swift; sourceTree = "<group>"; };
+		4C45FB6C17D172C3C2D2F61B /* AudioSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSettings.swift; sourceTree = "<group>"; };
+		53B57822B2CED00047020F81 /* WorkoutKitExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutKitExporter.swift; sourceTree = "<group>"; };
+		5831B160793B00DD76C925D8 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		585DEC878770B41F62CE999D /* VoicePlayerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoicePlayerTests.swift; sourceTree = "<group>"; };
+		5A37D2EEA55997B390BE4684 /* FavoritesStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesStoreTests.swift; sourceTree = "<group>"; };
+		5BDD331F93D57F622E0FEE46 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
+		5CD9D54405F0B97454E6B901 /* WorkoutEntityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutEntityTests.swift; sourceTree = "<group>"; };
+		5F74F36D706E429CDB5E7DB6 /* InlineRoundsWheel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InlineRoundsWheel.swift; sourceTree = "<group>"; };
+		5F85383919999A4E7AAA9FD2 /* FittingScrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FittingScrollView.swift; sourceTree = "<group>"; };
+		606D4DA5B681180FDBD88829 /* TimerEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerEngineTests.swift; sourceTree = "<group>"; };
+		648AB9EFC8699C2508AA1267 /* IntervalsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntervalsListView.swift; sourceTree = "<group>"; };
+		66DF1CDA8F906DA4FDC224DC /* WorkoutCue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutCue.swift; sourceTree = "<group>"; };
+		6C7825E49B70CC0EDCE00D92 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		71398B800EED016646D1F1A2 /* Roundly.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Roundly.entitlements; sourceTree = "<group>"; };
+		714D06CCD2E6E2860ED531C2 /* cue_finished.m4a */ = {isa = PBXFileReference; path = cue_finished.m4a; sourceTree = "<group>"; };
+		725CAFA069676C0FBBEC9A97 /* PrivacyPolicyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyPolicyView.swift; sourceTree = "<group>"; };
+		763C3CDBE566E4A33A68AC45 /* ValuePickerRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValuePickerRow.swift; sourceTree = "<group>"; };
+		77438FEB99B7474C97DAF65C /* PhaseThemeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhaseThemeTests.swift; sourceTree = "<group>"; };
+		7BF0B26F52EAC8497A12DCC8 /* WorkoutStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutStore.swift; sourceTree = "<group>"; };
+		7CC702286E4E711D5452F314 /* cue_halfway.m4a */ = {isa = PBXFileReference; path = cue_halfway.m4a; sourceTree = "<group>"; };
+		80D8AF30B0E7BAC89D3B56E8 /* Roundly Tests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "Roundly Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		85635F4BB6E4EEA28BB1917A /* AppearanceSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceSettings.swift; sourceTree = "<group>"; };
+		993EA51248C2D0BD968A4D1B /* CountdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownView.swift; sourceTree = "<group>"; };
+		A40483791EC310975767BF2C /* PhaseTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhaseTheme.swift; sourceTree = "<group>"; };
+		AC083D9E881923BA6BB2F1EE /* Duration+Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Duration+Formatting.swift"; sourceTree = "<group>"; };
+		B3F644D8CBF8C0DAEB6113AE /* InlineTimeWheel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InlineTimeWheel.swift; sourceTree = "<group>"; };
+		B4FA327A21681C15E79CAB1D /* cue_two.m4a */ = {isa = PBXFileReference; path = cue_two.m4a; sourceTree = "<group>"; };
+		B84F644FD06B33B67A7DC67D /* AdjustWorkoutSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdjustWorkoutSheet.swift; sourceTree = "<group>"; };
+		B978D8EAAAB638D0947331FB /* cue_work_start.m4a */ = {isa = PBXFileReference; path = cue_work_start.m4a; sourceTree = "<group>"; };
+		BB3484932B4BCC097BDB904E /* Roundly.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Roundly.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB6FAC423817D4F34B033982 /* cue_rest_start.m4a */ = {isa = PBXFileReference; path = cue_rest_start.m4a; sourceTree = "<group>"; };
+		BBED14E9234622013D31E82A /* styles.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = styles.css; sourceTree = "<group>"; };
+		BE9EBD1280EAD3169A7A75CA /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		C046271293330003D790462E /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		C76E9EDD18183D936ED01127 /* privacy-roundly-nl.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "privacy-roundly-nl.html"; sourceTree = "<group>"; };
+		CC3E38BFBA342A00F4430C71 /* StoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
+		CE786629A254804B37BB2B42 /* ActiveTrainingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveTrainingView.swift; sourceTree = "<group>"; };
+		CEC25A6777B2B0FA893D340B /* VoicePlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoicePlayer.swift; sourceTree = "<group>"; };
+		D857FD88D32D4ACA2B32A5B6 /* Workout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workout.swift; sourceTree = "<group>"; };
+		E2FD05B96049BE42F47FBAF6 /* BrandBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandBackground.swift; sourceTree = "<group>"; };
+		E416FE92243222C32BACFA93 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		EC3433083FB897110813A15E /* FavoritesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesStore.swift; sourceTree = "<group>"; };
+		EEAF0C17564BC136FEDDC4D4 /* cue_three.m4a */ = {isa = PBXFileReference; path = cue_three.m4a; sourceTree = "<group>"; };
+		F3BE761204C8F92ADC4D995C /* FavoriteRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteRowView.swift; sourceTree = "<group>"; };
+		F9E4B178C6E3DDC68FA46BF3 /* EditFavoriteSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditFavoriteSheet.swift; sourceTree = "<group>"; };
+		FB122A8F901D35B1D16C06CB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		FC2F61A598B90EC8618DB422 /* ActiveSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSession.swift; sourceTree = "<group>"; };
+		FEC415D26DFB07A0879BB595 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FF30039176BD006443B995B6 /* privacy-roundly-en.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "privacy-roundly-en.html"; sourceTree = "<group>"; };
+		FFAD9A2C361B95E01717A3B7 /* TimerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerEngine.swift; sourceTree = "<group>"; };
+		FFD128903AA2B30F7940FA27 /* FinishedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinishedView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		12E986DEAB2FFDD22E9222B1 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				725CAFA069676C0FBBEC9A97 /* PrivacyPolicyView.swift */,
+				12BB0AB02B5378AB904425E5 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		146371895617D3F8DFE2906F /* Roundly */ = {
+			isa = PBXGroup;
+			children = (
+				E416FE92243222C32BACFA93 /* AppIcon.icon */,
+				FEC415D26DFB07A0879BB595 /* Assets.xcassets */,
+				6C7825E49B70CC0EDCE00D92 /* Info.plist */,
+				5831B160793B00DD76C925D8 /* Localizable.xcstrings */,
+				FB122A8F901D35B1D16C06CB /* PrivacyInfo.xcprivacy */,
+				71398B800EED016646D1F1A2 /* Roundly.entitlements */,
+				0A99965D6BF53CBECE23209C /* RoundlyApp.swift */,
+				399B99CE83E937302B861D32 /* Audio */,
+				F622E6DE2C20093D812E008E /* LaunchScreen.storyboard */,
+				B78C286938DCE171D29F6210 /* Models */,
+				341BE64E665537151B789A3F /* Navigation */,
+				DF9954592A68FE5E785C332D /* Resources */,
+				C345D081C52A7822C792D0E5 /* Screens */,
+				77576636E104F6F771F069BD /* Store */,
+				813F56EC8999F6E5E50D547B /* Theme */,
+				B706A62D6CF9DFF61FDA80EB /* WorkoutKit */,
+			);
+			path = Roundly;
+			sourceTree = "<group>";
+		};
+		281B17D209F09EC7664BC004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				80D8AF30B0E7BAC89D3B56E8 /* Roundly Tests.xctest */,
+				BB3484932B4BCC097BDB904E /* Roundly.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		341BE64E665537151B789A3F /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				37710468F1648A521DA70834 /* RootTabView.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		3585500DB97809610E74D9FC /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				714D06CCD2E6E2860ED531C2 /* cue_finished.m4a */,
+				7CC702286E4E711D5452F314 /* cue_halfway.m4a */,
+				36FE5954EF5AB929D1BF536B /* cue_last_round.m4a */,
+				2AF1D976F7395995B5E7ACC1 /* cue_one.m4a */,
+				BB6FAC423817D4F34B033982 /* cue_rest_start.m4a */,
+				EEAF0C17564BC136FEDDC4D4 /* cue_three.m4a */,
+				B4FA327A21681C15E79CAB1D /* cue_two.m4a */,
+				B978D8EAAAB638D0947331FB /* cue_work_start.m4a */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		399B99CE83E937302B861D32 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				3B1F63980AEFB9F5DB273C7D /* AccessibilityAnnouncer.swift */,
+				22C590586299482D6180484E /* AudioSessionController.swift */,
+				4C45FB6C17D172C3C2D2F61B /* AudioSettings.swift */,
+				1A91B8ED3CAFB1BA5FC7D1F5 /* CueChannel.swift */,
+				2793133D36D08C150C85047E /* CueOrchestrator.swift */,
+				4022F94BCB747E5EB36F979C /* HapticPlayer.swift */,
+				CEC25A6777B2B0FA893D340B /* VoicePlayer.swift */,
+				66DF1CDA8F906DA4FDC224DC /* WorkoutCue.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		53006CB830132E41497F7037 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				C046271293330003D790462E /* HomeView.swift */,
+				5F74F36D706E429CDB5E7DB6 /* InlineRoundsWheel.swift */,
+				B3F644D8CBF8C0DAEB6113AE /* InlineTimeWheel.swift */,
+				648AB9EFC8699C2508AA1267 /* IntervalsListView.swift */,
+				37A51CBDBBD523EE589C95C9 /* SaveFavoriteSheet.swift */,
+				763C3CDBE566E4A33A68AC45 /* ValuePickerRow.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		6355C2FFC8E37CFB83C4A6D4 /* Active */ = {
+			isa = PBXGroup;
+			children = (
+				FC2F61A598B90EC8618DB422 /* ActiveSession.swift */,
+				CE786629A254804B37BB2B42 /* ActiveTrainingView.swift */,
+				B84F644FD06B33B67A7DC67D /* AdjustWorkoutSheet.swift */,
+				993EA51248C2D0BD968A4D1B /* CountdownView.swift */,
+				FFD128903AA2B30F7940FA27 /* FinishedView.swift */,
+				FFAD9A2C361B95E01717A3B7 /* TimerEngine.swift */,
+			);
+			path = Active;
+			sourceTree = "<group>";
+		};
+		77576636E104F6F771F069BD /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				CC3E38BFBA342A00F4430C71 /* StoreManager.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		7FCF8AC67A339F2C4B58C3B6 /* Roundly Tests */ = {
+			isa = PBXGroup;
+			children = (
+				5A37D2EEA55997B390BE4684 /* FavoritesStoreTests.swift */,
+				77438FEB99B7474C97DAF65C /* PhaseThemeTests.swift */,
+				606D4DA5B681180FDBD88829 /* TimerEngineTests.swift */,
+				585DEC878770B41F62CE999D /* VoicePlayerTests.swift */,
+				5CD9D54405F0B97454E6B901 /* WorkoutEntityTests.swift */,
+				37589D0EB7CCA37AAAA6F26E /* WorkoutKitExporterTests.swift */,
+				0C175E9480B431E47B78E0F6 /* WorkoutStoreTests.swift */,
+				2415BA64C9A4763BBC7179A4 /* WorkoutTests.swift */,
+			);
+			path = "Roundly Tests";
+			sourceTree = "<group>";
+		};
+		813F56EC8999F6E5E50D547B /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				315AD5B6329315C8D3E668C4 /* Animations.swift */,
+				38FA4BA22B516E52412577AC /* AppearanceMode.swift */,
+				85635F4BB6E4EEA28BB1917A /* AppearanceSettings.swift */,
+				BE9EBD1280EAD3169A7A75CA /* AppTheme.swift */,
+				E2FD05B96049BE42F47FBAF6 /* BrandBackground.swift */,
+				36100183CBD11E21780AD513 /* BrandIconCircle.swift */,
+				5F85383919999A4E7AAA9FD2 /* FittingScrollView.swift */,
+				A40483791EC310975767BF2C /* PhaseTheme.swift */,
+				42B92BFFF5F303A7F8DEB70A /* SystemChrome.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		A67BAFDDACC7ED81B7E5FFBE /* privacy-site */ = {
+			isa = PBXGroup;
+			children = (
+				FF30039176BD006443B995B6 /* privacy-roundly-en.html */,
+				14233F4558B2EB176BEFA2D6 /* privacy-roundly-fr.html */,
+				C76E9EDD18183D936ED01127 /* privacy-roundly-nl.html */,
+				BBED14E9234622013D31E82A /* styles.css */,
+			);
+			name = "privacy-site";
+			path = "docs/privacy-site";
+			sourceTree = "<group>";
+		};
+		B706A62D6CF9DFF61FDA80EB /* WorkoutKit */ = {
+			isa = PBXGroup;
+			children = (
+				53B57822B2CED00047020F81 /* WorkoutKitExporter.swift */,
+			);
+			path = WorkoutKit;
+			sourceTree = "<group>";
+		};
+		B78C286938DCE171D29F6210 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AC083D9E881923BA6BB2F1EE /* Duration+Formatting.swift */,
+				EC3433083FB897110813A15E /* FavoritesStore.swift */,
+				D857FD88D32D4ACA2B32A5B6 /* Workout.swift */,
+				021C771582B7F1C68736EA90 /* WorkoutEntity.swift */,
+				7BF0B26F52EAC8497A12DCC8 /* WorkoutStore.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		C345D081C52A7822C792D0E5 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				6355C2FFC8E37CFB83C4A6D4 /* Active */,
+				D3418386831810BC7476598C /* Favorites */,
+				53006CB830132E41497F7037 /* Home */,
+				D3CE9D10EF7A85B19CCD14DF /* Onboarding */,
+				ED01E8619361E2B803E2D5C6 /* Paywall */,
+				12E986DEAB2FFDD22E9222B1 /* Settings */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		D3418386831810BC7476598C /* Favorites */ = {
+			isa = PBXGroup;
+			children = (
+				F9E4B178C6E3DDC68FA46BF3 /* EditFavoriteSheet.swift */,
+				F3BE761204C8F92ADC4D995C /* FavoriteRowView.swift */,
+				5BDD331F93D57F622E0FEE46 /* FavoritesView.swift */,
+			);
+			path = Favorites;
+			sourceTree = "<group>";
+		};
+		D3CE9D10EF7A85B19CCD14DF /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				250237AABE2AC22753ED06E0 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		DF9954592A68FE5E785C332D /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3585500DB97809610E74D9FC /* Audio */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E96045AC74FBD43021BC3CF6 = {
+			isa = PBXGroup;
+			children = (
+				A67BAFDDACC7ED81B7E5FFBE /* privacy-site */,
+				146371895617D3F8DFE2906F /* Roundly */,
+				7FCF8AC67A339F2C4B58C3B6 /* Roundly Tests */,
+				281B17D209F09EC7664BC004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		ED01E8619361E2B803E2D5C6 /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				3B4ECCDDE0529EAA69D60C90 /* PaywallView.swift */,
+			);
+			path = Paywall;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		95CF9F4C8816198C0C188126 /* Roundly Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4A1E743C1DD6399CE5BD0645 /* Build configuration list for PBXNativeTarget "Roundly Tests" */;
+			buildPhases = (
+				A6B93BB0149CA0892B1E0D30 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FD94843E9B1064CCA72CCAAD /* PBXTargetDependency */,
+			);
+			name = "Roundly Tests";
+			packageProductDependencies = (
+			);
+			productName = "Roundly Tests";
+			productReference = 80D8AF30B0E7BAC89D3B56E8 /* Roundly Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FD62037D4CBA9F99E2F9BA0B /* Roundly */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 41F1388D8FDCA7B93ADFC0FB /* Build configuration list for PBXNativeTarget "Roundly" */;
+			buildPhases = (
+				CE08270703834ACC7B03DE0C /* Sources */,
+				034510C282E667150F90FED6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Roundly;
+			packageProductDependencies = (
+			);
+			productName = Roundly;
+			productReference = BB3484932B4BCC097BDB904E /* Roundly.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CA6576F755C9E67E235B2BDF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					95CF9F4C8816198C0C188126 = {
+						DevelopmentTeam = VB6FS3N78T;
+					};
+					FD62037D4CBA9F99E2F9BA0B = {
+						DevelopmentTeam = VB6FS3N78T;
+					};
+				};
+			};
+			buildConfigurationList = F53A3C884DEA1250A1B6B8D3 /* Build configuration list for PBXProject "Roundly" */;
+			developmentRegion = nl;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				fr,
+				nl,
+			);
+			mainGroup = E96045AC74FBD43021BC3CF6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 281B17D209F09EC7664BC004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FD62037D4CBA9F99E2F9BA0B /* Roundly */,
+				95CF9F4C8816198C0C188126 /* Roundly Tests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		034510C282E667150F90FED6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				57CD0681C05EB0DFED0D3316 /* AppIcon.icon in Resources */,
+				9B729A19316CCF5CF2343BCE /* Assets.xcassets in Resources */,
+				8665150AFD6355F915030483 /* LaunchScreen.storyboard in Resources */,
+				1F83E68B50E2FF0C3E1A449F /* Localizable.xcstrings in Resources */,
+				1789625A315BAAEA84E9EBEA /* PrivacyInfo.xcprivacy in Resources */,
+				3E61691E399364B2E1A31B3C /* cue_finished.m4a in Resources */,
+				52448059C910370DABE4887E /* cue_halfway.m4a in Resources */,
+				559F9FA71CB5D712919D9D7D /* cue_last_round.m4a in Resources */,
+				B644F524AE110914C650EA23 /* cue_one.m4a in Resources */,
+				5D8A163C5DEE886D56DD1AAB /* cue_rest_start.m4a in Resources */,
+				FDA00C06F00BD7DF3B961032 /* cue_three.m4a in Resources */,
+				B4FE51641CB9872DB2D03A4C /* cue_two.m4a in Resources */,
+				FF40D7E2BB5C08CEEECE6ACF /* cue_work_start.m4a in Resources */,
+				25EE7E601633E4E0D5E48ED3 /* privacy-roundly-en.html in Resources */,
+				71C06AA420C8B71A98E010AB /* privacy-roundly-fr.html in Resources */,
+				6547AEC476440D9A89B6D53C /* privacy-roundly-nl.html in Resources */,
+				CC790042179ED64BF652700B /* styles.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A6B93BB0149CA0892B1E0D30 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77E8DE95514E007363E2D188 /* FavoritesStoreTests.swift in Sources */,
+				D738B044F2BDD779EEC41FDC /* PhaseThemeTests.swift in Sources */,
+				C74205D8946DBB8EC289A80F /* TimerEngineTests.swift in Sources */,
+				AE638A71A7E4F6A9ED4AD748 /* VoicePlayerTests.swift in Sources */,
+				CD2F5F134D778E6C48DE1732 /* WorkoutEntityTests.swift in Sources */,
+				25FCCF4BAC94C4601ADD3061 /* WorkoutKitExporterTests.swift in Sources */,
+				45AD6524F77744C245601D68 /* WorkoutStoreTests.swift in Sources */,
+				3F1BE836C50529942FE5706C /* WorkoutTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CE08270703834ACC7B03DE0C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				24D5CB1B2A0E900691009D4F /* AccessibilityAnnouncer.swift in Sources */,
+				DBF43B371702576AA3C5C13E /* ActiveSession.swift in Sources */,
+				81C9A05962156EE93031C037 /* ActiveTrainingView.swift in Sources */,
+				074C7989D079416E8F5A99A4 /* AdjustWorkoutSheet.swift in Sources */,
+				12635E0BABE1179A7A1FCC4C /* Animations.swift in Sources */,
+				E7E91604AABED7BB7646C741 /* AppTheme.swift in Sources */,
+				A06CEDB05EED6FF1C70BBDF1 /* AppearanceMode.swift in Sources */,
+				4266C006A3F6983D94F7F31F /* AppearanceSettings.swift in Sources */,
+				9045E742E0CA9A3227831D62 /* AudioSessionController.swift in Sources */,
+				55974FFC09F16677B7F066F0 /* AudioSettings.swift in Sources */,
+				4AF58C7EEF6B0D79887DA27A /* BrandBackground.swift in Sources */,
+				4AFE1A791BAF3390D87EF591 /* BrandIconCircle.swift in Sources */,
+				82BB6D39611B6390F4B53B56 /* CountdownView.swift in Sources */,
+				41B12B03CBB2E111DDA48F79 /* CueChannel.swift in Sources */,
+				60D9ED6D8D56DF1D3E144501 /* CueOrchestrator.swift in Sources */,
+				C6C6EF4B7EBA6082202ED7E0 /* Duration+Formatting.swift in Sources */,
+				8E4961BF73941D34545B203A /* EditFavoriteSheet.swift in Sources */,
+				4531D957557404C8CD7FC0EA /* FavoriteRowView.swift in Sources */,
+				D5D2B754CCC6E7CB1D422F7E /* FavoritesStore.swift in Sources */,
+				E3713C73D2BD518688A200D1 /* FavoritesView.swift in Sources */,
+				4CE88E6C8C7D7B365E7DBEAA /* FinishedView.swift in Sources */,
+				58B411A5912FFB83F7B55150 /* FittingScrollView.swift in Sources */,
+				1AF7E4F623D00017509B7A86 /* HapticPlayer.swift in Sources */,
+				38CC91145D653D8513659F9D /* HomeView.swift in Sources */,
+				F9DD5E12A0872014367191A7 /* InlineRoundsWheel.swift in Sources */,
+				3DF9B91EF38C927151ED3EFC /* InlineTimeWheel.swift in Sources */,
+				5A6A89DBC93344F3557CA933 /* IntervalsListView.swift in Sources */,
+				442FA9F89E44822DAAB6C0D3 /* OnboardingView.swift in Sources */,
+				259370A3F0A5F17315774808 /* PaywallView.swift in Sources */,
+				EA1303F1E335674FFF9A4408 /* PhaseTheme.swift in Sources */,
+				1DF1822A2EA28F3870A3711B /* PrivacyPolicyView.swift in Sources */,
+				0401F1D17378CD5D924FDC8C /* RootTabView.swift in Sources */,
+				32DAAAE8AB5E42E3D9829062 /* RoundlyApp.swift in Sources */,
+				C16DAAE9A3D65536FFB87802 /* SaveFavoriteSheet.swift in Sources */,
+				3C2F499564F298B276037AF9 /* SettingsView.swift in Sources */,
+				9E8F5442F8B5FA4394DCCE69 /* StoreManager.swift in Sources */,
+				E60F2BA8BFE6B1601E81E050 /* SystemChrome.swift in Sources */,
+				AF23F74FD9B28B75580B1305 /* TimerEngine.swift in Sources */,
+				DD1346683CA56542A970F263 /* ValuePickerRow.swift in Sources */,
+				BA1C8124C90EA3F9CAA743DC /* VoicePlayer.swift in Sources */,
+				F5EA30B59DFA4982F8CA1C38 /* Workout.swift in Sources */,
+				7127AB700139A7855B8785CC /* WorkoutCue.swift in Sources */,
+				1A6E5B6CE5B83CC1F1B9E807 /* WorkoutEntity.swift in Sources */,
+				6102722C35B940DBC521F5E5 /* WorkoutKitExporter.swift in Sources */,
+				FE85816F3D8566DFC8384D23 /* WorkoutStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FD94843E9B1064CCA72CCAAD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FD62037D4CBA9F99E2F9BA0B /* Roundly */;
+			targetProxy = BAF2B2C1F5E6ABE1C7B95296 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		F622E6DE2C20093D812E008E /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				15CA3FF9C040F5187113938C /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		31216D934F4DB08DA9DD1387 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Roundly/Roundly.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Roundly/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "be.pivot-studio.roundly";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		69FE834B47D1C851B21364DA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "be.pivot-studio.roundly.tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Roundly.app/Roundly";
+			};
+			name = Debug;
+		};
+		AC1298ACA4B5A44BFE00CC86 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 6;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = VB6FS3N78T;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D977C77F746E4AADDD1D9247 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 6;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = VB6FS3N78T;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DF3DD53D9E04932594BD856F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Roundly/Roundly.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Roundly/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "be.pivot-studio.roundly";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FB8F8959B481B31EA14161CB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "be.pivot-studio.roundly.tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Roundly.app/Roundly";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		41F1388D8FDCA7B93ADFC0FB /* Build configuration list for PBXNativeTarget "Roundly" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				31216D934F4DB08DA9DD1387 /* Debug */,
+				DF3DD53D9E04932594BD856F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4A1E743C1DD6399CE5BD0645 /* Build configuration list for PBXNativeTarget "Roundly Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				69FE834B47D1C851B21364DA /* Debug */,
+				FB8F8959B481B31EA14161CB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F53A3C884DEA1250A1B6B8D3 /* Build configuration list for PBXProject "Roundly" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D977C77F746E4AADDD1D9247 /* Debug */,
+				AC1298ACA4B5A44BFE00CC86 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CA6576F755C9E67E235B2BDF /* Project object */;
+}

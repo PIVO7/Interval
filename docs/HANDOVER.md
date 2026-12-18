@@ -1,9 +1,8 @@
 # Interval app — handover na sessie 21–22 mei 2026
 
-> **Verouderd.** Sinds oktober 2026 zijn Live Activity, Sign in with Apple
-> en Supabase uit de app verwijderd; favorieten synchroniseren via iCloud
-> (SwiftData + CloudKit). Zie README.md en docs/RELEASE_NOTES.md voor de
-> huidige stand.
+> **Verouderd (december 2026):** Supabase, Sign in with Apple en de Live
+> Activity zijn verwijderd, favorieten synchroniseren via iCloud, en het project
+> heet nu Roundly in plaats van Interval. Zie README.md.
 
 ## Project context
 
