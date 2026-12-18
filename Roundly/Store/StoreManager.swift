@@ -29,7 +29,7 @@ final class StoreManager {
     static let freeForEveryone = false
 
     /// Must match the product ID in App Store Connect and `ProUnlock.storekit`.
-    static let unlockProductID = "be.pivot-studio.roundly.pro_unlock"
+    static let unlockProductID = "be.pivotstudio.roundly.pro_unlock"
 
     /// Real StoreKit entitlement state. Read ownership through `isUnlocked`,
     /// which also honours `freeForEveryone`.
